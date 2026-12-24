@@ -9,7 +9,7 @@
 - Website: https://pragament.github.io/flutter_fitness_app/
 - Privacy: https://pragament.github.io/flutter_fitness_app/privacy.html
 
-This is a new package, not an update to the upstream app. Package IDs cannot be changed after creating a Play listing. Verify that this ID is available in your Play Console before first upload. Every subsequent upload needs a larger version code.
+This is a new package, not an update to the upstream app. Android gives it separate local storage: export a backup from your previous app before removing it, then import that backup into this app. Workouts do not migrate automatically across package IDs. Package IDs cannot be changed after creating a Play listing. Verify that this ID is available in your Play Console before first upload. Every subsequent upload needs a larger version code.
 
 ## Signing and local build
 
