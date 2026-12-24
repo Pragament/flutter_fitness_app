@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 
 import 'storage_helper.dart';
 import 'utils.dart';
@@ -38,7 +39,7 @@ class Migrations {
 
   static Future<void> runMigrations() async {
     await createBackup();
-    await _migrateFilenames();
+    if (!kIsWeb) await _migrateFilenames();
     _workouts = await getAllWorkouts();
 
     for (var workout in _workouts.asMap().entries) {

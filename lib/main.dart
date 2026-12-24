@@ -50,7 +50,9 @@ void main() async {
     ]).then(
       (_) {
         runApp(
-          ProviderScope(child: PrefService(service: service, child: Phoenix(child: JAWTApp()))),
+          ProviderScope(
+              child: PrefService(
+                  service: service, child: Phoenix(child: JAWTApp()))),
         );
         FlutterNativeSplash.remove();
       },
@@ -94,14 +96,14 @@ class JAWTApp extends StatelessWidget {
           brightness: Brightness.light,
           colorScheme: lightDynamic,
           colorSchemeSeed: lightDynamic != null ? null : Colors.blue,
-          cardTheme: const CardTheme(
+          cardTheme: const CardThemeData(
             elevation: 4,
           ),
         ),
         darkTheme: ThemeData(
           useMaterial3: true,
           brightness: Brightness.dark,
-          cardTheme: const CardTheme(elevation: 4),
+          cardTheme: const CardThemeData(elevation: 4),
           colorScheme: darkDynamic,
           colorSchemeSeed: darkDynamic != null ? null : Colors.blue,
         ),

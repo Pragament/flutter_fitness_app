@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'utils/workout.dart';
+part of 'workout.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
@@ -16,8 +16,8 @@ Workout _$WorkoutFromJson(Map<String, dynamic> json) {
     sets: (json['sets'] as List<dynamic>?)
         ?.map((e) => Set.fromJson(e as Map<String, dynamic>))
         .toList(),
-    version: json['version'] as int? ?? 1,
-    position: json['position'] as int? ?? -1,
+    version: (json['version'] as num?)?.toInt() ?? 1,
+    position: (json['position'] as num?)?.toInt() ?? -1,
   );
 }
 
@@ -35,7 +35,7 @@ Set _$SetFromJson(Map<String, dynamic> json) {
   );
   return Set(
     id: json['id'] as String?,
-    repetitions: json['repetitions'] as int? ?? 1,
+    repetitions: (json['repetitions'] as num?)?.toInt() ?? 1,
     exercises: (json['exercises'] as List<dynamic>?)
         ?.map((e) => Exercise.fromJson(e as Map<String, dynamic>))
         .toList(),
@@ -56,15 +56,37 @@ Exercise _$ExerciseFromJson(Map<String, dynamic> json) {
   return Exercise(
     id: json['id'] as String?,
     name: json['name'] as String? ?? 'Exercise',
-    duration: json['duration'] as int? ?? 30,
+    duration: (json['duration'] as num?)?.toInt() ?? 30,
+    setup: json['setup'] as String?,
+    steps: json['steps'] as String?,
+    formCues: json['formCues'] as String?,
+    commonMistakes: json['commonMistakes'] as String?,
+    setsAndReps: json['setsAndReps'] as String?,
+    makingItHarder: json['makingItHarder'] as String?,
   );
 }
 
-Map<String, dynamic> _$ExerciseToJson(Exercise instance) => <String, dynamic>{
-      'name': instance.name,
-      'id': instance.id,
-      'duration': instance.duration,
-    };
+Map<String, dynamic> _$ExerciseToJson(Exercise instance) {
+  final val = <String, dynamic>{
+    'name': instance.name,
+    'id': instance.id,
+    'duration': instance.duration,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('setup', instance.setup);
+  writeNotNull('steps', instance.steps);
+  writeNotNull('formCues', instance.formCues);
+  writeNotNull('commonMistakes', instance.commonMistakes);
+  writeNotNull('setsAndReps', instance.setsAndReps);
+  writeNotNull('makingItHarder', instance.makingItHarder);
+  return val;
+}
 
 Backup _$BackupFromJson(Map<String, dynamic> json) {
   $checkKeys(

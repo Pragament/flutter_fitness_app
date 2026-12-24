@@ -9,6 +9,7 @@ import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
 import 'settings_page.dart';
+import 'workout_import_dialog.dart';
 import 'workout_builder.dart';
 
 /// Main screen
@@ -167,7 +168,8 @@ class HomePageState extends State<HomePage> {
           actions: [
             IconButton(
               onPressed: () async {
-                var count = await importFile(false);
+                final count = await showWorkoutImport(context);
+                if (count == null || !mounted) return;
                 _loadWorkouts();
                 if (!context.mounted) return;
                 Fluttertoast.showToast(
@@ -176,7 +178,7 @@ class HomePageState extends State<HomePage> {
                   gravity: ToastGravity.CENTER,
                 );
               },
-              icon: const Icon(Icons.file_download),
+              icon: const Icon(Icons.upload_file),
               tooltip: S.of(context).import,
             ),
             IconButton(

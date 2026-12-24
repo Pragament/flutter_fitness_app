@@ -15,8 +15,8 @@ dependencies:
   flutter_native_splash: '^2.4.0'
   flutter_phoenix: '^1.1.1'
   flutter_tts: '^4.0.2'
-  fluttertoast: '^8.2.5'
-  intl: '^0.19.0'
+  fluttertoast: '^8.2.14'
+  intl: ^0.20.2
   json_annotation: '^4.9.0'
   numberpicker: '^2.1.2'
   path: '^1.8.0'
@@ -25,8 +25,9 @@ dependencies:
   prefs: '^4.1.0+3'
   provider: '^6.1.2'
   scrollable_positioned_list: '^0.3.8'
-  share_plus: '^9.0.0'
-  soundpool: '^2.4.1'
+  share_plus: '^10.1.4'
+  soundpool:
+    path: third_party/soundpool
   url_launcher: '^6.2.6'
   uuid: '^4.4.0'
   wakelock_plus: '^1.2.5'
@@ -40,6 +41,8 @@ dependencies:
   mobile_scanner: ^6.0.7
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   build_runner: '^2.4.11'
   flutter_launcher_icons: '^0.13.1'
   flutter_lints: '^4.0.0'

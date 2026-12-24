@@ -8,6 +8,7 @@ import '../utils/number_stepper.dart';
 import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
+import '../widgets/exercise_details.dart';
 
 class BuilderPage extends StatefulWidget {
   final Workout workout;
@@ -29,6 +30,13 @@ class BuilderPageState extends State<BuilderPage> {
   late Workout _workout;
   late String _oldTitle;
   late bool _newWorkout;
+  final _detailsController = DetailsExpansionController();
+  @override
+  void dispose() {
+    _detailsController.dispose();
+    super.dispose();
+  }
+
   bool _dirty = false;
   int _lastDuration = 30;
 
@@ -282,76 +290,85 @@ class BuilderPageState extends State<BuilderPage> {
         index: exIndex,
         key: Key(_workout.sets[setIndex].exercises[exIndex].id),
         child: Card(
-          child: Row(
-            key: Key(_workout.sets[setIndex].exercises[exIndex].id),
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: ReorderableDragStartListener(
-                  index: exIndex,
-                  child: const Icon(Icons.drag_handle),
+          child: Column(children: [
+            Row(
+              key: Key(_workout.sets[setIndex].exercises[exIndex].id),
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: ReorderableDragStartListener(
+                    index: exIndex,
+                    child: const Icon(Icons.drag_handle),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    TextFormField(
-                      initialValue: name,
-                      maxLength: 30,
-                      inputFormatters: [LengthLimitingTextInputFormatter(30)],
-                      maxLines: 1,
-                      decoration: InputDecoration(
-                        labelText: S.of(context).exercise,
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        initialValue: name,
+                        maxLength: 30,
+                        inputFormatters: [LengthLimitingTextInputFormatter(30)],
+                        maxLines: 1,
+                        decoration: InputDecoration(
+                          labelText: S.of(context).exercise,
+                        ),
+                        onChanged: (text) {
+                          _workout.sets[setIndex].exercises[exIndex].name =
+                              text;
+                          _dirty = true;
+                        },
                       ),
-                      onChanged: (text) {
-                        _workout.sets[setIndex].exercises[exIndex].name = text;
-                        _dirty = true;
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.delete),
+                            tooltip: S.of(context).deleteExercise,
+                            onPressed: () {
+                              _deleteExercise(setIndex, exIndex);
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.copy),
+                            tooltip: S.of(context).duplicate,
+                            onPressed: () =>
+                                _duplicateExercise(setIndex, exIndex),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    NumberStepper(
+                      lowerLimit: 0,
+                      upperLimit: 10800,
+                      largeSteps: true,
+                      formatNumber: true,
+                      value:
+                          _workout.sets[setIndex].exercises[exIndex].duration,
+                      valueChanged: (duration) {
+                        setState(() {
+                          _workout.sets[setIndex].exercises[exIndex].duration =
+                              duration;
+                          _dirty = true;
+                          _lastDuration = duration;
+                        });
                       },
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.delete),
-                          tooltip: S.of(context).deleteExercise,
-                          onPressed: () {
-                            _deleteExercise(setIndex, exIndex);
-                          },
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.copy),
-                          tooltip: S.of(context).duplicate,
-                          onPressed: () =>
-                              _duplicateExercise(setIndex, exIndex),
-                        ),
-                      ],
                     ),
                   ],
                 ),
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  NumberStepper(
-                    lowerLimit: 0,
-                    upperLimit: 10800,
-                    largeSteps: true,
-                    formatNumber: true,
-                    value: _workout.sets[setIndex].exercises[exIndex].duration,
-                    valueChanged: (duration) {
-                      setState(() {
-                        _workout.sets[setIndex].exercises[exIndex].duration =
-                            duration;
-                        _dirty = true;
-                        _lastDuration = duration;
-                      });
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
+            ExerciseDetails(
+              exercise: _workout.sets[setIndex].exercises[exIndex],
+              controller: _detailsController,
+              onChanged: () => _dirty = true,
+            ),
+          ]),
         ),
       );
 
@@ -411,9 +428,10 @@ class BuilderPageState extends State<BuilderPage> {
               ),
             ],
           ),
-          body: Center(
-            child: _buildSetList(),
-          ),
+          body: Column(children: [
+            DetailsExpansionButtons(controller: _detailsController),
+            Expanded(child: _buildSetList()),
+          ]),
           bottomNavigationBar: BottomAppBar(
             height: 50,
             elevation: 1,

@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:uuid/uuid.dart';
 
-part '../workout.g.dart';
+part 'workout.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class Workout {
@@ -79,7 +79,16 @@ class Set {
 
 @JsonSerializable(explicitToJson: true)
 class Exercise {
-  Exercise({String? id, this.name = 'Exercise', this.duration = 30}) {
+  Exercise(
+      {String? id,
+      this.name = 'Exercise',
+      this.duration = 30,
+      this.setup,
+      this.steps,
+      this.formCues,
+      this.commonMistakes,
+      this.setsAndReps,
+      this.makingItHarder}) {
     this.id = id ?? const Uuid().v4();
   }
 
@@ -91,6 +100,64 @@ class Exercise {
 
   @JsonKey(required: true, defaultValue: 30)
   int duration;
+
+  @JsonKey(includeIfNull: false)
+  String? setup;
+  @JsonKey(includeIfNull: false)
+  String? steps;
+  @JsonKey(includeIfNull: false)
+  String? formCues;
+  @JsonKey(includeIfNull: false)
+  String? commonMistakes;
+  @JsonKey(includeIfNull: false)
+  String? setsAndReps;
+  @JsonKey(includeIfNull: false)
+  String? makingItHarder;
+
+  static const detailLabels = {
+    'setup': 'Setup',
+    'steps': 'Steps',
+    'formCues': 'Form cues',
+    'commonMistakes': 'Common mistakes',
+    'setsAndReps': 'Sets and reps',
+    'makingItHarder': 'Making it harder',
+  };
+
+  Map<String, String?> get details => {
+        'setup': setup,
+        'steps': steps,
+        'formCues': formCues,
+        'commonMistakes': commonMistakes,
+        'setsAndReps': setsAndReps,
+        'makingItHarder': makingItHarder,
+      };
+
+  bool get hasDetails =>
+      details.values.any((value) => value?.trim().isNotEmpty ?? false);
+
+  void setDetail(String field, String value) {
+    final text = value.trim().isEmpty ? null : value;
+    switch (field) {
+      case 'setup':
+        setup = text;
+        break;
+      case 'steps':
+        steps = text;
+        break;
+      case 'formCues':
+        formCues = text;
+        break;
+      case 'commonMistakes':
+        commonMistakes = text;
+        break;
+      case 'setsAndReps':
+        setsAndReps = text;
+        break;
+      case 'makingItHarder':
+        makingItHarder = text;
+        break;
+    }
+  }
 
   factory Exercise.fromJson(Map<String, dynamic> json) =>
       _$ExerciseFromJson(json);

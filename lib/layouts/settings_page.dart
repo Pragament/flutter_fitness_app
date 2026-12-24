@@ -12,6 +12,7 @@ import '../utils/sound_helper.dart';
 import '../utils/storage_helper.dart';
 import '../utils/tts_helper.dart';
 import 'oss_license_page.dart';
+import 'workout_import_dialog.dart';
 
 /// change some settings of the app and display licenses
 class SettingsPage extends StatefulWidget {
@@ -113,14 +114,10 @@ class SettingsPageState extends State<SettingsPage> {
           ),
           PrefLabel(
             title: Text(S.of(context).import),
-            onTap: () => {
-              importFile(true).then(
-                (value) => Fluttertoast.showToast(
-                  msg: S.of(context).importedCount(value),
-                  toastLength: Toast.LENGTH_SHORT,
-                  gravity: ToastGravity.CENTER,
-                ),
-              ),
+            onTap: () async {
+              final count = await showWorkoutImport(context);
+              if (count == null || !context.mounted) return;
+              Fluttertoast.showToast(msg: S.of(context).importedCount(count));
             },
           ),
           PrefTitle(

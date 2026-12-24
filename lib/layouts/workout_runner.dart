@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../generated/l10n.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
+import '../widgets/exercise_details.dart';
 
 class WorkoutPage extends StatelessWidget {
   final Workout workout;
@@ -45,12 +46,15 @@ class WorkoutPageState extends State<WorkoutPageContent> {
 
   WorkoutPageState();
 
+  final _detailsController = DetailsExpansionController();
+
   final ItemScrollController _itemScrollController = ItemScrollController();
   final ItemPositionsListener _itemPositionsListener =
       ItemPositionsListener.create();
 
   @override
   void dispose() {
+    _detailsController.dispose();
     timetable.timerStop();
     WakelockPlus.disable();
     super.dispose();
@@ -116,16 +120,22 @@ class WorkoutPageState extends State<WorkoutPageContent> {
     );
   }
 
-  Widget _buildSetItem(Exercise exercise, bool active) => ListTile(
-        tileColor: active
-            ? Theme.of(context).primaryColor
-            : Theme.of(context).focusColor,
-        title: Text(exercise.name),
-        subtitle: Text(
-          S
-              .of(context)
-              .durationWithTime(Utils.formatSeconds(exercise.duration)),
-        ),
+  Widget _buildSetItem(Exercise exercise, bool active) => Column(
+        key: ValueKey(exercise),
+        children: [
+          ListTile(
+            tileColor: active
+                ? Theme.of(context).primaryColor
+                : Theme.of(context).focusColor,
+            title: Text(exercise.name),
+            subtitle: Text(
+              S
+                  .of(context)
+                  .durationWithTime(Utils.formatSeconds(exercise.duration)),
+            ),
+          ),
+          ExerciseDetails(exercise: exercise, controller: _detailsController)
+        ],
       );
 
   @override
@@ -192,6 +202,7 @@ class WorkoutPageState extends State<WorkoutPageContent> {
         ),
         body: Column(
           children: [
+            DetailsExpansionButtons(controller: _detailsController),
             // top card with current exercise
             Card(
               child: Center(
