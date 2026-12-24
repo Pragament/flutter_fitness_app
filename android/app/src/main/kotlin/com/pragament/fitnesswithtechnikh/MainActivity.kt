@@ -1,4 +1,4 @@
-package com.blockbasti.just_another_workout_timer
+package com.pragament.fitnesswithtechnikh
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

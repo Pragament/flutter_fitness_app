@@ -1,65 +1,69 @@
-name: Create release
+name: Signed Play Store bundle
 on:
-  push:
-    branches:
-      - main
-
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Version code greater than every version already uploaded to Play'
+        required: true
+        type: string
 permissions:
-  contents: write
-  pull-requests: write
-
-
+  contents: read
+env:
+  FLUTTER_VERSION: 3.47.9
 jobs:
-  create_release:
+  bundle:
     runs-on: ubuntu-latest
+    environment: play-store
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: googleapis/release-please-action@v4
-        with:
-          release-type: dart
-
       - uses: actions/setup-java@v4
-        if: ${{ steps.release.outputs.release_created }}
         with:
-            distribution: "temurin"
-            java-version: '21.x'
-            cache: 'gradle'
-      
+          distribution: temurin
+          java-version: '21'
       - uses: subosito/flutter-action@v2
-        if: ${{ steps.release.outputs.release_created }}
         with:
-            channel: 'stable'
-      
-      - name: Setup Flutter
-        if: ${{ steps.release.outputs.release_created }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: bash tool/generate.sh
+      - run: flutter test
+      - name: Configure upload signing
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          flutter config --no-analytics
-          flutter pub get
-          dart pub global activate script_runner
-          scr build
-
-      - name: Build APKs
-        if: ${{ steps.release.outputs.release_created }}
-        run: flutter build apk
-
-      - name: Sign APK
-        uses: r0adkll/sign-android-release@v1
-        id: sign_app
-        if: ${{ steps.release.outputs.release_created }}
+          python3 - <<'PY'
+          import base64, os, pathlib
+          required = ['UPLOAD_KEYSTORE_BASE64', 'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD']
+          if any(not os.environ.get(key) for key in required):
+              raise SystemExit('Configure all four Android upload signing secrets in the play-store environment.')
+          keystore = pathlib.Path(os.environ['RUNNER_TEMP']) / 'upload-keystore.jks'
+          keystore.write_bytes(base64.b64decode(os.environ['UPLOAD_KEYSTORE_BASE64'], validate=True))
+          keystore.chmod(0o600)
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write(f'ANDROID_KEYSTORE_PATH={keystore}\n')
+          PY
+      - name: Build signed Android App Bundle
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          [[ "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]] || { echo 'Build number must be a positive integer'; exit 1; }
+          flutter build appbundle --release --build-number "$BUILD_NUMBER"
+          jarsigner -verify build/app/outputs/bundle/release/app-release.aab | tee "$RUNNER_TEMP/signature-check.txt"
+          grep -q "jar verified" "$RUNNER_TEMP/signature-check.txt"
+          python3 tool/check_android_bundle.py build/app/outputs/bundle/release/app-release.aab --require-signature
+      - uses: actions/upload-artifact@v4
         with:
-          releaseDirectory: ./build/app/outputs/apk/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: key
-          keyStorePassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
-          keyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        env:
-          BUILD_TOOLS_VERSION: "35.0.0"
-
-      - name: Upload Release Artifact
-        if: ${{ steps.release.outputs.release_created }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ steps.release.outputs.tag_name }} ${{ steps.sign_app.outputs.signedReleaseFile }}#com.blockbasti.justanotherworkouttimer.apk
-
+          name: signed-play-store-bundle
+          path: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove temporary upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-keystore.jks"

@@ -1,1 +1,1 @@
-Initial release
+Initial fitness with TechNikh release: workout import previews, exercise GIFs and instructions, automatic speech, customizable subtitles, landscape playback and compact PDF exports.

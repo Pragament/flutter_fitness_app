@@ -1,42 +1,38 @@
-name: CI
-
+name: Verify app
 on:
   push:
+    branches: [dev, main]
   pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_VERSION: 3.47.9
 jobs:
-  build_apk:
+  test-and-build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "21.x"
-          cache: "gradle"
+          distribution: temurin
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
-          channel: "stable"
-      - uses: actions/cache@v4
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter config --no-analytics
+      - run: bash tool/generate.sh
+      - run: dart run test/workout_import_check.dart
+      - run: flutter test
+      - run: flutter build apk --debug --target-platform android-arm64
+      - run: python3 tool/check_android_bundle.py build/app/outputs/flutter-apk/app-debug.apk
+      - run: flutter build web --release --no-wasm-dry-run
+      - uses: actions/upload-artifact@v4
         with:
-          path: /opt/hostedtoolcache/flutter
-          key: flutter-install-cache
-
-      - name: Setup Flutter
-        run: |
-          flutter config --no-analytics
-          flutter pub get
-          dart pub global activate script_runner
-          scr build
-
-      - name: Build APKs
-        run: flutter build apk --build-number $(printf '%(%Y%m%d)T\n' -1) --debug
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: APK
-          path: ./build/app/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+          name: android-debug-verification
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7

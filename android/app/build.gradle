@@ -27,6 +27,22 @@ def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
+def signingValue = { String property, String environment ->
+    keystoreProperties.getProperty(property) ?: System.getenv(environment)
+}
+def uploadKeyPath = signingValue('storeFile', 'ANDROID_KEYSTORE_PATH')
+def uploadKeyAlias = signingValue('keyAlias', 'ANDROID_KEY_ALIAS')
+def uploadStorePassword = signingValue('storePassword', 'ANDROID_KEYSTORE_PASSWORD')
+def uploadKeyPassword = signingValue('keyPassword', 'ANDROID_KEY_PASSWORD')
+def hasUploadSigning = [uploadKeyPath, uploadKeyAlias, uploadStorePassword, uploadKeyPassword].every { it }
+
+// Never silently distribute a release signed with the development key.
+gradle.taskGraph.whenReady { graph ->
+    def releaseRequested = graph.allTasks.any { it.project == project && it.name.toLowerCase().contains('release') }
+    if (releaseRequested && !hasUploadSigning && !project.hasProperty('verifyUnsignedRelease')) {
+        throw new GradleException('Release signing is not configured. Copy android/key.properties.example to android/key.properties or configure ANDROID_KEYSTORE_PATH, ANDROID_KEY_ALIAS, ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_PASSWORD. See distribution/PLAY_STORE.md. Unsigned verification only: -PverifyUnsignedRelease=true.')
+    }
+}
 
 android {
     ndkVersion "28.2.13676358"
@@ -46,7 +62,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.blockbasti.justanotherworkouttimer"
+        applicationId "com.pragament.fitnesswithtechnikh"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
@@ -54,28 +70,30 @@ android {
     }
 
     signingConfigs {
-        release {
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-            storePassword keystoreProperties['storePassword']
+        if (hasUploadSigning) {
+            release {
+                keyAlias uploadKeyAlias
+                keyPassword uploadKeyPassword
+                storeFile rootProject.file(uploadKeyPath)
+                storePassword uploadStorePassword
+            }
         }
     }
 
     buildTypes {
         debug {
             applicationIdSuffix ".debug"
-            minifyEnabled true
-            shrinkResources true
+            minifyEnabled false
+            shrinkResources false
         }
         release {
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasUploadSigning) signingConfig signingConfigs.release
         }
     }
-    namespace 'com.blockbasti.just_another_workout_timer'
+    namespace 'com.pragament.fitnesswithtechnikh'
 }
 
 flutter {

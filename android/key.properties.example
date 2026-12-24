@@ -1,0 +1,6 @@
+# Local-only file. Copy to key.properties, then enter your existing upload key.
+# Never commit the real file or keystore. Use an absolute path for storeFile.
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=REPLACE_LOCALLY
+keyAlias=upload
+keyPassword=REPLACE_LOCALLY

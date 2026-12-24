@@ -1,1 +1,1 @@
-A simple timer for your workouts, built with Flutter!
+Plan workouts with timers, exercise GIFs, spoken instructions and PDF exports.

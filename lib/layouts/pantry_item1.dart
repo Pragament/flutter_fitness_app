@@ -11,7 +11,6 @@ import '../provider/providers.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'barcode_scanner_screen.dart';
 
-
 class PantryItemScreen extends ConsumerWidget {
   // Text Controller for Search
   final TextEditingController _searchController = TextEditingController();
@@ -19,7 +18,6 @@ class PantryItemScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
     // Watching state from providers
     final pantryItems = ref.watch(pantryItemsProvider);
 
@@ -27,12 +25,11 @@ class PantryItemScreen extends ConsumerWidget {
 
     final products = ref.watch(productsProvider);
 
-    List<ProductItem> filteredProducts = filterSortState['filteredProducts'] as List<ProductItem>;
-
+    List<ProductItem> filteredProducts =
+        filterSortState['filteredProducts'] as List<ProductItem>;
 
     // Extracting filtered items/products
     List<PantryItem> filteredPantryItems = filterSortState['filteredItems'];
-
 
     // Placeholder lists for items/products
     List<PantryItem> _items = pantryItems.isNotEmpty
@@ -45,8 +42,13 @@ class PantryItemScreen extends ConsumerWidget {
         actions: [
           // Dropdown for sorting criteria
           DropdownButton<String>(
-            value: filterSortState['sortCriteria']==''? null : filterSortState['sortCriteria'],
-            hint: const Text("Select Sort By", style: TextStyle(fontSize: 15),),
+            value: filterSortState['sortCriteria'] == ''
+                ? null
+                : filterSortState['sortCriteria'],
+            hint: const Text(
+              "Select Sort By",
+              style: TextStyle(fontSize: 15),
+            ),
             items: [
               'Name -- Asc to Desc',
               'Name -- Desc to Asc',
@@ -57,7 +59,10 @@ class PantryItemScreen extends ConsumerWidget {
             ].map((String value) {
               return DropdownMenuItem<String>(
                 value: value,
-                child: Text(value, style: TextStyle(fontSize: 13),),
+                child: Text(
+                  value,
+                  style: TextStyle(fontSize: 13),
+                ),
               );
             }).toList(),
             onChanged: (value) {
@@ -87,7 +92,6 @@ class PantryItemScreen extends ConsumerWidget {
                 ref.read(filterSortProvider.notifier).filterPantryItems(_items);
                 ref.read(filterSortProvider.notifier).filterProducts(products);
               },
-
               decoration: InputDecoration(
                 hintText: "Search items...",
                 prefixIcon: const Icon(Icons.search),
@@ -96,8 +100,12 @@ class PantryItemScreen extends ConsumerWidget {
                   onPressed: () {
                     _searchController.clear();
                     ref.read(searchQueryProvider.notifier).state = '';
-                    ref.read(filterSortProvider.notifier).filterPantryItems(_items);
-                    ref.read(filterSortProvider.notifier).filterProducts(products);
+                    ref
+                        .read(filterSortProvider.notifier)
+                        .filterPantryItems(_items);
+                    ref
+                        .read(filterSortProvider.notifier)
+                        .filterProducts(products);
                   },
                 ),
                 border: OutlineInputBorder(
@@ -109,31 +117,35 @@ class PantryItemScreen extends ConsumerWidget {
           // List of Items or Products
           Expanded(
             child: filteredPantryItems.isNotEmpty
-              ? _buildPantryList(filteredPantryItems, ref)
-              : filteredProducts.isNotEmpty
-                ? _buildProductList(filteredProducts, ref)
-                : Center(
-                child: ElevatedButton(
-                    onPressed: () {
-                      print("Clicked");
-                        if(ref.read(searchQueryProvider.notifier).state.isNotEmpty) {
-                          final newItem = PantryItem(
-                              id: const Uuid().v4(),
-                              name: ref.read(searchQueryProvider.notifier).state,
-                              imageUri: "",
-                              quantity: 1,
-                              unit: "Count",
-                              lastModified: DateTime.now(),
-                              modified: false
-                          );
-                          ref.read(pantryItemsProvider.notifier).addItem(newItem);
-                        }
-                      ref.read(searchQueryProvider.notifier).state = '';
-                        filteredPantryItems = filterSortState['filteredItems'];
-                    },
-                    child: Text("Click to add it to pantry")
-                )
-            ),
+                ? _buildPantryList(filteredPantryItems, ref)
+                : filteredProducts.isNotEmpty
+                    ? _buildProductList(filteredProducts, ref)
+                    : Center(
+                        child: ElevatedButton(
+                            onPressed: () {
+                              if (ref
+                                  .read(searchQueryProvider.notifier)
+                                  .state
+                                  .isNotEmpty) {
+                                final newItem = PantryItem(
+                                    id: const Uuid().v4(),
+                                    name: ref
+                                        .read(searchQueryProvider.notifier)
+                                        .state,
+                                    imageUri: "",
+                                    quantity: 1,
+                                    unit: "Count",
+                                    lastModified: DateTime.now(),
+                                    modified: false);
+                                ref
+                                    .read(pantryItemsProvider.notifier)
+                                    .addItem(newItem);
+                              }
+                              ref.read(searchQueryProvider.notifier).state = '';
+                              filteredPantryItems =
+                                  filterSortState['filteredItems'];
+                            },
+                            child: Text("Click to add it to pantry"))),
           ),
         ],
       ),
@@ -149,112 +161,142 @@ class PantryItemScreen extends ConsumerWidget {
   // Build the Pantry List
   Widget _buildPantryList(List<PantryItem> pantryItems, WidgetRef ref) {
     return pantryItems.isEmpty
-    ? Center(child: Text("No items available."))
-    : ListView.builder(
-      itemCount: pantryItems.length,
-      itemBuilder: (context, index) {
-        return Container(
-          margin: const EdgeInsets.all(7),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.grey[100],
-          ),
-          child: InkWell(
-            onLongPress: () =>
-                _showDeleteConfirmationDialog(ref, context, pantryItems[index].id),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const SizedBox(width: 10,),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(7),
-                  child: pantryItems[index].imageUri.isNotEmpty
-                      ? Image.network(
-                    pantryItems[index].imageUri,
-                    width: 40,
-                    errorBuilder: (context, error, stackTrace) => Icon(Icons.shopping_bag, size: 40),
-                  ) : Icon(Icons.shopping_bag, size: 40,),
+        ? Center(child: Text("No items available."))
+        : ListView.builder(
+            itemCount: pantryItems.length,
+            itemBuilder: (context, index) {
+              return Container(
+                margin: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: Colors.grey[100],
                 ),
-                Expanded(
-                  child: Column(
+                child: InkWell(
+                  onLongPress: () => _showDeleteConfirmationDialog(
+                      ref, context, pantryItems[index].id),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        pantryItems[index].name,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold),
+                      const SizedBox(
+                        width: 10,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Row(
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.remove),
-                                onPressed: () {
-                                  ref
-                                      .read(pantryItemsProvider.notifier)
-                                      .decrementQuantity(ref, index);
-                                }
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(7),
+                        child: pantryItems[index].imageUri.isNotEmpty
+                            ? Image.network(
+                                pantryItems[index].imageUri,
+                                width: 40,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Icon(Icons.shopping_bag, size: 40),
+                              )
+                            : Icon(
+                                Icons.shopping_bag,
+                                size: 40,
                               ),
-                              Text(
-                                ref.read(pantryItemsProvider.notifier).isModified(pantryItems[index].id)
-                                    ? "${pantryItems[index].quantity}*"
-                                    : pantryItems[index].quantity.toString(),
-                                style: TextStyle(
-                                  color: ref.read(pantryItemsProvider.notifier).isModified(pantryItems[index].id)
-                                      ? Colors.orange
-                                      : Colors.black,
-                                  fontWeight: FontWeight.bold,
+                      ),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Text(
+                              pantryItems[index].name,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Row(
+                                  children: [
+                                    IconButton(
+                                        icon: const Icon(Icons.remove),
+                                        onPressed: () {
+                                          ref
+                                              .read(
+                                                  pantryItemsProvider.notifier)
+                                              .decrementQuantity(ref, index);
+                                        }),
+                                    Text(
+                                      ref
+                                              .read(
+                                                  pantryItemsProvider.notifier)
+                                              .isModified(pantryItems[index].id)
+                                          ? "${pantryItems[index].quantity}*"
+                                          : pantryItems[index]
+                                              .quantity
+                                              .toString(),
+                                      style: TextStyle(
+                                        color: ref
+                                                .read(pantryItemsProvider
+                                                    .notifier)
+                                                .isModified(
+                                                    pantryItems[index].id)
+                                            ? Colors.orange
+                                            : Colors.black,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.add),
+                                      onPressed: () => ref
+                                          .read(pantryItemsProvider.notifier)
+                                          .incrementQuantity(ref, index),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.add),
-                                onPressed: () => ref
-                                    .read(pantryItemsProvider.notifier)
-                                    .incrementQuantity(ref, index),
-                              ),
-
-                            ],
-                          ),
-                          DropdownButton<String>(
-                            value: pantryItems[index].unit,
-                            items: ['Count', 'Grams', 'Kg'].map((String value) {
-                              return DropdownMenuItem<String>(
-                                value: value,
-                                child: Text(value),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              if (value != null) {
-                                final updatedItem = pantryItems[index].copyWith(unit: value);
-                                ref.read(pantryItemsProvider.notifier).saveUpdatedItemFromButton(updatedItem);
-                              }
-                            },
-                          ),
-                          !ref.read(filterSortProvider.notifier).isShoppingMode && ref.read(pantryItemsProvider.notifier).isModified(pantryItems[index].id)
-                              ? IconButton(
-                            icon: const Icon(Icons.save, size: 25,),
-                            onPressed: () => ref
-                                .read(pantryItemsProvider.notifier)
-                                .saveUpdatedItemFromButton(pantryItems[index]),
-                          )
-                              : SizedBox(width: 30,),
-                        ],
+                                DropdownButton<String>(
+                                  value: pantryItems[index].unit,
+                                  items: ['Count', 'Grams', 'Kg']
+                                      .map((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+                                  onChanged: (value) {
+                                    if (value != null) {
+                                      final updatedItem = pantryItems[index]
+                                          .copyWith(unit: value);
+                                      ref
+                                          .read(pantryItemsProvider.notifier)
+                                          .saveUpdatedItemFromButton(
+                                              updatedItem);
+                                    }
+                                  },
+                                ),
+                                !ref
+                                            .read(filterSortProvider.notifier)
+                                            .isShoppingMode &&
+                                        ref
+                                            .read(pantryItemsProvider.notifier)
+                                            .isModified(pantryItems[index].id)
+                                    ? IconButton(
+                                        icon: const Icon(
+                                          Icons.save,
+                                          size: 25,
+                                        ),
+                                        onPressed: () => ref
+                                            .read(pantryItemsProvider.notifier)
+                                            .saveUpdatedItemFromButton(
+                                                pantryItems[index]),
+                                      )
+                                    : SizedBox(
+                                        width: 30,
+                                      ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+              );
+            },
+          );
   }
 
   Widget _buildProductList(List<ProductItem> products, WidgetRef ref) {
-    print("Length: ${products.length}");
     return ListView.builder(
       itemCount: products.length,
       itemBuilder: (context, index) {
@@ -269,20 +311,20 @@ class PantryItemScreen extends ConsumerWidget {
             leading: Image.network(
               products[index].imageUrl,
               width: 40,
-              errorBuilder: (context, error, stackTrace) => Icon(Icons.shopping_bag, size: 40),
+              errorBuilder: (context, error, stackTrace) =>
+                  Icon(Icons.shopping_bag, size: 40),
             ),
             title: Text(products[index].name),
             trailing: IconButton(
                 icon: const Icon(Icons.add),
                 onPressed: () {
                   ref.watch(pantryItemsProvider);
-                  ref.read(productsProvider.notifier)
+                  ref
+                      .read(productsProvider.notifier)
                       .addProductToPantry(ref, products[index]);
                   ref.read(filterSortProvider.notifier).toggleProductMode();
                   // Navigator.pop(context);
-                }
-
-            ),
+                }),
           ),
         );
       },
@@ -290,7 +332,8 @@ class PantryItemScreen extends ConsumerWidget {
   }
 
   // Confirmation Dialog for Deletion
-  void _showDeleteConfirmationDialog(WidgetRef ref, BuildContext context, String index) {
+  void _showDeleteConfirmationDialog(
+      WidgetRef ref, BuildContext context, String index) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -316,7 +359,7 @@ class PantryItemScreen extends ConsumerWidget {
       },
     );
   }
-  
+
   // Barcode scanning method with robust error handling and fallback
   Future<void> _scanBarcode(BuildContext context, WidgetRef ref) async {
     final barcode = await Navigator.of(context).push(
@@ -326,49 +369,60 @@ class PantryItemScreen extends ConsumerWidget {
     );
 
     if (barcode != null) {
-      print('Scanned barcode: $barcode');
-      
+      if (!context.mounted) return;
+      final lookup = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Look up this barcode online?'),
+          content: const Text(
+              'The scanned barcode will be sent to expressjs-api-barcode-random.onrender.com to look up product details. The service also receives normal network information such as your IP address. Camera images stay on your device.'),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancel')),
+            FilledButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Look up')),
+          ],
+        ),
+      );
+      if (lookup != true || !context.mounted) return;
+
       // Special handling for test barcode "code123" to meet requirements
       if (barcode == "code123") {
-        print('Detected test barcode: code123');
-        
         try {
           // Try to connect to API first
-          final response = await http.get(
-            Uri.parse('https://expressjs-api-barcode-random.onrender.com/product/code123')
-          ).timeout(Duration(seconds: 5)); // Add timeout to prevent long waits
-          
-          print('API Response Status: ${response.statusCode}');
-          print('API Response Body: ${response.body}');
-          
+          final response = await http
+              .get(Uri.parse(
+                  'https://expressjs-api-barcode-random.onrender.com/product/code123'))
+              .timeout(
+                  Duration(seconds: 5)); // Add timeout to prevent long waits
+
           // Check if we got a successful response
           if (response.statusCode == 200) {
             // Success! Add product directly without showing dialog
             final newItem = PantryItem(
               id: const Uuid().v4(),
-              name: "Product from API", 
+              name: "Product from API",
               imageUri: "",
               quantity: 1,
               unit: "Count",
               lastModified: DateTime.now(),
               modified: false,
             );
-            
+
             ref.read(pantryItemsProvider.notifier).addItem(newItem);
-            
+
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Added Product from API to pantry')),
             );
             return; // Exit method, don't show dialog
           } else {
             // API returned error status, log it
-            print('API returned error: ${response.statusCode}');
           }
         } catch (e) {
           // API request failed completely, log error
-          print('API request failed: $e');
-          
-          
+
           // This ensures the app behavior matches requirements even if API is down
           final newItem = PantryItem(
             id: const Uuid().v4(),
@@ -379,25 +433,31 @@ class PantryItemScreen extends ConsumerWidget {
             lastModified: DateTime.now(),
             modified: false,
           );
-          
+
           ref.read(pantryItemsProvider.notifier).addItem(newItem);
-          
+
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Added Demo Product to pantry (API fallback)')),
+            SnackBar(
+                content: Text('Added Demo Product to pantry (API fallback)')),
           );
           return; // Exit method, don't show dialog
         }
       } else {
         // For all other barcodes, try API first
         try {
-          final response = await http.get(
-            Uri.parse('https://expressjs-api-barcode-random.onrender.com/product/$barcode')
-          ).timeout(Duration(seconds: 5));
-          
+          final response = await http
+              .get(Uri(
+                  scheme: 'https',
+                  host: 'expressjs-api-barcode-random.onrender.com',
+                  pathSegments: ['product', barcode.toString()]))
+              .timeout(Duration(seconds: 5));
+
           if (response.statusCode == 200) {
             try {
               final data = json.decode(response.body);
-              if (data != null && data is Map<String, dynamic> && data.containsKey('name')) {
+              if (data != null &&
+                  data is Map<String, dynamic> &&
+                  data.containsKey('name')) {
                 // API returned valid product data
                 final newItem = PantryItem(
                   id: const Uuid().v4(),
@@ -408,23 +468,19 @@ class PantryItemScreen extends ConsumerWidget {
                   lastModified: DateTime.now(),
                   modified: false,
                 );
-                
+
                 ref.read(pantryItemsProvider.notifier).addItem(newItem);
-                
+
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Added ${newItem.name} to pantry')),
                 );
                 return; // Exit method, don't show dialog
               }
-            } catch (e) {
-              print('Error parsing API response: $e');
-            }
+            } catch (e) {}
           }
-        } catch (e) {
-          print('API request failed for barcode $barcode: $e');
-        }
+        } catch (e) {}
       }
-      
+
       // If we get here, either API failed or product not found
       // Show dialog to manually enter details
       _showAddItemDialog(context, ref, barcode);
@@ -436,75 +492,73 @@ class PantryItemScreen extends ConsumerWidget {
     final nameController = TextEditingController();
     final quantityController = TextEditingController(text: '1');
     String selectedUnit = 'Count';
-    
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (context, setState) {
-            return AlertDialog(
-              title: Text('Add Item (Barcode: $barcode)'),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextField(
-                      controller: nameController,
-                      decoration: const InputDecoration(labelText: 'Item Name'),
-                    ),
-                    TextField(
-                      controller: quantityController,
-                      decoration: const InputDecoration(labelText: 'Quantity'),
-                      keyboardType: TextInputType.number,
-                    ),
-                    DropdownButton<String>(
-                      value: selectedUnit,
-                      items: ['Count', 'Grams', 'Kg'].map((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        if (value != null) {
-                          setState(() {
-                            selectedUnit = value;
-                          });
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    if (nameController.text.isNotEmpty) {
-                      final newItem = PantryItem(
-                        id: const Uuid().v4(),
-                        name: nameController.text,
-                        imageUri: "",
-                        quantity: int.tryParse(quantityController.text) ?? 1,
-                        unit: selectedUnit,
-                        lastModified: DateTime.now(),
-                        modified: false,
+        return StatefulBuilder(builder: (context, setState) {
+          return AlertDialog(
+            title: Text('Add Item (Barcode: $barcode)'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: nameController,
+                    decoration: const InputDecoration(labelText: 'Item Name'),
+                  ),
+                  TextField(
+                    controller: quantityController,
+                    decoration: const InputDecoration(labelText: 'Quantity'),
+                    keyboardType: TextInputType.number,
+                  ),
+                  DropdownButton<String>(
+                    value: selectedUnit,
+                    items: ['Count', 'Grams', 'Kg'].map((String value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
                       );
-                      ref.read(pantryItemsProvider.notifier).addItem(newItem);
-                      Navigator.of(context).pop();
-                    }
-                  },
-                  child: const Text('Add'),
-                ),
-              ],
-            );
-          }
-        );
+                    }).toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          selectedUnit = value;
+                        });
+                      }
+                    },
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: const Text('Cancel'),
+              ),
+              TextButton(
+                onPressed: () {
+                  if (nameController.text.isNotEmpty) {
+                    final newItem = PantryItem(
+                      id: const Uuid().v4(),
+                      name: nameController.text,
+                      imageUri: "",
+                      quantity: int.tryParse(quantityController.text) ?? 1,
+                      unit: selectedUnit,
+                      lastModified: DateTime.now(),
+                      modified: false,
+                    );
+                    ref.read(pantryItemsProvider.notifier).addItem(newItem);
+                    Navigator.of(context).pop();
+                  }
+                },
+                child: const Text('Add'),
+              ),
+            ],
+          );
+        });
       },
     );
   }

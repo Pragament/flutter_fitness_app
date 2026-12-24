@@ -51,7 +51,7 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
   final theme = pw.ThemeData.withFont(base: regular, bold: bold);
   final doc = pw.Document(
       title: _printText(workout.title),
-      author: 'Just Another Workout Timer',
+      author: 'fitness with TechNikh',
       compress: true);
   final accent = PdfColor.fromHex('#205C66');
   final previews = <String, List<pw.MemoryImage>>{};
@@ -246,7 +246,7 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
                 child: pw.Row(
                     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                     children: [
-                      pw.Text('Just Another Workout Timer',
+                      pw.Text('fitness with TechNikh',
                           style: const pw.TextStyle(
                               fontSize: 7, color: PdfColors.grey600)),
                       pw.Text('${index + 1} / ${pages.length}',

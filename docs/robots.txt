@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pragament.github.io/flutter_fitness_app/sitemap.xml

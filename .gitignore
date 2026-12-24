@@ -52,3 +52,16 @@ lib/oss_licenses.dart
 
 # Local generated PDFs
 /output/pdf/
+
+# Local credentials and uploaded screenshots
+/android/key.properties
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+.codex-attachments/
+
+/android/.signing/
+
+/output/releases/

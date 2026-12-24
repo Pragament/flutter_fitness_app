@@ -93,7 +93,8 @@ class JAWTApp extends StatelessWidget {
     return DynamicColorBuilder(
       builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) =>
           MaterialApp(
-        title: 'Just Another Workout Timer',
+        title: 'fitness with TechNikh',
+        debugShowCheckedModeBanner: false,
         themeMode: _brightness,
         theme: ThemeData(
           useMaterial3: true,

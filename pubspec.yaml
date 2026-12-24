@@ -1,8 +1,8 @@
 name: 'just_another_workout_timer'
-version: '1.13.0'
+version: '1.0.0+1'
 environment: 
   sdk: '>=3.4.0'
-description: Just Another Workout Timer
+description: A configurable workout timer with exercise instructions, GIFs, speech and PDF exports.
 
 dependencies:
   collection: '^1.18.0'
@@ -97,7 +97,7 @@ flutter_native_splash:
 
 script_runner:
   scripts:
-    - licenses: dart pub run flutter_oss_licenses:generate.dart
+    - licenses: python3 tool/generate_licenses.py
     - translations: dart run intl_utils:generate
     - launcher_icons: flutter pub run flutter_launcher_icons
     - native_splash: flutter pub run flutter_native_splash:create

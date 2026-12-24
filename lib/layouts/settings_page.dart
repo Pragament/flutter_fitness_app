@@ -248,6 +248,24 @@ class SettingsPageState extends State<SettingsPage> {
             subtitle: Text(S.of(context).AnnounceUpcomingExerciseDesc),
             disabled: !TTSHelper.available,
           ),
+          const PrefTitle(title: Text('About and privacy')),
+          const PrefLabel(
+            title: Text('General fitness tool'),
+            subtitle: Text(
+                'This app is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.'),
+          ),
+          PrefLabel(
+            title: const Text('Privacy policy'),
+            subtitle: const Text(
+                'How workouts, barcode lookups, speech and exports use data'),
+            onTap: () => launchUrlString(
+                'https://pragament.github.io/flutter_fitness_app/privacy.html'),
+          ),
+          PrefLabel(
+            title: const Text('App website and support'),
+            onTap: () => launchUrlString(
+                'https://pragament.github.io/flutter_fitness_app/'),
+          ),
           PrefTitle(
             title: Text(
               S.of(context).licenses,
@@ -258,7 +276,7 @@ class SettingsPageState extends State<SettingsPage> {
             subtitle: Text(S.of(context).reportIssuesOrRequestAFeature),
             onTap: () {
               launchUrlString(
-                'https://github.com/blockbasti/just_another_workout_timer',
+                'https://github.com/Pragament/flutter_fitness_app',
               );
             },
           ),

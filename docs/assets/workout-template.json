@@ -1,0 +1,29 @@
+{
+  "workouts": [
+    {
+      "title": "My workout",
+      "notes": "",
+      "version": 2,
+      "sets": [
+        {
+          "repetitions": 2,
+          "exercises": [
+            {"name": "Warm up", "duration": 60},
+            {
+              "name": "Glute bridge",
+              "gifId": "glute-bridge",
+              "duration": 30,
+              "setup": "Describe the starting position and equipment.",
+              "steps": "Describe the movement in order.",
+              "formCues": "Add technique reminders.",
+              "commonMistakes": "Describe mistakes to avoid.",
+              "setsAndReps": "Add optional sets and reps guidance.",
+              "makingItHarder": "Describe an optional progression."
+            },
+            {"name": "Rest", "duration": 15}
+          ]
+        }
+      ]
+    }
+  ]
+}

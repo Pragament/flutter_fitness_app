@@ -1,122 +1,54 @@
-<img src="https://github.com/user-attachments/assets/4a71dd1e-35c6-4be7-a828-0b14fb339604" width="250px" />
+# fitness with TechNikh
 
-<!-- PROJECT SHIELDS -->
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
-<a href="https://weblate.bblock.dev/engage/just-another-workout-timer/">
-<img src="https://weblate.bblock.dev/widgets/just-another-workout-timer/-/app/svg-badge.svg" alt="Übersetzungsstatus" />
-</a>
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X8X8827HU)
-![GitHub Workflow Status (branch)](https://img.shields.io/github/workflow/status/blockbasti/just_another_workout_timer/CI/main?style=for-the-badge)
-![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/blockbasti/just_another_workout_timer?style=for-the-badge)
-![F-Droid](https://img.shields.io/f-droid/v/com.blockbasti.justanotherworkouttimer?style=for-the-badge)
+A configurable Flutter workout timer by Pragament. Create timed workouts with repeated sets, rest periods, optional exercise GIFs and movement instructions. Follow spoken instructions and customizable subtitles, use landscape fullscreen or Android screen mirroring, and export compact PDFs.
 
-<!-- PROJECT LOGO -->
-<br />
-<p align="center">
-  <a href="https://github.com/blockbasti/just_another_workout_timer">
-    <img src="/assets/ic_launcher.png" alt="Logo" width="80" height="80">
-  </a>
+[App website](https://pragament.github.io/flutter_fitness_app/) · [Privacy policy](https://pragament.github.io/flutter_fitness_app/privacy.html) · [Support](mailto:support@pragament.com)
 
-  <h3 align="center">Just Another Workout Timer</h3>
+## Features
 
-  <p align="center">
-    A simple timer for your workouts, built with Flutter!
-    <br />
-    <a href="https://f-droid.org/packages/com.blockbasti.justanotherworkouttimer">
-        <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-        alt="Get it on F-Droid"
-             height="80"></a>
-    <a href="https://github.com/blockbasti/just_another_workout_timer/releases/latest">
-        <img src="/assets/get-it-on-github.png"
-        alt="Get it on GitHub"
-             height="80"></a>
-    <br />
-      <p>
-        NOTE: Due to the process of releasing updates on F-Droid, the version there can be outdated for a few days.
-        The version on GitHub will always be the latest. Keep in mind, that the F-Droid and GitHub versions are not compatible with each other.
-        If you switch, you will loose ALL your data. You need to  <a href="#how-to-backup--restore-your-workouts">backup your workouts</a> to keep them.
-      </p>
+- Workout editor, local storage, backups and JSON import with a preview before saving.
+- Downloadable JSON template, GIF catalog and copyable AI prompt; exercise names limited to 30 characters.
+- Optional Setup, Steps, Form cues, Common mistakes, Sets and reps, and Making it harder sections. Expand or collapse all; collapsed by default.
+- Automatic instruction playback with multiple selections. TTS availability depends on installed engines and voices.
+- Subtitle position, foreground/background colors, size, font and bold settings.
+- Portrait and landscape playback, licensed bundled GIFs, Android system screen mirroring.
+- PDF export with 1–3 columns and first/middle GIF frames.
+- Optional pantry and barcode product lookup, with confirmation before sending a scanned barcode online.
 
+Workout planning and playback work locally. Online product services, some system voices and mirroring have their own network requirements. See the privacy policy for data flows and SDK diagnostics.
 
-<!-- TABLE OF CONTENTS -->
-<details open="open">
-  <summary><h2 style="display: inline-block">Table of Contents</h2></summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#screenshots">Screenshots</a></li>
-		<li><a href="#how-to-backup--restore-your-workouts">How To Backup & Restore Your Workouts</a></li>
-      </ul>
-    </li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-  </ol>
-</details>
+## Development
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+Use Flutter **3.47.9**, Java 21 for Gradle, Android SDK 36 and NDK 28.2.13676358. Dart package imports retain the upstream name `just_another_workout_timer`; the new Android application ID is `com.pragament.fitnesswithtechnikh`.
 
-* Create complex workouts easily
-* Define your own exercises with custom durations
-* Add exercises to custom sets
-* Text-to-Speech announcements
-* Modern Material Design built with Flutter
-* Ad-free
-* Free and Open-Source
+```sh
+bash tool/generate.sh
+dart run test/workout_import_check.dart
+flutter test
+flutter run
+# Web preview
+flutter run -d chrome
+```
 
-### Screenshots
+`tool/generate.sh` resolves dependencies and generates localizations, serializers and dependency licenses. Its license helper uses a temporary SDK view for compatibility with modern Flutter; it does not edit your SDK.
 
-<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" alt="Workout Screen" width="250">
-<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" alt="Home Screen" width="250">
-<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" alt="Builder Screen" width="250">
-<img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg" alt="Settings Screen" width="250">
+```sh
+flutter build web --release --no-wasm-dry-run
+# Configure upload signing before building a release:
+flutter build appbundle --release
+python3 tool/check_android_bundle.py build/app/outputs/bundle/release/app-release.aab --require-signature
+```
 
-### How To Backup & Restore Your Workouts
-You can export individual workouts or create an export of all your workouts and import them later. You can also transfer them to another device.
+Debug builds use the `.debug` package suffix. Release builds fail if upload signing is absent; they never fall back to a debug signing key. [Release instructions and Play Console checklist](distribution/PLAY_STORE.md), [store listing](distribution/STORE_LISTING.md), and [data flow review](distribution/DATA_SAFETY.md).
 
-<!-- ROADMAP -->
-## Roadmap
+## Website
 
-See the [open issues](https://github.com/blockbasti/just_another_workout_timer/issues) for a list of proposed features (and known issues).
+`docs/` is a standalone static website for GitHub Pages, published from the `dev` branch’s `/docs` directory. It has no build step, external fonts or analytics scripts. Preview with `python3 -m http.server 8081 --directory docs`.
 
-<!-- CONTRIBUTING -->
-## Contributing
+## License and credits
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+App source is licensed under **GNU AGPL-3.0**, as provided in [LICENSE](LICENSE). This project builds on [Just Another Workout Timer](https://github.com/blockbasti/just_another_workout_timer) by blockbasti and its contributors. The Dart package name and existing attribution are retained.
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Exercise GIFs: Laurent Wu’s [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset), **CC BY 4.0**. Per-file attribution is in [the catalog](assets/exercise_gifs/catalog.json). Noto Sans fonts use **SIL OFL 1.1**. Third-party dependency notices appear in app settings; the vendored Soundpool plugin retains its original license.
 
-### Building the app
-
-1. Run `flutter pub get`
-2. Install [script_runner](https://pub.dev/packages/script_runner) by running `flutter pub global activate script_runner`
-3. Run `scr build`
-4. Run `flutter build apk` or run using your IDE
-
-<!-- LICENSE -->
-## License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/blockbasti/just_another_workout_timer.svg?style=for-the-badge
-[contributors-url]: https://github.com/blockbasti/just_another_workout_timer/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/blockbasti/just_another_workout_timer.svg?style=for-the-badge
-[forks-url]: https://github.com/blockbasti/just_another_workout_timer/network/members
-[stars-shield]: https://img.shields.io/github/stars/blockbasti/just_another_workout_timer.svg?style=for-the-badge
-[stars-url]: https://github.com/blockbasti/just_another_workout_timer/stargazers
-[issues-shield]: https://img.shields.io/github/issues/blockbasti/just_another_workout_timer.svg?style=for-the-badge
-[issues-url]: https://github.com/blockbasti/just_another_workout_timer/issues
-[license-shield]: https://img.shields.io/github/license/blockbasti/just_another_workout_timer.svg?style=for-the-badge
-[license-url]: https://github.com/blockbasti/just_another_workout_timer/blob/master/LICENSE
+This is a general fitness timer, not a medical device. It does not diagnose, treat, cure or prevent medical conditions. Seek qualified medical advice when appropriate.
