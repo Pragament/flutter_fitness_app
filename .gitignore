@@ -65,3 +65,6 @@ lib/oss_licenses.dart
 /android/.signing/
 
 /output/releases/
+
+# Android tooling caches in vendored plugins
+/third_party/**/.gradle/
