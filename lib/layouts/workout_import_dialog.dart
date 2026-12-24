@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
+import '../utils/exercise_gif_catalog.dart';
 import '../widgets/exercise_details.dart';
 import '../utils/workout_import.dart';
 
@@ -40,6 +41,15 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
       final text = await readWorkoutImport();
       if (text == null) return;
       final workouts = parseWorkoutImport(text);
+      final catalogIds =
+          (await ExerciseGifCatalog.load()).map((entry) => entry.id).toSet();
+      for (final exercise
+          in workouts.expand((w) => w.sets).expand((s) => s.exercises)) {
+        if (exercise.gifId != null && !catalogIds.contains(exercise.gifId)) {
+          throw FormatException(
+              'Unknown GIF ID: ${exercise.gifId}. Download the GIF catalog for supported IDs.');
+        }
+      }
       final keys = (await getAllWorkouts())
           .map((w) => Utils.removeSpecialChar(w.title))
           .toSet();
@@ -195,10 +205,49 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                       label: const Text('Download JSON template'),
                     ),
                     const SizedBox(height: 12),
+                    Text('Exercise GIF catalog',
+                        style: Theme.of(context).textTheme.titleMedium),
+                    const Text(
+                        'Download the list of bundled GIF IDs, filenames, descriptions, and credits. Set gifId on an exercise to reference one. Only use matching movements.'),
+                    TextButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () async {
+                              try {
+                                await downloadJsonFile(
+                                    'exercise-gif-catalog.json',
+                                    await ExerciseGifCatalog.exportJson());
+                              } catch (_) {
+                                if (mounted)
+                                  setState(() => _error =
+                                      'Could not download the GIF catalog. Please try again.');
+                              }
+                            },
+                      icon: const Icon(Icons.download),
+                      label: const Text('Download GIF catalog'),
+                    ),
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: const Text('Browse GIF catalog'),
+                      children: [
+                        FutureBuilder<List<ExerciseGifEntry>>(
+                          future: ExerciseGifCatalog.load(),
+                          builder: (context, snapshot) => Column(children: [
+                            for (final entry
+                                in snapshot.data ?? <ExerciseGifEntry>[])
+                              ListTile(
+                                  title: Text(entry.name),
+                                  subtitle: Text(
+                                      '${entry.id} • ${entry.fileName}\n${entry.description}\n${entry.json['author']} • ${entry.json['license']}')),
+                          ]),
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 12),
                     Text('Create JSON with AI',
                         style: Theme.of(context).textTheme.titleMedium),
                     const Text(
-                        'Upload the template to your AI assistant, then paste this prompt and replace the workout request. Exercise names must be 30 characters or fewer.'),
+                        'Upload the template and GIF catalog to your AI assistant, then paste this prompt and replace the workout request. Exercise names must be 30 characters or fewer.'),
                     TextButton.icon(
                       onPressed: () async {
                         try {

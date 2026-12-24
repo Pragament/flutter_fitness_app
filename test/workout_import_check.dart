@@ -7,10 +7,14 @@ void main() {
     throw StateError('Template must round-trip with correct duration');
   }
   final exercise = workouts.single.sets.single.exercises[1];
+  if (exercise.gifId != 'glute-bridge')
+    throw StateError('Template GIF reference missing');
   if (exercise.details.values.any((value) => value == null)) {
     throw StateError('Template details were lost');
   }
   final roundTrip = parseWorkoutImport(jsonEncode(workouts.single.toJson()));
+  if (roundTrip.single.sets.single.exercises[1].gifId != exercise.gifId)
+    throw StateError('GIF reference did not round-trip');
   if (roundTrip.single.sets.single.exercises[1].steps != exercise.steps) {
     throw StateError('Exercise details did not round-trip');
   }
@@ -24,6 +28,9 @@ void main() {
     throw StateError('Single import failed');
   parseWorkoutImport(workoutTemplate.replaceFirst('Warm up', 'a' * 30));
   final invalid = [
+    workoutTemplate.replaceFirst(
+        '"gifId": "glute-bridge"', '"gifId": "../file.gif"'),
+    workoutTemplate.replaceFirst('"gifId": "glute-bridge"', '"gifId": 42'),
     workoutTemplate.replaceFirst(
         '"steps": "Describe the movement in order."', '"steps": []'),
     workoutTemplate.replaceFirst('Warm up', 'a' * 31),

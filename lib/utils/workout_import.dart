@@ -12,7 +12,8 @@ const workoutTemplate = '''{
           "exercises": [
             {"name": "Warm up", "duration": 60},
             {
-              "name": "Exercise",
+              "name": "Glute bridge",
+              "gifId": "glute-bridge",
               "duration": 30,
               "setup": "Describe the starting position and equipment.",
               "steps": "Describe the movement in order.",
@@ -32,7 +33,7 @@ const workoutTemplate = '''{
 const workoutAiPrompt =
     '''Use the uploaded workout-template.json as the exact JSON structure for my workout request below.
 
-Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", "version": 2, and at least one set. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". Do not add IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
+Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", "version": 2, and at least one set. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". If an exercise matches an entry in the uploaded exercise-gif-catalog.json, set optional "gifId" to that exact catalog ID. Omit "gifId" when no exact movement matches; do not invent IDs or substitute weighted or machine variants. GIFs are general movement illustrations, not postoperative guidance. Do not add exercise IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
 
 My workout request:
 [Describe the workout, exercises, timing, rest periods, and repetitions here.]
@@ -77,6 +78,13 @@ List<Workout> parseWorkoutImport(String text) {
               (exercise['duration'] as int) < 1) {
             throw const FormatException(
                 'Each exercise needs a name and a positive duration in seconds.');
+          }
+          final gifId = exercise['gifId'];
+          if (gifId != null &&
+              (gifId is! String ||
+                  !RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$').hasMatch(gifId))) {
+            throw const FormatException(
+                'gifId must be an ID from the GIF catalog.');
           }
           for (final field in Exercise.detailLabels.keys) {
             if (exercise[field] != null && exercise[field] is! String) {

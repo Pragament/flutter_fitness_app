@@ -138,3 +138,11 @@ Future<List<Workout>> getAllWorkouts() async {
       (await Future.wait(titles.map((t) async => await loadWorkout(title: t))));
   return Utils.sortWorkouts(list);
 }
+
+Future<void> downloadJsonFile(String fileName, String contents) async {
+  await FlutterFileDialog.saveFile(
+      params: SaveFileDialogParams(
+    data: Uint8List.fromList(utf8.encode(contents)),
+    fileName: fileName,
+  ));
+}

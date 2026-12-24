@@ -57,6 +57,7 @@ Exercise _$ExerciseFromJson(Map<String, dynamic> json) {
     id: json['id'] as String?,
     name: json['name'] as String? ?? 'Exercise',
     duration: (json['duration'] as num?)?.toInt() ?? 30,
+    gifId: json['gifId'] as String?,
     setup: json['setup'] as String?,
     steps: json['steps'] as String?,
     formCues: json['formCues'] as String?,
@@ -79,6 +80,7 @@ Map<String, dynamic> _$ExerciseToJson(Exercise instance) {
     }
   }
 
+  writeNotNull('gifId', instance.gifId);
   writeNotNull('setup', instance.setup);
   writeNotNull('steps', instance.steps);
   writeNotNull('formCues', instance.formCues);

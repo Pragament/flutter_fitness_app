@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher_string.dart';
+import '../utils/exercise_gif_catalog.dart';
+
+class ExerciseGif extends StatelessWidget {
+  final String? gifId;
+  final double height;
+  const ExerciseGif({super.key, required this.gifId, this.height = 180});
+  @override
+  Widget build(BuildContext context) {
+    if (gifId == null || gifId!.isEmpty) return const SizedBox.shrink();
+    return FutureBuilder<ExerciseGifEntry?>(
+      future: ExerciseGifCatalog.find(gifId!),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done)
+          return const SizedBox.shrink();
+        final entry = snapshot.data;
+        if (entry == null)
+          return const Text('GIF unavailable in this app version.');
+        return Column(children: [
+          Image.asset(
+            entry.assetPath,
+            height: height,
+            fit: BoxFit.contain,
+            semanticLabel: entry.description,
+            errorBuilder: (_, __, ___) =>
+                const Text('GIF could not be loaded.'),
+          ),
+          TextButton(
+            onPressed: () => launchUrlString(entry.json['source'] as String),
+            child: Text(
+                '${entry.name} • ${entry.json['author']} • ${entry.json['license']}',
+                style: Theme.of(context).textTheme.bodySmall),
+          ),
+        ]);
+      },
+    );
+  }
+}

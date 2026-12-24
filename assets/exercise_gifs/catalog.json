@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "gifs": [
+    {
+      "id": "walking",
+      "name": "Walking",
+      "fileName": "walking.gif",
+      "description": "Walking cycle on level ground; shared by warm-up and cool-down entries.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/walking.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute Bridge",
+      "fileName": "glute-bridge.gif",
+      "description": "Bodyweight glute bridge with bent knees and feet on the floor.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/glute-bridge.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "clamshell",
+      "name": "Clamshell",
+      "fileName": "clamshell.gif",
+      "description": "Side-lying clamshell movement with bent knees; the same demonstration can reference either side.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/clamshell.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "side-lying-hip-abduction",
+      "name": "Side-Lying Hip Abduction",
+      "fileName": "side-lying-hip-abduction.gif",
+      "description": "Side-lying straight-leg hip abduction; the same demonstration can reference either side.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/side-lying-hip-abduction.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "sit-to-stand",
+      "name": "Sit-to-Stand",
+      "fileName": "sit-to-stand.gif",
+      "description": "Seated-to-standing movement using a chair.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/sit-to-stand.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "bodyweight-standing-leg-curl",
+      "name": "Bodyweight Standing Leg Curl",
+      "fileName": "bodyweight-standing-leg-curl.gif",
+      "description": "Standing bodyweight knee-flexion demonstration, without added resistance.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/bodyweight-standing-leg-curl.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "id": "bodyweight-standing-calf-raise",
+      "name": "Bodyweight Standing Calf Raise",
+      "fileName": "bodyweight-standing-calf-raise.gif",
+      "description": "Standing bodyweight heel-raise demonstration, without added resistance.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/bodyweight-standing-calf-raise.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    }
+  ]
+}

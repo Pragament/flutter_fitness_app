@@ -83,6 +83,7 @@ class Exercise {
       {String? id,
       this.name = 'Exercise',
       this.duration = 30,
+      this.gifId,
       this.setup,
       this.steps,
       this.formCues,
@@ -100,6 +101,9 @@ class Exercise {
 
   @JsonKey(required: true, defaultValue: 30)
   int duration;
+
+  @JsonKey(includeIfNull: false)
+  String? gifId;
 
   @JsonKey(includeIfNull: false)
   String? setup;
@@ -133,6 +137,7 @@ class Exercise {
       };
 
   bool get hasDetails =>
+      (gifId?.isNotEmpty ?? false) ||
       details.values.any((value) => value?.trim().isNotEmpty ?? false);
 
   void setDetail(String field, String value) {

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:just_another_workout_timer/utils/timetable.dart';
 import 'package:prefs/prefs.dart';
 import 'package:provider/provider.dart';
-import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../generated/l10n.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
 import '../widgets/exercise_details.dart';
+import '../widgets/tv_cast_button.dart';
+import '../widgets/exercise_gif.dart';
+import '../widgets/workout_exercise_list.dart';
 
 class WorkoutPage extends StatelessWidget {
   final Workout workout;
@@ -48,14 +50,10 @@ class WorkoutPageState extends State<WorkoutPageContent> {
 
   final _detailsController = DetailsExpansionController();
 
-  final ItemScrollController _itemScrollController = ItemScrollController();
-  final ItemPositionsListener _itemPositionsListener =
-      ItemPositionsListener.create();
-
   @override
   void dispose() {
     _detailsController.dispose();
-    timetable.timerStop();
+    timetable.timerStop(notify: false);
     WakelockPlus.disable();
     super.dispose();
   }
@@ -65,60 +63,28 @@ class WorkoutPageState extends State<WorkoutPageContent> {
     super.initState();
     _workout = widget.workout;
     timetable = widget.timetable;
-    timetable.itemScrollController = _itemScrollController;
     if (Prefs.getBool('wakelock', true)) WakelockPlus.enable();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      timetable.buildTimetable();
+      if (mounted) timetable.buildTimetable();
     });
   }
 
-  Widget _buildCurrentSetList(Set? set) {
-    if (set == null) return Container();
-
-    var list = ScrollablePositionedList.builder(
-      itemBuilder: (context, index) => _buildSetItem(
-        set.exercises[index],
-        set.exercises.indexOf(timetable.currentExercise) == index,
-      ),
-      itemCount: set.exercises.length,
-      itemScrollController: _itemScrollController,
-      itemPositionsListener: _itemPositionsListener,
-      shrinkWrap: true,
-    );
-
-    if (!Prefs.getBool('expanded_setlist', false)) {
-      return SizedBox(
-        height: 217,
-        child: list,
+  Widget _buildCurrentSetList(Set set) => WorkoutExerciseList(
+        key: const ValueKey('current-exercise-list'),
+        exerciseSet: set,
+        activeExercise: timetable.currentExercise,
+        expanded: Prefs.getBool('expanded_setlist', false),
+        followActive: true,
+        itemBuilder: _buildSetItem,
       );
-    } else {
-      return list;
-    }
-  }
 
-  Widget _buildNextSetList(Set? set) {
-    if (set == null) return Container();
-
-    return SizedBox(
-      height: 217,
-      child: ListView.builder(
-        itemBuilder: (context, index) {
-          if (index < set.exercises.length) {
-            return _buildSetItem(
-              set.exercises[index],
-              set.exercises.indexOf(timetable.currentExercise) == index,
-            );
-          } else {
-            return Container();
-          }
-        },
-        itemCount: set.exercises.length,
-        primary: false,
-        shrinkWrap: true,
-      ),
-    );
-  }
+  Widget _buildNextSetList(Set set) => WorkoutExerciseList(
+        key: const ValueKey('next-exercise-list'),
+        exerciseSet: set,
+        activeExercise: null,
+        itemBuilder: _buildSetItem,
+      );
 
   Widget _buildSetItem(Exercise exercise, bool active) => Column(
         key: ValueKey(exercise),
@@ -134,7 +100,7 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                   .durationWithTime(Utils.formatSeconds(exercise.duration)),
             ),
           ),
-          ExerciseDetails(exercise: exercise, controller: _detailsController)
+          ExerciseDetails(exercise: exercise, controller: _detailsController),
         ],
       );
 
@@ -146,7 +112,9 @@ class WorkoutPageState extends State<WorkoutPageContent> {
     return WillPopScope(
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_workout.title),
+          title: Text(_workout.title,
+              maxLines: 1, overflow: TextOverflow.ellipsis),
+          actions: [TvCastButton(onOpenSettings: timetable.timerStop)],
           scrolledUnderElevation: 1,
           elevation: 1,
         ),
@@ -159,8 +127,9 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                 child: ListTile(
                   title: Text(
                     S.of(context).exerciseOf(
-                          timetable.currentSet.exercises
-                                  .indexOf(timetable.currentExercise) +
+                          timetable.currentSet.exercises.indexOf(
+                                timetable.currentExercise,
+                              ) +
                               1 +
                               (timetable.currentReps *
                                   timetable.currentSet.exercises.length),
@@ -200,19 +169,25 @@ class WorkoutPageState extends State<WorkoutPageContent> {
             ],
           ),
         ),
-        body: Column(
+        body: ListView(
+          key: const PageStorageKey('workout-body'),
+          padding: const EdgeInsets.only(bottom: 24),
           children: [
             DetailsExpansionButtons(controller: _detailsController),
             // top card with current exercise
             Card(
+              key: const ValueKey('workout-summary'),
               child: Center(
                 child: Column(
                   children: [
                     Text(
                       '${S.of(context).setIndex(_workout.sets.indexOf(timetable.currentSet) + 1)} - ${Utils.formatSeconds(timetable.remainingSeconds)}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 48,
+                      style: TextStyle(
+                        fontSize: MediaQuery.orientationOf(context) ==
+                                Orientation.landscape
+                            ? 28
+                            : 48,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -228,8 +203,11 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                     ),
                     Text(
                       timetable.currentExercise.name,
-                      style: const TextStyle(
-                        fontSize: 48,
+                      style: TextStyle(
+                        fontSize: MediaQuery.orientationOf(context) ==
+                                Orientation.landscape
+                            ? 28
+                            : 48,
                         fontWeight: FontWeight.bold,
                       ),
                       textAlign: TextAlign.center,
@@ -247,58 +225,62 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                 ),
               ),
             ),
-            Expanded(
-              child: ListView(
+
+            if (timetable.currentExercise.gifId != null)
+              Card(
+                  key: const ValueKey('current-exercise-gif'),
+                  child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child:
+                          ExerciseGif(gifId: timetable.currentExercise.gifId))),
+            // card with current set
+            Card(
+              key: const ValueKey('current-set-card'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // card with current set
-                  Card(
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text(
+                      S.of(context).currentSet,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  _buildCurrentSetList(timetable.currentSet),
+                ],
+              ),
+            ),
+            // card with next set
+            timetable.nextSet != null
+                ? Card(
+                    key: const ValueKey('next-set-card'),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Text(
-                            S.of(context).currentSet,
+                        ListTile(
+                          title: Text(
+                            S.of(context).nextSet,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          subtitle: timetable.nextSet != null
+                              ? Text(
+                                  S.of(context).countRepetitions(
+                                        timetable.nextSet!.repetitions,
+                                      ),
+                                )
+                              : null,
                         ),
-                        _buildCurrentSetList(timetable.currentSet),
+                        _buildNextSetList(timetable.nextSet!),
                       ],
                     ),
-                  ),
-                  // card with next set
-                  timetable.nextSet != null
-                      ? Card(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ListTile(
-                                title: Text(
-                                  S.of(context).nextSet,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                subtitle: timetable.nextSet != null
-                                    ? Text(
-                                        S.of(context).countRepetitions(
-                                              timetable.nextSet!.repetitions,
-                                            ),
-                                      )
-                                    : null,
-                              ),
-                              _buildNextSetList(timetable.nextSet),
-                            ],
-                          ),
-                        )
-                      : const Column(),
-                ],
-              ),
-            ),
+                  )
+                : const Column(),
           ],
         ),
         floatingActionButton: Row(

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../utils/workout.dart';
+import '../utils/tts_helper.dart';
+import '../utils/exercise_gif_catalog.dart';
+import 'exercise_gif.dart';
 
 class DetailsExpansionController extends ChangeNotifier {
   bool expanded = false;
@@ -69,8 +72,49 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
   @override
   void dispose() {
     widget.controller.removeListener(_sync);
+    if (TTSHelper.instructionOwner.value == widget.exercise.id)
+      TTSHelper.stopInstructions();
     super.dispose();
   }
+
+  Widget _readButton({String? field}) => ValueListenableBuilder<String?>(
+        valueListenable: TTSHelper.instructionOwner,
+        builder: (context, owner, _) {
+          final reading = owner == widget.exercise.id;
+          final hasText = widget.exercise.details.entries.any((entry) =>
+              (field == null || entry.key == field) &&
+              (entry.value?.trim().isNotEmpty ?? false));
+          final enabled = TTSHelper.available && TTSHelper.useTTS && hasText;
+          Future<void> activate() async {
+            if (reading) {
+              await TTSHelper.stopInstructions();
+              return;
+            }
+            final started =
+                await TTSHelper.readInstructions(widget.exercise, field: field);
+            if (!started && mounted)
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                    content: Text(
+                        'Could not read instructions. Check TTS in Settings.')),
+              );
+          }
+
+          if (field == null)
+            return TextButton.icon(
+              onPressed: reading || enabled ? activate : null,
+              icon: Icon(reading ? Icons.stop : Icons.volume_up),
+              label: Text(reading ? 'Stop reading' : 'Read all instructions'),
+            );
+          return IconButton(
+            onPressed: reading || enabled ? activate : null,
+            icon: Icon(reading ? Icons.stop : Icons.volume_up),
+            tooltip: reading
+                ? 'Stop reading'
+                : 'Read ${Exercise.detailLabels[field]}',
+          );
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +144,45 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (editable)
+              FutureBuilder<List<ExerciseGifEntry>>(
+                future: ExerciseGifCatalog.load(),
+                builder: (context, snapshot) {
+                  final entries = snapshot.data;
+                  if (entries == null) return const SizedBox.shrink();
+                  final selected =
+                      entries.any((e) => e.id == widget.exercise.gifId)
+                          ? widget.exercise.gifId
+                          : '';
+                  return DropdownButtonFormField<String>(
+                    key: ValueKey(
+                        '${widget.exercise.id}-${widget.exercise.gifId}'),
+                    initialValue: selected,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                        labelText: 'Exercise GIF (optional)'),
+                    items: [
+                      const DropdownMenuItem(value: '', child: Text('No GIF')),
+                      for (final entry in entries)
+                        DropdownMenuItem(
+                            value: entry.id, child: Text(entry.name)),
+                    ],
+                    onChanged: (value) {
+                      setState(() =>
+                          widget.exercise.gifId = value == '' ? null : value);
+                      widget.onChanged!();
+                    },
+                  );
+                },
+              ),
+            ExerciseGif(gifId: widget.exercise.gifId),
+            _readButton(),
+            if (!editable && TTSHelper.available && TTSHelper.useTTS)
+              const Text(
+                  'Pause the workout to listen without timer announcements.'),
+            if (!TTSHelper.available || !TTSHelper.useTTS)
+              const Text(
+                  'Enable Text-to-Speech in Settings to read instructions.'),
             for (final field in Exercise.detailLabels.entries)
               if (editable)
                 Padding(
@@ -109,12 +192,14 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
                     initialValue: widget.exercise.details[field.key] ?? '',
                     decoration: InputDecoration(
                         labelText: field.value,
+                        suffixIcon: _readButton(field: field.key),
                         alignLabelWithHint: true,
                         border: const OutlineInputBorder()),
                     minLines: 2,
                     maxLines: null,
                     onChanged: (value) {
-                      widget.exercise.setDetail(field.key, value);
+                      setState(
+                          () => widget.exercise.setDetail(field.key, value));
                       widget.onChanged!();
                     },
                   ),
@@ -126,8 +211,13 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(field.value,
-                            style: Theme.of(context).textTheme.titleSmall),
+                        Row(children: [
+                          Expanded(
+                              child: Text(field.value,
+                                  style:
+                                      Theme.of(context).textTheme.titleSmall)),
+                          _readButton(field: field.key),
+                        ]),
                         Text(widget.exercise.details[field.key]!),
                       ]),
                 ),

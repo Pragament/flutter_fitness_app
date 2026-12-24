@@ -145,6 +145,7 @@ class SettingsPageState extends State<SettingsPage> {
             pref: 'sound',
             subtitle: Text(S.of(context).noSoundDesc),
             onSelect: () {
+              TTSHelper.stopInstructions();
               TTSHelper.useTTS = false;
               SoundHelper.useSound = false;
             },
@@ -156,6 +157,7 @@ class SettingsPageState extends State<SettingsPage> {
             subtitle: Text(S.of(context).useTTSDesc),
             disabled: !TTSHelper.available,
             onSelect: () {
+              TTSHelper.stopInstructions();
               TTSHelper.useTTS = true;
               SoundHelper.useSound = false;
             },
@@ -166,6 +168,7 @@ class SettingsPageState extends State<SettingsPage> {
             pref: 'sound',
             subtitle: Text(S.of(context).useSoundDesc),
             onSelect: () {
+              TTSHelper.stopInstructions();
               TTSHelper.useTTS = false;
               SoundHelper.useSound = true;
             },

@@ -6,13 +6,11 @@ import 'sound_helper.dart';
 import 'package:just_another_workout_timer/utils/tts_helper.dart';
 import 'workout.dart';
 import 'package:prefs/prefs.dart';
-import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../generated/l10n.dart';
 
 class Timetable with ChangeNotifier {
   final BuildContext _context;
-  late final ItemScrollController itemScrollController;
   final Workout _workout;
 
   Timetable(this._context, this._workout);
@@ -74,17 +72,13 @@ class Timetable with ChangeNotifier {
     remainingSeconds = 10;
     currentSecond = 0;
 
-    itemScrollController.scrollTo(
-      index: 0,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOutCubic,
-    );
-
     buildTimetable();
     notifyListeners();
   }
 
   void buildTimetable() {
+    _timetable.clear();
+    currentReps = 0;
     // init values
     currentSet = _workout.sets[0];
     currentExercise = _workout.sets[0].exercises[0];
@@ -210,11 +204,6 @@ class Timetable with ChangeNotifier {
 
           // update display and announce current exercise
           setMap[currentTime] = () {
-            itemScrollController.scrollTo(
-              index: exIndex - 1 > 0 ? exIndex - 1 : 0,
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeInOutCubic,
-            );
             remainingSeconds = exercise.duration;
             if (currentSet == set) {
               SoundHelper.playBeepHigh();
@@ -230,7 +219,6 @@ class Timetable with ChangeNotifier {
             TTSHelper.speak(exercise.name);
           };
           currentTime += exercise.duration;
-          notifyListeners();
         });
       }
 
@@ -246,12 +234,14 @@ class Timetable with ChangeNotifier {
       };
 
       _timetable.addAll(setMap);
-      isInitialized = true;
-      //notifyListeners();
     });
+    isInitialized = true;
+    notifyListeners();
   }
 
   void timerStart() {
+    TTSHelper.stopInstructions();
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       _timerTick();
     });
@@ -270,8 +260,14 @@ class Timetable with ChangeNotifier {
     notifyListeners();
   }
 
-  void timerStop() {
+  void timerStop({bool notify = true}) {
     _timer?.cancel();
-    notifyListeners();
+    if (notify) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 }

@@ -70,3 +70,6 @@ Future<String?> pickFile() async {
 Future<String?> readWorkoutImport() => pickFile();
 Future<void> downloadWorkoutTemplate(String contents) async =>
     _download('workout-template.json', contents);
+
+Future<void> downloadJsonFile(String fileName, String contents) async =>
+    _download(fileName, contents);
