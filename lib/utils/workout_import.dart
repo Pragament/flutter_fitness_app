@@ -5,6 +5,7 @@ const workoutTemplate = '''{
   "workouts": [
     {
       "title": "My workout",
+      "notes": "",
       "version": 2,
       "sets": [
         {
@@ -33,7 +34,7 @@ const workoutTemplate = '''{
 const workoutAiPrompt =
     '''Use the uploaded workout-template.json as the exact JSON structure for my workout request below.
 
-Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", "version": 2, and at least one set. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". If an exercise matches an entry in the uploaded exercise-gif-catalog.json, set optional "gifId" to that exact catalog ID. Omit "gifId" when no exact movement matches; do not invent IDs or substitute weighted or machine variants. GIFs are general movement illustrations, not postoperative guidance. Do not add exercise IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
+Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", a text "notes" field, "version": 2, and at least one set. Put guidance that applies to the whole workout once in "notes"; use "notes": "" if none is needed. Keep exercise fields specific to that movement. Do not repeat generic statements such as "Progress only with clinician clearance and stable symptoms.", "Stop for new or increasing leg pain, numbness or weakness.", or "timer is a maximum, not a target." in each exercise. If relevant to my request, place such shared guidance once in the workout's "notes" instead. Do not invent or pad exercises with generic cautions. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". If an exercise matches an entry in the uploaded exercise-gif-catalog.json, set optional "gifId" to that exact catalog ID. Omit "gifId" when no exact movement matches; do not invent IDs or substitute weighted or machine variants. GIFs are general movement illustrations, not postoperative guidance. Do not add exercise IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
 
 My workout request:
 [Describe the workout, exercises, timing, rest periods, and repetitions here.]
@@ -56,6 +57,9 @@ List<Workout> parseWorkoutImport(String text) {
           (entry['sets'] as List).isEmpty) {
         throw const FormatException(
             'Each workout needs a title and at least one set.');
+      }
+      if (entry.containsKey('notes') && entry['notes'] is! String) {
+        throw const FormatException('Workout notes must be text.');
       }
       final version = entry['version'] ?? 1;
       if (version is! int || version < 1 || version > Workout.fileVersion) {

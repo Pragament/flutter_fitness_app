@@ -72,8 +72,8 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
   @override
   void dispose() {
     widget.controller.removeListener(_sync);
-    if (TTSHelper.instructionOwner.value == widget.exercise.id)
-      TTSHelper.stopInstructions();
+    if (TTSHelper.instructionOwner.value == widget.exercise.id &&
+        !TTSHelper.readingAutomatically) TTSHelper.stopInstructions();
     super.dispose();
   }
 

@@ -12,6 +12,8 @@ import '../utils/languages.dart';
 import '../utils/sound_helper.dart';
 import '../utils/storage_helper.dart';
 import '../utils/tts_helper.dart';
+import '../widgets/automatic_instruction_settings.dart';
+import '../widgets/subtitle_appearance_settings.dart';
 import 'oss_license_page.dart';
 import 'workout_import_dialog.dart';
 
@@ -238,6 +240,8 @@ class SettingsPageState extends State<SettingsPage> {
               });
             },
           ),
+          const AutomaticInstructionSettings(),
+          const SubtitleAppearanceSettings(),
           PrefSwitch(
             title: Text(S.of(context).announceUpcomingExercise),
             pref: 'tts_next_announce',

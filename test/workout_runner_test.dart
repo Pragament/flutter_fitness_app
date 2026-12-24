@@ -7,6 +7,7 @@ import 'package:just_another_workout_timer/generated/l10n.dart';
 import 'package:just_another_workout_timer/layouts/workout_runner.dart';
 import 'package:just_another_workout_timer/utils/timetable.dart';
 import 'package:just_another_workout_timer/utils/tts_helper.dart';
+import 'package:just_another_workout_timer/utils/subtitle_appearance.dart';
 import 'package:just_another_workout_timer/utils/sound_helper.dart';
 import 'package:just_another_workout_timer/utils/workout.dart';
 
@@ -22,6 +23,7 @@ void main() {
     TTSHelper.available = false;
     TTSHelper.useTTS = false;
     SoundHelper.useSound = false;
+    SubtitleAppearanceStore.current.value = const SubtitleAppearance();
   });
 
   for (final expanded in [false, true]) {
@@ -69,7 +71,48 @@ void main() {
       await tester.pump();
       expect(timetable.isActive, isTrue);
       expect(timetable.currentSecond, 14);
+      expect(find.byKey(const ValueKey('landscape-player')), findsOneWidget);
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(BottomAppBar), findsNothing);
+      expect(
+          tester.widget<Scaffold>(find.byType(Scaffold)).floatingActionButton,
+          isNull);
+      final stage =
+          tester.getSize(find.byKey(const ValueKey('landscape-gif-stage')));
+      expect(stage.height, 360);
+      expect(stage.width, greaterThan(500));
+      TTSHelper.instructionOwner.value = timetable.currentExercise.id;
+      TTSHelper.instructionSubtitle.value = const InstructionSubtitle('Setup',
+          'A readable instruction subtitle over the fullscreen landscape stage.');
+      await tester.pump();
+      expect(
+          find.byKey(const ValueKey('instruction-subtitles')), findsOneWidget);
       expect(tester.takeException(), isNull);
+      final stageRect =
+          tester.getRect(find.byKey(const ValueKey('landscape-gif-stage')));
+      expect(
+          tester.getRect(find.byKey(const ValueKey('subtitle-panel'))).bottom,
+          stageRect.bottom - 40);
+      SubtitleAppearanceStore.current.value =
+          const SubtitleAppearance(position: 'top');
+      await tester.pump();
+      expect(tester.getRect(find.byKey(const ValueKey('subtitle-panel'))).top,
+          stageRect.top + 8);
+      SubtitleAppearanceStore.current.value = const SubtitleAppearance();
+      await tester.pump();
+      TTSHelper.instructionOwner.value = null;
+      TTSHelper.instructionSubtitle.value = null;
+      await tester.pump();
+
+      await tester.tap(find.byTooltip('Exercise details'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byTooltip('Close details').hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip('Close details'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byTooltip('Close details'), findsNothing);
       await tester.pump(const Duration(seconds: 4));
       expect(timetable.currentExercise.gifId, 'clamshell');
       expect(tester.takeException(), isNull);

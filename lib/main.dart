@@ -17,6 +17,8 @@ import 'generated/l10n.dart';
 import 'layouts/home_page.dart';
 import 'model/pantry_item.dart';
 import 'utils/migrations.dart';
+import 'utils/workout.dart';
+import 'utils/subtitle_appearance.dart';
 import 'utils/sound_helper.dart';
 import 'utils/tts_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +28,7 @@ void main() async {
   GestureBinding.instance.resamplingEnabled = true;
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await Prefs.init();
+  SubtitleAppearanceStore.load();
 
   // Hive Adapter
   await Hive.initFlutter();
@@ -39,6 +42,7 @@ void main() async {
       'halftime': true,
       'ticks': false,
       'tts_next_announce': true,
+      for (final field in Exercise.detailLabels.keys) 'tts_auto_$field': false,
       'sound': 'tts',
       'expanded_setlist': false,
     },

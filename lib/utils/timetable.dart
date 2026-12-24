@@ -216,7 +216,7 @@ class Timetable with ChangeNotifier {
             currentExercise = exercise;
             nextSet = locNextSet;
             currentReps = rep;
-            TTSHelper.speak(exercise.name);
+            TTSHelper.announceExercise(exercise);
           };
           currentTime += exercise.duration;
         });

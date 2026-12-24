@@ -9,6 +9,7 @@ class Workout {
 
   Workout({
     this.title = 'Workout',
+    this.notes = '',
     List<Set>? sets,
     this.version = fileVersion,
     this.position = -1,
@@ -18,6 +19,8 @@ class Workout {
 
   @JsonKey(required: true)
   String title;
+  @JsonKey(defaultValue: '')
+  String notes;
   @JsonKey(required: true)
   late List<Set> sets;
 

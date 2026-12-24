@@ -146,3 +146,9 @@ Future<void> downloadJsonFile(String fileName, String contents) async {
     fileName: fileName,
   ));
 }
+
+Future<void> downloadBinaryFile(
+    String fileName, Uint8List data, String mimeType) async {
+  await FlutterFileDialog.saveFile(
+      params: SaveFileDialogParams(data: data, fileName: fileName));
+}

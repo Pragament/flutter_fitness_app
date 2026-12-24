@@ -6,6 +6,11 @@ void main() {
   if (workouts.length != 1 || workouts.single.duration != 210) {
     throw StateError('Template must round-trip with correct duration');
   }
+  workouts.single.notes = 'Shared workout guidance, written once.';
+  final withNotes =
+      parseWorkoutImport(jsonEncode(workouts.single.toJson())).single;
+  if (withNotes.notes != workouts.single.notes)
+    throw StateError('Workout notes did not round-trip');
   final exercise = workouts.single.sets.single.exercises[1];
   if (exercise.gifId != 'glute-bridge')
     throw StateError('Template GIF reference missing');
@@ -20,6 +25,8 @@ void main() {
   }
   final legacy = parseWorkoutImport(
       '{"title":"Legacy","sets":[{"repetitions":1,"exercises":[{"name":"Rest","duration":30}]}]}');
+  if (legacy.single.notes.isNotEmpty)
+    throw StateError('Legacy notes must default to empty');
   if (legacy.single.sets.single.exercises.single.hasDetails) {
     throw StateError('Legacy workout should have no details');
   }
@@ -28,6 +35,8 @@ void main() {
     throw StateError('Single import failed');
   parseWorkoutImport(workoutTemplate.replaceFirst('Warm up', 'a' * 30));
   final invalid = [
+    workoutTemplate.replaceFirst('"notes": ""', '"notes": []'),
+    workoutTemplate.replaceFirst('"notes": ""', '"notes": null'),
     workoutTemplate.replaceFirst(
         '"gifId": "glute-bridge"', '"gifId": "../file.gif"'),
     workoutTemplate.replaceFirst('"gifId": "glute-bridge"', '"gifId": 42'),

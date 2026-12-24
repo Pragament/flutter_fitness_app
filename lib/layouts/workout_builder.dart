@@ -158,6 +158,27 @@ class BuilderPageState extends State<BuilderPage> {
   }
 
   Widget _buildSetList() => ReorderableListView(
+        header: ExpansionTile(
+          title: const Text('Workout notes (optional)'),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: TextFormField(
+                key: const ValueKey('workout-notes-editor'),
+                initialValue: _workout.notes,
+                minLines: 2,
+                maxLines: 5,
+                decoration: const InputDecoration(
+                    labelText: 'Shared guidance for this workout',
+                    border: OutlineInputBorder()),
+                onChanged: (value) {
+                  _workout.notes = value;
+                  _dirty = true;
+                },
+              ),
+            )
+          ],
+        ),
         onReorder: (oldIndex, newIndex) {
           if (oldIndex < newIndex) {
             newIndex -= 1;

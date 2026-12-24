@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:html' as html;
 import 'package:hive/hive.dart';
 import 'utils.dart';
@@ -73,3 +74,13 @@ Future<void> downloadWorkoutTemplate(String contents) async =>
 
 Future<void> downloadJsonFile(String fileName, String contents) async =>
     _download(fileName, contents);
+
+Future<void> downloadBinaryFile(
+    String fileName, Uint8List data, String mimeType) async {
+  final url = html.Url.createObjectUrlFromBlob(html.Blob([data], mimeType));
+  html.AnchorElement(href: url)
+    ..download = fileName
+    ..click();
+  Future<void>.delayed(
+      const Duration(seconds: 1), () => html.Url.revokeObjectUrl(url));
+}

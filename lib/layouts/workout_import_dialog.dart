@@ -4,6 +4,7 @@ import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
 import '../utils/exercise_gif_catalog.dart';
+import '../widgets/workout_notes.dart';
 import '../widgets/exercise_details.dart';
 import '../utils/workout_import.dart';
 
@@ -158,6 +159,7 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium),
+                                  WorkoutNotes(notes: workout.notes),
                                   if (_originalTitles.containsKey(workout))
                                     Text(
                                         'Renamed from “${_originalTitles[workout]}”'),

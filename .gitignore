@@ -49,3 +49,6 @@ lib/oss_licenses.dart
 
 # Kotlin build cache
 /android/.kotlin/
+
+# Local generated PDFs
+/output/pdf/

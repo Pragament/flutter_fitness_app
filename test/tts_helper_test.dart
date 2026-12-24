@@ -14,6 +14,9 @@ void main() {
     SharedPreferences.setMockInitialValues({'sound': 'tts'});
     await Prefs.init();
     await Prefs.setString('sound', 'tts');
+    for (final field in Exercise.detailLabels.keys) {
+      await Prefs.setBool('tts_auto_$field', false);
+    }
     calls.clear();
     voices = [
       {
@@ -75,12 +78,22 @@ void main() {
         setsAndReps: 'Six repetitions',
         makingItHarder: 'Add repetitions');
     expect(await TTSHelper.readInstructions(exercise), isTrue);
-    expect(spokenText(calls.lastWhere((call) => call.method == 'speak')),
-        'Bridge. Setup. Lie down. Steps. Lift hips. Form cues. Keep aligned. Common mistakes. Avoid arching. Sets and reps. Six repetitions. Making it harder. Add repetitions');
+    expect(TTSHelper.instructionSubtitle.value!.field, 'Setup');
+    expect(TTSHelper.instructionSubtitle.value!.text, 'Lie down');
     expect(TTSHelper.instructionOwner.value, exercise.id);
-    await TTSHelper.flutterTts
-        .platformCallHandler(const MethodCall('speak.onComplete'));
+    for (var i = 0; i < 6; i++) {
+      await TTSHelper.flutterTts
+          .platformCallHandler(const MethodCall('speak.onComplete'));
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(
+        calls
+            .where((call) => call.method == 'speak')
+            .map(spokenText)
+            .join('. '),
+        'Bridge. Setup. Lie down. Steps. Lift hips. Form cues. Keep aligned. Common mistakes. Avoid arching. Sets and reps. Six repetitions. Making it harder. Add repetitions');
     expect(TTSHelper.instructionOwner.value, isNull);
+    expect(TTSHelper.instructionSubtitle.value, isNull);
     expect(await TTSHelper.readInstructions(exercise, field: 'steps'), isTrue);
     expect(spokenText(calls.lastWhere((call) => call.method == 'speak')),
         'Steps. Lift hips');
@@ -118,5 +131,55 @@ void main() {
     expect(await TTSHelper.readInstructions(Exercise(setup: 'Setup text')),
         isFalse);
     expect(calls.where((call) => call.method == 'speak'), isEmpty);
+  });
+  test(
+      'Automatic playback reads only selected, nonempty fields in canonical order',
+      () async {
+    await TTSHelper.init();
+    await Prefs.setBool('tts_auto_setup', true);
+    await Prefs.setBool('tts_auto_formCues', true);
+    await Prefs.setBool('tts_auto_makingItHarder', true);
+    final exercise = Exercise(
+        name: 'Bridge',
+        setup: 'Lie down',
+        steps: 'Do not read this',
+        formCues: 'Keep aligned',
+        commonMistakes: 'Do not read this either');
+    await TTSHelper.announceExercise(exercise);
+    expect(spokenText(calls.lastWhere((call) => call.method == 'speak')),
+        'Bridge. Setup. Lie down');
+    expect(TTSHelper.instructionSubtitle.value!.field, 'Setup');
+    await TTSHelper.flutterTts
+        .platformCallHandler(const MethodCall('speak.onComplete'));
+    await Future<void>.delayed(Duration.zero);
+    expect(TTSHelper.instructionSubtitle.value!.field, 'Form cues');
+    expect(spokenText(calls.lastWhere((call) => call.method == 'speak')),
+        'Form cues. Keep aligned');
+    expect(TTSHelper.readingAutomatically, isTrue);
+    expect(TTSHelper.instructionOwner.value, exercise.id);
+    TTSHelper.speak('3');
+    await Future<void>.delayed(Duration.zero);
+    expect(TTSHelper.instructionOwner.value, isNull);
+    expect(TTSHelper.readingAutomatically, isFalse);
+    expect(TTSHelper.instructionSubtitle.value, isNull);
+    expect(spokenText(calls.lastWhere((call) => call.method == 'speak')), '3');
+  });
+
+  test(
+      'Automatic playback defaults off and blank selected fields announce name only',
+      () async {
+    await TTSHelper.init();
+    expect(TTSHelper.automaticInstructionFields, isEmpty);
+    await TTSHelper.announceExercise(
+        Exercise(name: 'Bridge', setup: 'Do not read'));
+    await Future<void>.delayed(Duration.zero);
+    expect(spokenText(calls.lastWhere((call) => call.method == 'speak')),
+        'Bridge');
+    await Prefs.setBool('tts_auto_setup', true);
+    await TTSHelper.announceExercise(Exercise(name: 'Rest'));
+    await Future<void>.delayed(Duration.zero);
+    expect(
+        spokenText(calls.lastWhere((call) => call.method == 'speak')), 'Rest');
+    expect(TTSHelper.instructionOwner.value, isNull);
   });
 }

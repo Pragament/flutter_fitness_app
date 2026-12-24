@@ -13,6 +13,7 @@ Workout _$WorkoutFromJson(Map<String, dynamic> json) {
   );
   return Workout(
     title: json['title'] as String? ?? 'Workout',
+    notes: json['notes'] as String? ?? '',
     sets: (json['sets'] as List<dynamic>?)
         ?.map((e) => Set.fromJson(e as Map<String, dynamic>))
         .toList(),
@@ -23,6 +24,7 @@ Workout _$WorkoutFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _$WorkoutToJson(Workout instance) => <String, dynamic>{
       'title': instance.title,
+      'notes': instance.notes,
       'sets': instance.sets.map((e) => e.toJson()).toList(),
       'version': instance.version,
       'position': instance.position,

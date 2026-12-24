@@ -8,6 +8,8 @@ import '../generated/l10n.dart';
 import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
+import '../utils/workout_pdf.dart';
+import '../widgets/pdf_export_options.dart';
 import 'settings_page.dart';
 import 'workout_import_dialog.dart';
 import 'workout_builder.dart';
@@ -150,12 +152,37 @@ class HomePageState extends State<HomePage> {
                 _showDeleteDialog(context, workout);
               },
             ),
-            IconButton(
-              tooltip: S.of(context).shareWorkout,
-              onPressed: () {
-                shareWorkout(workout.title);
-              },
+            PopupMenuButton<String>(
+              tooltip: 'Export workout',
               icon: const Icon(Icons.share),
+              itemBuilder: (_) => [
+                const PopupMenuItem(
+                    value: 'pdf', child: Text('Download full workout as PDF')),
+                const PopupMenuItem(
+                    value: 'json', child: Text('Download JSON')),
+                const PopupMenuItem(
+                    value: 'share', child: Text('Share workout')),
+              ],
+              onSelected: (format) async {
+                try {
+                  if (format == 'pdf') {
+                    final columns = await showPdfExportOptions(context);
+                    if (columns != null)
+                      await exportWorkoutPdf(workout, columns: columns);
+                  } else if (format == 'json') {
+                    await exportWorkout(workout.title);
+                  } else {
+                    await shareWorkout(workout.title);
+                  }
+                } catch (_) {
+                  if (context.mounted)
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                          content: Text(
+                              'Could not export the workout. Please try again.')),
+                    );
+                }
+              },
             ),
           ],
         ),

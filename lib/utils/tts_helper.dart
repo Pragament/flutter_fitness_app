@@ -15,6 +15,18 @@ class TTSVoice {
   String toString() => '{name: $name, locale: $locale}';
 }
 
+class InstructionSubtitle {
+  final String field;
+  final String text;
+  const InstructionSubtitle(this.field, this.text);
+}
+
+class _InstructionChunk {
+  final String speech;
+  final InstructionSubtitle subtitle;
+  _InstructionChunk(this.speech, this.subtitle);
+}
+
 /// handles everything related to TTS
 class TTSHelper {
   static late FlutterTts flutterTts;
@@ -27,37 +39,72 @@ class TTSHelper {
 
   static bool isTalking = false;
   static final instructionOwner = ValueNotifier<String?>(null);
-  static final List<String> _instructionChunks = [];
+  static final instructionSubtitle = ValueNotifier<InstructionSubtitle?>(null);
+  static final List<_InstructionChunk> _instructionChunks = [];
   static int _speechGeneration = 0;
+  static bool _automaticInstructions = false;
+  static bool get readingAutomatically => _automaticInstructions;
 
-  static String instructionText(Exercise exercise, {String? field}) => [
+  static List<String> get automaticInstructionFields =>
+      Exercise.detailLabels.keys
+          .where((field) => Prefs.getBool('tts_auto_$field', false))
+          .toList();
+
+  static Future<void> announceExercise(Exercise exercise) async {
+    if (!available || !useTTS) return;
+    final fields = automaticInstructionFields;
+    final hasInstructions = fields
+        .any((field) => exercise.details[field]?.trim().isNotEmpty ?? false);
+    if (hasInstructions) {
+      await readInstructions(exercise, fields: fields, automatic: true);
+    } else {
+      speak(exercise.name);
+    }
+  }
+
+  static String instructionText(Exercise exercise,
+          {String? field, List<String>? fields}) =>
+      [
         if (field == null) exercise.name,
         for (final entry in Exercise.detailLabels.entries)
           if ((field == null || entry.key == field) &&
+              (fields == null || fields.contains(entry.key)) &&
               (exercise.details[entry.key]?.trim().isNotEmpty ?? false))
             '${entry.value}. ${exercise.details[entry.key]!.trim()}',
       ].join('. ');
 
   static Future<bool> readInstructions(Exercise exercise,
-      {String? field}) async {
+      {String? field, List<String>? fields, bool automatic = false}) async {
     if (!available || !useTTS) return false;
     if (!exercise.details.entries.any((entry) =>
         (field == null || entry.key == field) &&
+        (fields == null || fields.contains(entry.key)) &&
         (entry.value?.trim().isNotEmpty ?? false))) return false;
-    final text = instructionText(exercise, field: field);
     final stopping = stopInstructions(stopAll: true);
     final generation = _speechGeneration;
     await stopping;
     if (generation != _speechGeneration) return false;
-    var remaining = text;
-    // Stay below common Android engines' utterance length limit.
-    while (remaining.length > 3000) {
-      var end = remaining.lastIndexOf(' ', 3000);
-      if (end < 1) end = 3000;
-      _instructionChunks.add(remaining.substring(0, end));
-      remaining = remaining.substring(end).trimLeft();
+    var first = true;
+    for (final entry in Exercise.detailLabels.entries) {
+      if ((field != null && field != entry.key) ||
+          (fields != null && !fields.contains(entry.key))) continue;
+      var remaining = exercise.details[entry.key]?.trim() ?? '';
+      while (remaining.isNotEmpty) {
+        var end = remaining.length;
+        if (end > 180) {
+          end = remaining.lastIndexOf(' ', 180);
+          if (end < 1) end = 180;
+        }
+        final content = remaining.substring(0, end);
+        final prefix = first && field == null ? '${exercise.name}. ' : '';
+        _instructionChunks.add(_InstructionChunk(
+            '$prefix${entry.value}. $content',
+            InstructionSubtitle(entry.value, content)));
+        first = false;
+        remaining = remaining.substring(end).trimLeft();
+      }
     }
-    if (remaining.isNotEmpty) _instructionChunks.add(remaining);
+    _automaticInstructions = automatic;
     instructionOwner.value = exercise.id;
     return _readNextChunk(generation);
   }
@@ -66,11 +113,15 @@ class TTSHelper {
     if (generation != _speechGeneration || instructionOwner.value == null)
       return false;
     if (_instructionChunks.isEmpty) {
+      _automaticInstructions = false;
       instructionOwner.value = null;
+      instructionSubtitle.value = null;
       return true;
     }
     try {
-      final result = await flutterTts.speak(_instructionChunks.removeAt(0));
+      final chunk = _instructionChunks.removeAt(0);
+      instructionSubtitle.value = chunk.subtitle;
+      final result = await flutterTts.speak(chunk.speech);
       if (result == 0) {
         if (generation == _speechGeneration) _clearInstructions();
         return false;
@@ -85,7 +136,9 @@ class TTSHelper {
   static void _clearInstructions() {
     _speechGeneration++;
     _instructionChunks.clear();
+    _automaticInstructions = false;
     instructionOwner.value = null;
+    instructionSubtitle.value = null;
     isTalking = false;
   }
 

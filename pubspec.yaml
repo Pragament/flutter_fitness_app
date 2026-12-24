@@ -17,9 +17,11 @@ dependencies:
   flutter_tts: '^4.0.2'
   fluttertoast: '^8.2.14'
   intl: ^0.20.2
+  image: 4.5.4
   json_annotation: '^4.9.0'
   numberpicker: '^2.1.2'
   path: '^1.8.0'
+  pdf: 3.11.3
   path_provider: '^2.1.3'
   pref: '^2.8.0'
   prefs: '^4.1.0+3'
@@ -52,6 +54,12 @@ dev_dependencies:
 
 
 flutter:
+  fonts:
+    - family: WorkoutNotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
   uses-material-design: true
   generate: false
   assets: 
@@ -60,6 +68,7 @@ flutter:
     - 'assets/beep_high.wav'
     - 'assets/tick.wav'
     - assets/exercise_gifs/
+    - assets/fonts/
 
 flutter_icons:
   android: 'launcher_icon'
