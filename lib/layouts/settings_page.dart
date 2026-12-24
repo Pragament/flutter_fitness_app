@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -23,18 +24,31 @@ class SettingsPage extends StatefulWidget {
 }
 
 class SettingsPageState extends State<SettingsPage> {
-  late String _license;
+  String _license = '';
+  bool _retryingTts = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLicense();
+  }
+
+  Future<void> _retryTts() async {
+    setState(() => _retryingTts = true);
+    await TTSHelper.init();
+    if (mounted) setState(() => _retryingTts = false);
+  }
 
   void _loadLicense() async {
     var lic = await rootBundle.loadString('LICENSE');
-    setState(() {
-      _license = lic;
-    });
+    if (mounted)
+      setState(() {
+        _license = lic;
+      });
   }
 
   @override
   Widget build(BuildContext context) {
-    _loadLicense();
     return Scaffold(
       appBar: AppBar(
         title: Text(S.of(context).settings),
@@ -161,6 +175,20 @@ class SettingsPageState extends State<SettingsPage> {
               S.of(context).tts,
             ),
           ),
+          if (!TTSHelper.available)
+            ListTile(
+              title: Text(kIsWeb
+                  ? 'TTS is unavailable in this web app.'
+                  : 'Text-to-Speech is unavailable'),
+              subtitle: const Text(
+                  'Check that a speech engine and voice data are installed in your device settings, then retry. After recovery, select Use Text-to-Speech above.'),
+              trailing: kIsWeb
+                  ? null
+                  : TextButton(
+                      onPressed: _retryingTts ? null : _retryTts,
+                      child: Text(_retryingTts ? 'Retrying…' : 'Retry'),
+                    ),
+            ),
           PrefDropdown(
             title: Text(S.of(context).ttsEngine),
             pref: 'tts_engine',
@@ -175,9 +203,7 @@ class SettingsPageState extends State<SettingsPage> {
                 .toList(),
             disabled: !TTSHelper.available,
             onChange: (String? value) {
-              TTSHelper.flutterTts
-                  .setEngine(value!)
-                  .then((_) => TTSHelper.init());
+              if (value != null) _retryTts();
             },
           ),
           PrefDropdown(

@@ -4,8 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:prefs/prefs.dart';
 
-import 'languages.dart';
-
 class TTSVoice {
   String name;
   String locale;
@@ -34,6 +32,9 @@ class TTSHelper {
   static List<String> engines = [];
 
   static Future<void> init() async {
+    available = true;
+    voices = [];
+    engines = [];
     flutterTts = FlutterTts();
     if (kIsWeb) {
       await _ttsUnavailable();
@@ -42,46 +43,58 @@ class TTSHelper {
 
     // populate the list of available TTS voices
     try {
-      List<dynamic> allVoices =
-          await flutterTts.getVoices.timeout(const Duration(seconds: 1));
-
-      engines = (await flutterTts.getEngines.timeout(const Duration(seconds: 1))
+      engines = (await flutterTts.getEngines.timeout(const Duration(seconds: 5))
               as List<Object?>)
           .map((e) => e.toString())
           .toList(growable: false);
 
       var ttsEngine = Prefs.getString('tts_engine', "");
       if (ttsEngine == "") {
-        ttsEngine = engines.first;
-        await Prefs.setString('tts_voice', ttsEngine);
+        if (engines.isNotEmpty) ttsEngine = engines.first;
       }
 
-      voices = allVoices.map((element) {
-        Map e = element;
-        var voice = TTSVoice(e.entries.first.value, e.entries.last.value);
-        return voice;
-      }).toList(growable: true);
-      voices.retainWhere(
-        (voice) => Languages.languageCodes.contains(voice.locale),
-      );
-    } on TimeoutException {
-      _ttsUnavailable();
+      if (engines.isNotEmpty) {
+        if (!engines.contains(ttsEngine)) ttsEngine = engines.first;
+        await Prefs.setString('tts_engine', ttsEngine);
+        await flutterTts
+            .setEngine(ttsEngine)
+            .timeout(const Duration(seconds: 5));
+      }
+      final dynamic allVoices =
+          await flutterTts.getVoices.timeout(const Duration(seconds: 5));
+      if (allVoices is List) {
+        voices = allVoices
+            .whereType<Map>()
+            .where((voice) =>
+                voice['name'] is String &&
+                voice['locale'] is String &&
+                (voice['name'] as String).isNotEmpty &&
+                (voice['locale'] as String).isNotEmpty)
+            .map((voice) =>
+                TTSVoice(voice['name'] as String, voice['locale'] as String))
+            .toList();
+      }
+    } catch (_) {
+      await _ttsUnavailable();
       return;
     }
 
     if (voices.isEmpty || engines.isEmpty) {
-      _ttsUnavailable();
+      await _ttsUnavailable();
       return;
     }
 
     useTTS = Prefs.getString('sound') == 'tts';
 
     var ttsLang = Prefs.getString('tts_lang', 'en-US');
-    if (!Languages.languageCodes.contains(ttsLang)) ttsLang = 'en-US';
+    if (!voices.any((voice) => voice.locale == ttsLang)) {
+      ttsLang = voices.first.locale;
+    }
     await Prefs.setString('tts_lang', ttsLang);
 
-    var ttsVoice = Prefs.getString('tts_voice', "");
-    if (ttsVoice == "") {
+    var ttsVoice = Prefs.getString('tts_voice', '');
+    if (!voices
+        .any((voice) => voice.name == ttsVoice && voice.locale == ttsLang)) {
       ttsVoice = voices.firstWhere((voice) => voice.locale == ttsLang).name;
       await Prefs.setString('tts_voice', ttsVoice);
     }
@@ -96,12 +109,12 @@ class TTSHelper {
     try {
       await flutterTts
           .setLanguage(ttsLang)
-          .timeout(const Duration(seconds: 1))
+          .timeout(const Duration(seconds: 5))
           .then((_) async {
         await flutterTts.setVolume(1.0);
         await flutterTts.setVoice({"name": ttsVoice, "locale": ttsLang});
       });
-    } on TimeoutException {
+    } catch (_) {
       await _ttsUnavailable();
       return;
     }
@@ -116,11 +129,12 @@ class TTSHelper {
 
   static void setLanguage(String languageCode) async {
     if (!available) return;
-    Prefs.setString("tts_lang", languageCode);
+    final matching = voices.where((voice) => voice.locale == languageCode);
+    if (matching.isEmpty) return;
+    await Prefs.setString("tts_lang", languageCode);
     await flutterTts.setLanguage(languageCode);
 
-    var ttsVoice =
-        voices.firstWhere((voice) => voice.locale == languageCode).name;
+    final ttsVoice = matching.first.name;
     await Prefs.setString('tts_voice', ttsVoice);
     await flutterTts.setVoice({"name": ttsVoice, "locale": languageCode});
   }
