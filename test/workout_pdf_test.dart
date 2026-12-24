@@ -11,6 +11,9 @@ void main() {
   test(
       'Full PDF handles optional fields, Unicode, GIF previews and long instructions',
       () async {
+    final temp =
+        await Directory.systemTemp.createTemp('workout-pdf-regression-');
+    addTearDown(() => temp.delete(recursive: true));
     final workout = Workout(
         title: 'Full workout - Français Русский',
         notes: 'Shared workout guidance belongs here once.',
@@ -33,7 +36,7 @@ void main() {
       final bytes = await buildWorkoutPdf(workout, columns: columns);
       expect(ascii.decode(bytes.take(4).toList()), '%PDF');
       expect(bytes.length, greaterThan(1000));
-      await File('/private/tmp/workout-pdf-regression-${columns}col.pdf')
+      await File('${temp.path}/workout-pdf-regression-${columns}col.pdf')
           .writeAsBytes(bytes);
     }
     final data = await rootBundle.load('assets/exercise_gifs/glute-bridge.gif');
