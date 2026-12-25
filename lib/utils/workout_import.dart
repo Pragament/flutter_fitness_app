@@ -34,7 +34,7 @@ const workoutTemplate = '''{
 const workoutAiPrompt =
     '''Use the uploaded workout-template.json as the exact JSON structure for my workout request below.
 
-Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", a text "notes" field, "version": 2, and at least one set. Put guidance that applies to the whole workout once in "notes"; use "notes": "" if none is needed. Keep exercise fields specific to that movement. Do not repeat generic statements such as "Progress only with clinician clearance and stable symptoms.", "Stop for new or increasing leg pain, numbness or weakness.", or "timer is a maximum, not a target." in each exercise. If relevant to my request, place such shared guidance once in the workout's "notes" instead. Do not invent or pad exercises with generic cautions. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". If an exercise matches an entry in the uploaded exercise-gif-catalog.json, set optional "gifIds" to an array of matching catalog IDs, for example ["glute-bridge", "glute-bridge-cdc"]. Include multiple IDs only for the same movement and body position; the app randomly chooses one available GIF per exercise visit. Legacy single "gifId" is also accepted. Omit GIF references when no matching movement or clearly labelled anatomical illustration is available; do not invent IDs or substitute weighted or machine variants. For movement demos, match the body position as well as the movement: a seated ankle GIF is not a prone, side-lying or supine demonstration, and a bridge march is not supine marching with the pelvis on the floor. GIFs are general movement illustrations, not postoperative guidance. Do not add exercise IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
+Return only valid JSON, without Markdown fences, comments, or explanatory text. Keep the top-level "workouts" array. Each workout must have a non-empty "title", a text "notes" field, "version": 2, and at least one set. Put guidance that applies to the whole workout once in "notes"; use "notes": "" if none is needed. Keep exercise fields specific to that movement. Do not repeat generic statements such as "Progress only with clinician clearance and stable symptoms.", "Stop for new or increasing leg pain, numbness or weakness.", or "timer is a maximum, not a target." in each exercise. If relevant to my request, place such shared guidance once in the workout's "notes" instead. Do not invent or pad exercises with generic cautions. Each set must have a positive integer "repetitions" and at least one exercise. Each exercise must have a non-empty "name" of at most 30 characters, including spaces and punctuation, and a positive integer "duration" in seconds. Shorten long exercise names without losing their meaning. Represent rest periods as separate exercises named "Rest". Each exercise may have an optional "category" (for example "Seated", "Standing", "Supine", "Prone", or "Side-lying") and an optional "imageUrl" containing a direct HTTPS image or GIF URL that I have permission to use. Remote images require internet access. Each exercise may optionally include these text fields: "setup", "steps", "formCues", "commonMistakes", "setsAndReps", and "makingItHarder". Use plain text strings with line breaks for multiple steps or cues; omit fields when not needed. The "setsAndReps" field is descriptive guidance only; actual timer repetition is controlled by the set's "repetitions". If an exercise matches an entry in the uploaded exercise-gif-catalog.json, set optional "gifIds" to an array of matching catalog IDs, for example ["glute-bridge", "glute-bridge-cdc"]. Include multiple IDs only for the same movement and body position; the app randomly chooses one available image or GIF per exercise visit. Legacy single "gifId" is also accepted. Omit media references when no matching movement or clearly labelled anatomical illustration is available; do not invent IDs or substitute weighted or machine variants. Only use bundled catalog IDs; sourceReferences are permission-pending links, not usable media IDs. For movement demos, match the body position as well as the movement: a seated ankle GIF is not a prone, side-lying or supine demonstration, and a bridge march is not supine marching with the pelvis on the floor. Images and GIFs are general movement illustrations, not postoperative guidance. Do not add exercise IDs, position fields, or other fields. Replace the example workout rather than including it. Check all exercise names and the JSON syntax before responding.
 
 My workout request:
 [Describe the workout, exercises, timing, rest periods, and repetitions here.]
@@ -87,12 +87,24 @@ List<Workout> parseWorkoutImport(String text) {
             throw const FormatException(
                 'Each exercise needs a name and a positive duration in seconds.');
           }
+          if (exercise['category'] != null &&
+              (exercise['category'] is! String ||
+                  (exercise['category'] as String).length > 60)) {
+            throw const FormatException(
+                'Category must be text of at most 60 characters.');
+          }
+          final imageUrl = exercise['imageUrl'];
+          if (imageUrl != null &&
+              (imageUrl is! String || !validExerciseImageUrl(imageUrl))) {
+            throw const FormatException(
+                'imageUrl must be an absolute HTTPS image URL without credentials.');
+          }
           final gifId = exercise['gifId'];
           if (gifId != null &&
               (gifId is! String ||
                   !RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$').hasMatch(gifId))) {
             throw const FormatException(
-                'gifId must be an ID from the GIF catalog.');
+                'gifId must be an ID from the image/GIF catalog.');
           }
           final gifIds = exercise['gifIds'];
           if (gifIds != null &&
@@ -101,7 +113,7 @@ List<Workout> parseWorkoutImport(String text) {
                       id is! String ||
                       !RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$').hasMatch(id)))) {
             throw const FormatException(
-                'gifIds must be an array of GIF catalog IDs.');
+                'gifIds must be an array of image/GIF catalog IDs.');
           }
           for (final field in Exercise.detailLabels.keys) {
             if (exercise[field] != null && exercise[field] is! String) {
@@ -132,4 +144,14 @@ List<Workout> parseWorkoutImport(String text) {
     throw const FormatException(
         'Invalid workout file. Use the JSON template below.');
   }
+}
+
+/// Only explicit HTTPS resources are accepted; never file/data/script URLs.
+bool validExerciseImageUrl(String value) {
+  final uri = Uri.tryParse(value);
+  return uri != null &&
+      uri.scheme == 'https' &&
+      uri.host.isNotEmpty &&
+      uri.userInfo.isEmpty &&
+      value.length <= 4096;
 }

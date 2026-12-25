@@ -56,3 +56,11 @@ not a posture demonstration or a breathing-pace guide. `glute-bridge-cdc` is a
 public-domain alternate bridge demonstration. See ADDITIONAL-SOURCES.md for
 source links, status notices and attribution. Remaining posture-specific gaps
 still require suitable licensed assets; a still photograph is not an animation.
+
+## Still images and source-only references
+
+The catalog supports bundled GIF, JPEG, PNG and WebP files. Set `mediaType` (for example `image/jpeg`) and the asset filename on a licensed entry in `gifs`; the legacy array name and workout `gifId`/`gifIds` fields remain compatible. These fields can reference either images or GIFs. Playback randomly chooses one decodable bundled asset per visit; still images remain still. PDFs show a still image once and an animation's first/middle frames.
+
+Four requested NHS standing demonstrations are recorded separately in `sourceReferences` with direct image URLs, movement descriptions and `permission-required` status. The NHS exclusion CSV lists calf raises, mini squats, sideways leg lift and leg extension on the strength exercises page. They are not bundled, selectable, or valid workout IDs until redistribution permission is established. They are available as source links in the import screen. Standing demonstrations must not be assigned to prone, supine or side-lying movements.
+
+Rights sources: [NHS excluded content](https://www.nhs.uk/our-policies/terms-and-conditions/content-not-licensed-for-re-use/), [excluded-media CSV](https://assets.nhs.uk/prod/documents/Excluded_images_and_videos.csv), [terms](https://www.nhs.uk/our-policies/terms-and-conditions/).

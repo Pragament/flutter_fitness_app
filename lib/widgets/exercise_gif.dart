@@ -3,16 +3,20 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../utils/exercise_gif_catalog.dart';
 
 class ExerciseGif extends StatefulWidget {
+  final String? imageUrl;
   final String? gifId;
   final List<String> gifIds;
   final double height;
   final bool fill;
+  final bool thumbnail;
   const ExerciseGif(
       {super.key,
       this.gifId,
+      this.imageUrl,
       this.gifIds = const [],
       this.height = 180,
-      this.fill = false});
+      this.fill = false,
+      this.thumbnail = false});
   @override
   State<ExerciseGif> createState() => _ExerciseGifState();
 }
@@ -42,6 +46,21 @@ class _ExerciseGifState extends State<ExerciseGif> {
 
   @override
   Widget build(BuildContext context) {
+    final url = widget.imageUrl;
+    if (url?.isNotEmpty ?? false) {
+      final image = Image.network(url!,
+          fit: BoxFit.contain,
+          height: widget.fill ? null : widget.height,
+          errorBuilder: (_, __, ___) => const Center(
+              child: Text('Image unavailable. Check the URL or connection.')));
+      if (widget.fill) return SizedBox.expand(child: image);
+      return Column(children: [
+        image,
+        TextButton(
+            onPressed: () => launchUrlString(url),
+            child: const Text('Image source (online)'))
+      ]);
+    }
     if (_ids.isEmpty) return const SizedBox.shrink();
     return FutureBuilder<ExerciseGifEntry?>(
       future: _choice,
@@ -50,7 +69,24 @@ class _ExerciseGifState extends State<ExerciseGif> {
           return const SizedBox.shrink();
         final entry = snapshot.data;
         if (entry == null)
-          return const Text('GIF unavailable in this app version.');
+          return const Text('Image unavailable in this app version.');
+        if (widget.thumbnail) {
+          return Column(children: [
+            Expanded(
+                child: Image.asset(entry.assetPath,
+                    fit: BoxFit.contain,
+                    semanticLabel: entry.description,
+                    errorBuilder: (_, __, ___) =>
+                        const Icon(Icons.broken_image))),
+            InkWell(
+                onTap: () => launchUrlString(entry.json['source'] as String),
+                child: Text(
+                    '${entry.json['author']} • ${entry.json['license']}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 8))),
+          ]);
+        }
         if (widget.fill) {
           return Stack(fit: StackFit.expand, children: [
             Image.asset(
@@ -59,7 +95,7 @@ class _ExerciseGifState extends State<ExerciseGif> {
               fit: BoxFit.contain,
               semanticLabel: entry.description,
               errorBuilder: (_, __, ___) =>
-                  const Center(child: Text('GIF could not be loaded.')),
+                  const Center(child: Text('Image could not be loaded.')),
             ),
             Positioned(
               bottom: 0,
@@ -92,7 +128,7 @@ class _ExerciseGifState extends State<ExerciseGif> {
             fit: BoxFit.contain,
             semanticLabel: entry.description,
             errorBuilder: (_, __, ___) =>
-                const Text('GIF could not be loaded.'),
+                const Text('Image could not be loaded.'),
           ),
           TextButton(
             onPressed: () => launchUrlString(entry.json['source'] as String),

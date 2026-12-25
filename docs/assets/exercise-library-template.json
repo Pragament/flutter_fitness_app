@@ -1,0 +1,14 @@
+{
+  "type": "exercise-library",
+  "version": 1,
+  "notes": "Shared guidance for this library, copied once into workouts created from it.",
+  "exercises": [
+    {
+      "name": "Seated ankle pumps",
+      "category": "Seated",
+      "duration": 30,
+      "imageUrl": "https://example.com/my-exercise.jpg",
+      "steps": "Replace this example and image URL with your own exercise and permitted direct HTTPS image."
+    }
+  ]
+}

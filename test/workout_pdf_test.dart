@@ -1,5 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:image/image.dart' as img;
+import 'package:just_another_workout_timer/utils/exercise_gif_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:just_another_workout_timer/utils/workout.dart';
@@ -45,6 +50,57 @@ void main() {
     final frames = workoutGifFrames(data.buffer.asUint8List());
     expect(frames.length, 2);
     expect(frames.first, isNot(orderedEquals(frames.last)));
+  });
+  test('Still JPG, PNG and WebP decode for playback and export once in PDF',
+      () async {
+    final image = img.Image(width: 8, height: 8);
+    final png = Uint8List.fromList(img.encodePng(image));
+    final jpg = Uint8List.fromList(img.encodeJpg(image));
+    // Embedded minimal lossless WebP used only to exercise Flutter's codec.
+    final webp =
+        base64Decode('UklGRhwAAABXRUJQVlA4TBAAAAAvB8ABAAdQsihy/wMR0f8A');
+    for (final bytes in [png, jpg, webp]) {
+      expect(await ExerciseGifCatalog.canDecodeMedia(bytes), true);
+      final frames = await workoutMediaFrames(bytes);
+      expect(frames.length, 1);
+      expect(img.decodePng(frames.single), isNotNull);
+    }
+    expect(await ExerciseGifCatalog.canDecodeMedia(webp), true);
+    expect(
+        await ExerciseGifCatalog.canDecodeMedia(Uint8List.fromList([1, 2, 3])),
+        false);
+    expect(await workoutMediaFrames(Uint8List.fromList([1, 2, 3])), isEmpty);
+  });
+  test('Online PDF images load once; missing images do not stop export',
+      () async {
+    final png =
+        Uint8List.fromList(img.encodePng(img.Image(width: 8, height: 8)));
+    expect(
+        await loadRemoteExerciseImage('https://example.com/image.png',
+            imageClient:
+                MockClient((_) async => http.Response.bytes(png, 200))),
+        orderedEquals(png));
+    expect(
+        await loadRemoteExerciseImage('https://example.com/missing.png',
+            imageClient: MockClient((_) async => http.Response('', 404))),
+        isNull);
+    expect(await loadRemoteExerciseImage('file:///tmp/image.png'), isNull);
+    final workout = Workout(sets: [
+      Set(exercises: [
+        Exercise(name: 'A', imageUrl: 'https://example.com/image.png'),
+        Exercise(name: 'B', imageUrl: 'https://example.com/image.png')
+      ])
+    ]);
+    var calls = 0;
+    final bytes = await buildWorkoutPdf(workout, imageLoader: (url) async {
+      calls++;
+      return png;
+    });
+    expect(calls, 1);
+    expect(ascii.decode(bytes.take(4).toList()), '%PDF');
+    final missing =
+        await buildWorkoutPdf(workout, imageLoader: (_) async => null);
+    expect(ascii.decode(missing.take(4).toList()), '%PDF');
   });
   final input = Platform.environment['WORKOUT_PDF_INPUT'];
   final output = Platform.environment['WORKOUT_PDF_OUTPUT'];

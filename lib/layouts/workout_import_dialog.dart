@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
@@ -49,7 +50,7 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
         for (final id in exercise.availableGifIds) {
           if (!catalogIds.contains(id))
             throw FormatException(
-                'Unknown GIF ID: $id. Download the GIF catalog for supported IDs.');
+                'Unknown media ID: $id. Download the image & GIF catalog for supported IDs.');
         }
       }
       final keys = (await getAllWorkouts())
@@ -208,10 +209,10 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                       label: const Text('Download JSON template'),
                     ),
                     const SizedBox(height: 12),
-                    Text('Exercise GIF catalog',
+                    Text('Exercise image & GIF catalog',
                         style: Theme.of(context).textTheme.titleMedium),
                     const Text(
-                        'Download the list of bundled GIF IDs, filenames, descriptions, and credits. Set gifIds on an exercise to reference one or more matching demos. Playback randomly chooses an available variant. Anatomical illustrations are labelled separately.'),
+                        'Download the list of bundled image/GIF IDs, filenames, descriptions, and credits. Set gifIds on an exercise to reference one or more matching demos. Playback randomly chooses an available variant. Anatomical illustrations are labelled separately.'),
                     TextButton.icon(
                       onPressed: _busy
                           ? null
@@ -223,15 +224,15 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                               } catch (_) {
                                 if (mounted)
                                   setState(() => _error =
-                                      'Could not download the GIF catalog. Please try again.');
+                                      'Could not download the image & GIF catalog. Please try again.');
                               }
                             },
                       icon: const Icon(Icons.download),
-                      label: const Text('Download GIF catalog'),
+                      label: const Text('Download image & GIF catalog'),
                     ),
                     ExpansionTile(
                       tilePadding: EdgeInsets.zero,
-                      title: const Text('Browse GIF catalog'),
+                      title: const Text('Browse image & GIF catalog'),
                       children: [
                         FutureBuilder<List<ExerciseGifEntry>>(
                           future: ExerciseGifCatalog.load(),
@@ -246,11 +247,34 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                         )
                       ],
                     ),
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: const Text('Image sources awaiting permission'),
+                      subtitle: const Text(
+                          'Reference links only; unavailable for playback'),
+                      children: [
+                        FutureBuilder<List<Map<String, dynamic>>>(
+                          future: ExerciseGifCatalog.sourceReferences(),
+                          builder: (context, snapshot) => Column(children: [
+                            for (final entry
+                                in snapshot.data ?? <Map<String, dynamic>>[])
+                              ListTile(
+                                title: Text(entry['name'] as String),
+                                subtitle: Text(
+                                    '${entry['description']}\nPermission required — not bundled'),
+                                trailing: const Icon(Icons.open_in_new),
+                                onTap: () => launchUrlString(
+                                    entry['sourceUrl'] as String),
+                              ),
+                          ]),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     Text('Create JSON with AI',
                         style: Theme.of(context).textTheme.titleMedium),
                     const Text(
-                        'Upload the template and GIF catalog to your AI assistant, then paste this prompt and replace the workout request. Exercise names must be 30 characters or fewer.'),
+                        'Upload the template and image/GIF catalog to your AI assistant, then paste this prompt and replace the workout request. Exercise names must be 30 characters or fewer.'),
                     TextButton.icon(
                       onPressed: () async {
                         try {

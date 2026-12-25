@@ -10,7 +10,7 @@ A configurable Flutter workout timer by Pragament. Create timed workouts with re
 
 - Bulk duration and timer set-repeat editing with a preview and optional rest-period inclusion.
 - Workout editor, local storage, backups and JSON import with a preview before saving.
-- Downloadable JSON template, GIF catalog and copyable AI prompt; exercise names limited to 30 characters.
+- Downloadable JSON template, image/GIF catalog and copyable AI prompt; exercise names limited to 30 characters.
 - Multiple selectable GIF variants per exercise (`gifIds`), with a random available demo per visit and legacy `gifId` support.
 - Optional Setup, Steps, Form cues, Common mistakes, Sets and reps, and Making it harder sections. Expand or collapse all; collapsed by default.
 - Automatic instruction playback with multiple selections. TTS availability depends on installed engines and voices.
@@ -56,3 +56,11 @@ App source is licensed under **GNU AGPL-3.0**, as provided in [LICENSE](LICENSE)
 Most exercise GIFs: Laurent Wu’s [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset), **CC BY 4.0**. The additional breathing illustration is John Pierce / CC0; the CDC bridge animation is public domain. [Additional source notices](assets/exercise_gifs/ADDITIONAL-SOURCES.md). Per-file attribution is in [the catalog](assets/exercise_gifs/catalog.json). Noto Sans fonts use **SIL OFL 1.1**. Third-party dependency notices appear in app settings; the vendored Soundpool plugin retains its original license.
 
 This is a general fitness timer, not a medical device. It does not diagnose, treat, cure or prevent medical conditions. Seek qualified medical advice when appropriate.
+
+The exercise catalog supports bundled GIF, JPEG, PNG and WebP assets. The import screen also lists permission-pending NHS standing-image source links separately from selectable media. See [media catalog notes](assets/exercise_gifs/README.md).
+
+### Exercise library and quick workouts
+
+Open **Quick workout / Exercise library** from the workouts toolbar. It combines all built-in workout exercises (including disabled defaults), saved custom workouts and imported exercise libraries. Search or filter by category, tap exercises in workout order, and check their numbered badges. “Selected only” displays that order. Create a workout with editable rest intervals, then review and save in the workout editor. Exact duplicates merge; different instructions, timing or media stay as separate variants. Categories are inferred from position unless explicitly set in exercise details or JSON.
+
+Import/export library JSON from this screen. Imports preview before merging and never alter existing workouts. With selections, export includes those exercises in order; without selections, it exports the full library. [Library JSON template](docs/assets/exercise-library-template.json). Exercise `imageUrl` accepts a direct HTTPS JPG/PNG/WebP/GIF URL; `category` is optional text. Bundled media IDs continue to use `gifId`/`gifIds`. `imageUrl` takes precedence over bundled media when both are set. Online images need internet, can be blocked by the host/browser, and disclose connection information to their hosts. Use media you have permission to use. PDFs include online images when accessible, otherwise a source URL; timers continue without an image.

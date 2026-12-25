@@ -218,8 +218,12 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                 child: SizedBox.expand(
               key: const ValueKey('landscape-gif-stage'),
               child: Stack(fit: StackFit.expand, children: [
-                if (timetable.currentGifId != null)
-                  ExerciseGif(gifId: timetable.currentGifId, fill: true)
+                if (timetable.currentGifId != null ||
+                    (timetable.currentExercise.imageUrl?.isNotEmpty ?? false))
+                  ExerciseGif(
+                      gifId: timetable.currentGifId,
+                      imageUrl: timetable.currentExercise.imageUrl,
+                      fill: true)
                 else
                   Center(
                       child: FittedBox(
@@ -448,12 +452,15 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                     ),
                   ),
 
-                  if (timetable.currentGifId != null)
+                  if (timetable.currentGifId != null ||
+                      (timetable.currentExercise.imageUrl?.isNotEmpty ?? false))
                     Card(
                         key: const ValueKey('current-exercise-gif'),
                         child: Padding(
                             padding: const EdgeInsets.all(12),
-                            child: ExerciseGif(gifId: timetable.currentGifId))),
+                            child: ExerciseGif(
+                                gifId: timetable.currentGifId,
+                                imageUrl: timetable.currentExercise.imageUrl))),
                   // card with current set
                   Card(
                     key: const ValueKey('current-set-card'),

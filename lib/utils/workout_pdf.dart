@@ -1,5 +1,8 @@
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
+import 'workout_import.dart';
 import 'package:image/image.dart' as img;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -22,10 +25,18 @@ Iterable<String> _paragraphs(String text) sync* {
   }
 }
 
-/// Decode the animation as composited frames, including GIF disposal behavior.
+/// Stills export once; animations use composited first and middle frames.
 List<Uint8List> workoutGifFrames(Uint8List bytes) {
-  final animation = img.decodeGif(bytes);
+  img.Image? animation;
+  try {
+    animation = img.decodeImage(bytes);
+  } catch (_) {
+    return [];
+  }
   if (animation == null || animation.frames.isEmpty) return [];
+  if (animation.frames.length == 1) {
+    return [Uint8List.fromList(img.encodePng(animation, singleFrame: true))];
+  }
   return [
     Uint8List.fromList(
         img.encodePng(animation.frames.first, singleFrame: true)),
@@ -35,13 +46,60 @@ List<Uint8List> workoutGifFrames(Uint8List bytes) {
   ];
 }
 
+/// Flutter's codec covers still-image variants unsupported by the PDF decoder.
+Future<List<Uint8List>> workoutMediaFrames(Uint8List bytes) async {
+  final frames = workoutGifFrames(bytes);
+  if (frames.isNotEmpty) return frames;
+  ui.Codec? codec;
+  ui.Image? image;
+  try {
+    codec = await ui.instantiateImageCodec(bytes);
+    image = (await codec.getNextFrame()).image;
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    return png == null
+        ? []
+        : [png.buffer.asUint8List(png.offsetInBytes, png.lengthInBytes)];
+  } catch (_) {
+    return [];
+  } finally {
+    image?.dispose();
+    codec?.dispose();
+  }
+}
+
+Future<Uint8List?> loadRemoteExerciseImage(String url,
+    {http.Client? imageClient}) async {
+  if (!validExerciseImageUrl(url)) return null;
+  final client = imageClient ?? http.Client();
+  try {
+    return await (() async {
+      final response = await client
+          .send(http.Request('GET', Uri.parse(url))..followRedirects = false);
+      if (response.statusCode != 200 ||
+          (response.contentLength ?? 0) > 8 * 1024 * 1024) return null;
+      final bytes = BytesBuilder();
+      await for (final chunk in response.stream) {
+        bytes.add(chunk);
+        if (bytes.length > 8 * 1024 * 1024) return null;
+      }
+      return bytes.takeBytes();
+    })()
+        .timeout(const Duration(seconds: 10));
+  } catch (_) {
+    return null;
+  } finally {
+    client.close();
+  }
+}
+
 class _Block {
   final pw.Widget widget;
   final bool keepNext;
   _Block(this.widget, {this.keepNext = false});
 }
 
-Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
+Future<Uint8List> buildWorkoutPdf(Workout workout,
+    {int columns = 2, Future<Uint8List?> Function(String)? imageLoader}) async {
   if (columns < 1 || columns > 3)
     throw ArgumentError.value(columns, 'columns', 'Choose 1, 2, or 3');
   final regular =
@@ -58,6 +116,19 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
   final credits = <String, ExerciseGifEntry>{};
   final previewIds = <Exercise, String>{};
   for (final exercise in workout.sets.expand((set) => set.exercises)) {
+    final remote = exercise.imageUrl;
+    if (remote?.isNotEmpty ?? false) {
+      previewIds[exercise] = remote!;
+      if (!previews.containsKey(remote)) {
+        final bytes = await (imageLoader ?? loadRemoteExerciseImage)(remote);
+        previews[remote] = bytes == null
+            ? []
+            : (await workoutMediaFrames(bytes))
+                .map(pw.MemoryImage.new)
+                .toList();
+      }
+      continue;
+    }
     final choices =
         await ExerciseGifCatalog.availableEntries(exercise.availableGifIds);
     if (choices.isEmpty) continue;
@@ -66,8 +137,8 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
     previewIds[exercise] = id;
     if (previews.containsKey(id)) continue;
     final data = await rootBundle.load(entry.assetPath);
-    previews[id] = workoutGifFrames(
-            data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))
+    previews[id] = (await workoutMediaFrames(
+            data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes)))
         .map((frame) => pw.MemoryImage(frame))
         .toList();
     credits[id] = entry;
@@ -128,7 +199,7 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
           heading: true,
           keepNext: exercise.hasDetails);
       final frames = previews[previewIds[exercise]];
-      if (frames != null && frames.length == 2) {
+      if (frames != null && frames.isNotEmpty) {
         blocks.add(_Block(pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 4),
             child: pw.Row(children: [
@@ -136,20 +207,27 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
                 pw.Expanded(
                     child: pw.Column(children: [
                   pw.Image(frame,
-                      width: columnWidth / 2 - 3,
+                      width: columnWidth / frames.length - 3,
                       height: columns == 1 ? 65 : 50,
                       fit: pw.BoxFit.contain),
-                  pw.Text(index == 0 ? 'First frame' : 'Middle frame',
+                  pw.Text(
+                      frames.length == 1
+                          ? 'Image'
+                          : (index == 0 ? 'First frame' : 'Middle frame'),
                       style: const pw.TextStyle(
                           fontSize: 6, color: PdfColors.grey600)),
                 ])),
             ]))));
+      } else if (exercise.imageUrl?.isNotEmpty ?? false) {
+        text('Online image unavailable: ${exercise.imageUrl}');
       } else if (exercise.availableGifIds.isNotEmpty) {
-        text('GIFs: ${exercise.availableGifIds.join(', ')}');
+        text('Media: ${exercise.availableGifIds.join(', ')}');
       }
       if (exercise.availableGifIds.length > 1) {
-        text('GIF alternatives: ${exercise.availableGifIds.join(', ')}');
+        text('Media alternatives: ${exercise.availableGifIds.join(', ')}');
       }
+      if (exercise.imageUrl?.isNotEmpty ?? false)
+        text('Image source: ${exercise.imageUrl}');
       for (final field in Exercise.detailLabels.entries) {
         final value = exercise.details[field.key];
         if (value == null || value.trim().isEmpty) continue;
@@ -176,12 +254,10 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
   }
   if (credits.isNotEmpty) {
     text('Illustration credits', heading: true, keepNext: true);
-    text('First and middle frames extracted from GIFs.');
+    text('Still images shown once; GIFs show first and middle frames.');
     for (final entry in credits.values)
       text(
-          '${entry.name} (${entry.id}) - ${entry.json['author']}, ${entry.json['license']}.');
-    text('Source: https://github.com/laurentwu/open-exercises-dataset');
-    text('License: https://creativecommons.org/licenses/by/4.0/');
+          '${entry.name} (${entry.id}) - ${entry.json['author']}, ${entry.json['license']}.\nSource: ${entry.json['source']}\nLicense: ${entry.json['licenseUrl']}');
   }
   // Measure and fill each column top-to-bottom before moving to the next.
   // Small breakable paragraphs prevent large instruction fields overflowing.

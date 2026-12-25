@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "gifs": [
     {
       "id": "walking",
@@ -12,7 +12,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "walking"
+      "exerciseKey": "walking",
+      "mediaType": "image/gif"
     },
     {
       "id": "glute-bridge",
@@ -25,7 +26,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "glute-bridge"
+      "exerciseKey": "glute-bridge",
+      "mediaType": "image/gif"
     },
     {
       "id": "clamshell",
@@ -38,7 +40,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "clamshell"
+      "exerciseKey": "clamshell",
+      "mediaType": "image/gif"
     },
     {
       "id": "side-lying-hip-abduction",
@@ -51,7 +54,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "side-lying-hip-abduction"
+      "exerciseKey": "side-lying-hip-abduction",
+      "mediaType": "image/gif"
     },
     {
       "id": "sit-to-stand",
@@ -64,7 +68,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "sit-to-stand"
+      "exerciseKey": "sit-to-stand",
+      "mediaType": "image/gif"
     },
     {
       "id": "bodyweight-standing-leg-curl",
@@ -77,7 +82,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "bodyweight-standing-leg-curl"
+      "exerciseKey": "bodyweight-standing-leg-curl",
+      "mediaType": "image/gif"
     },
     {
       "id": "bodyweight-standing-calf-raise",
@@ -90,7 +96,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "bodyweight-standing-calf-raise"
+      "exerciseKey": "bodyweight-standing-calf-raise",
+      "mediaType": "image/gif"
     },
     {
       "id": "heel-slide",
@@ -103,7 +110,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "heel-slide"
+      "exerciseKey": "heel-slide",
+      "mediaType": "image/gif"
     },
     {
       "id": "supine-pelvic-tilt",
@@ -116,7 +124,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "supine-pelvic-tilt"
+      "exerciseKey": "supine-pelvic-tilt",
+      "mediaType": "image/gif"
     },
     {
       "id": "prone-on-elbows",
@@ -129,7 +138,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "prone-on-elbows"
+      "exerciseKey": "prone-on-elbows",
+      "mediaType": "image/gif"
     },
     {
       "id": "ankle-pump",
@@ -142,7 +152,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "ankle-pump"
+      "exerciseKey": "ankle-pump",
+      "mediaType": "image/gif"
     },
     {
       "id": "ankle-circle",
@@ -155,7 +166,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modified": false,
-      "exerciseKey": "ankle-circle"
+      "exerciseKey": "ankle-circle",
+      "mediaType": "image/gif"
     },
     {
       "id": "diaphragmatic-breathing",
@@ -169,7 +181,8 @@
       "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Diaphragmatic_breathing.gif",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "modified": false
+      "modified": false,
+      "mediaType": "image/gif"
     },
     {
       "id": "glute-bridge-cdc",
@@ -182,7 +195,66 @@
       "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Pelvic_tilt-CDC_strength_training_for_older_adults.gif",
       "license": "Public domain (US federal government)",
       "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC",
-      "modified": false
+      "modified": false,
+      "mediaType": "image/gif"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "id": "supported-mini-squats-nhs",
+      "name": "Supported Mini Squats",
+      "exerciseKey": "supported-mini-squat",
+      "mediaType": "image/jpeg",
+      "description": "Standing shallow squat with both hands supported on a chair.",
+      "source": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "sourceUrl": "https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_mini-squats.width-320.jpg",
+      "status": "permission-required",
+      "bundled": false,
+      "license": "Not cleared for redistribution",
+      "licenseUrl": "https://www.nhs.uk/our-policies/terms-and-conditions/content-not-licensed-for-re-use/",
+      "rightsNote": "The NHS excluded-media list names this strength-exercise image. Source reference only; not available for workout IDs or playback."
+    },
+    {
+      "id": "standing-heel-raises-nhs",
+      "name": "Standing Heel Raises",
+      "exerciseKey": "bodyweight-standing-calf-raise",
+      "mediaType": "image/jpeg",
+      "description": "Standing heel raises with both hands supported on a chair; no added weight.",
+      "source": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "sourceUrl": "https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_calf-raises.width-320.jpg",
+      "status": "permission-required",
+      "bundled": false,
+      "license": "Not cleared for redistribution",
+      "licenseUrl": "https://www.nhs.uk/our-policies/terms-and-conditions/content-not-licensed-for-re-use/",
+      "rightsNote": "The NHS excluded-media list names this strength-exercise image. Source reference only; not available for workout IDs or playback."
+    },
+    {
+      "id": "standing-hip-abduction-nhs",
+      "name": "Standing Hip Abduction",
+      "exerciseKey": "standing-hip-abduction",
+      "mediaType": "image/jpeg",
+      "description": "Standing sideways leg lift with chair support; not a side-lying demonstration.",
+      "source": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "sourceUrl": "https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sideways-leg-lift.width-320.jpg",
+      "status": "permission-required",
+      "bundled": false,
+      "license": "Not cleared for redistribution",
+      "licenseUrl": "https://www.nhs.uk/our-policies/terms-and-conditions/content-not-licensed-for-re-use/",
+      "rightsNote": "The NHS excluded-media list names this strength-exercise image. Source reference only; not available for workout IDs or playback."
+    },
+    {
+      "id": "standing-hip-extension-nhs",
+      "name": "Standing Hip Extension",
+      "exerciseKey": "standing-hip-extension",
+      "mediaType": "image/jpeg",
+      "description": "Standing backward straight-leg lift with chair support; not a prone demonstration.",
+      "source": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "sourceUrl": "https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Leg-extension.width-320.jpg",
+      "status": "permission-required",
+      "bundled": false,
+      "license": "Not cleared for redistribution",
+      "licenseUrl": "https://www.nhs.uk/our-policies/terms-and-conditions/content-not-licensed-for-re-use/",
+      "rightsNote": "The NHS excluded-media list names this strength-exercise image. Source reference only; not available for workout IDs or playback."
     }
   ]
 }

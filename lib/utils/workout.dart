@@ -96,6 +96,8 @@ class Exercise {
       {String? id,
       this.name = 'Exercise',
       this.duration = 30,
+      this.category,
+      this.imageUrl,
       this.gifId,
       this.gifIds,
       this.setup,
@@ -115,6 +117,12 @@ class Exercise {
 
   @JsonKey(required: true, defaultValue: 30)
   int duration;
+
+  @JsonKey(includeIfNull: false)
+  String? category;
+
+  @JsonKey(includeIfNull: false)
+  String? imageUrl;
 
   @JsonKey(includeIfNull: false)
   String? gifId;
@@ -162,6 +170,7 @@ class Exercise {
       };
 
   bool get hasDetails =>
+      (imageUrl?.isNotEmpty ?? false) ||
       availableGifIds.isNotEmpty ||
       details.values.any((value) => value?.trim().isNotEmpty ?? false);
 

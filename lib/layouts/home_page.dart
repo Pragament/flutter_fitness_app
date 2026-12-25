@@ -13,6 +13,7 @@ import '../utils/workout.dart';
 import '../utils/workout_pdf.dart';
 import '../widgets/pdf_export_options.dart';
 import 'settings_page.dart';
+import 'exercise_library_page.dart';
 import 'workout_import_dialog.dart';
 import 'workout_builder.dart';
 
@@ -245,6 +246,16 @@ class HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: Text(S.of(context).workouts),
           actions: [
+            IconButton(
+                icon: const Icon(Icons.playlist_add),
+                tooltip: 'Quick workout / Exercise library',
+                onPressed: () async {
+                  await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const ExerciseLibraryPage()));
+                  if (mounted) await _loadWorkouts();
+                }),
             IconButton(
                 icon: const Icon(Icons.checklist),
                 tooltip: 'Default workouts',

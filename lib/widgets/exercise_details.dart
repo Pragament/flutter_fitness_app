@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../utils/workout.dart';
+import '../utils/workout_import.dart';
+import '../utils/exercise_library.dart';
 import '../utils/tts_helper.dart';
 import '../utils/exercise_gif_catalog.dart';
 import 'exercise_gif.dart';
@@ -77,6 +79,64 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
     super.dispose();
   }
 
+  Future<void> _editLibraryInfo() async {
+    final category =
+        TextEditingController(text: exerciseCategory(widget.exercise));
+    final url = TextEditingController(text: widget.exercise.imageUrl ?? '');
+    final form = GlobalKey<FormState>();
+    final saved = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+              title: const Text('Category & online image'),
+              content: Form(
+                  key: form,
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    TextFormField(
+                        controller: category,
+                        maxLength: 60,
+                        decoration: const InputDecoration(
+                            labelText: 'Category',
+                            helperText:
+                                'For example Seated, Standing, Supine or Prone')),
+                    TextFormField(
+                        controller: url,
+                        decoration: const InputDecoration(
+                            labelText: 'Image URL (optional)',
+                            helperText:
+                                'Direct HTTPS image/GIF URL; requires internet'),
+                        validator: (v) => v == null ||
+                                v.trim().isEmpty ||
+                                validExerciseImageUrl(v.trim())
+                            ? null
+                            : 'Enter an absolute HTTPS URL without credentials'),
+                  ])),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Cancel')),
+                FilledButton(
+                    onPressed: () {
+                      if (form.currentState!.validate())
+                        Navigator.pop(context, true);
+                    },
+                    child: const Text('Apply'))
+              ],
+            ));
+    if (saved == true && mounted) {
+      setState(() {
+        widget.exercise.category =
+            category.text.trim().isEmpty ? null : category.text.trim();
+        widget.exercise.imageUrl =
+            url.text.trim().isEmpty ? null : url.text.trim();
+      });
+      widget.onChanged?.call();
+    }
+    Future<void>.delayed(const Duration(seconds: 1), () {
+      category.dispose();
+      url.dispose();
+    });
+  }
+
   Future<void> _chooseGifs(List<ExerciseGifEntry> entries) async {
     final selected = widget.exercise.availableGifIds.toSet();
     final ordered = [...entries]..sort((a, b) => a.exerciseKey == b.exerciseKey
@@ -86,13 +146,13 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
       context: context,
       builder: (context) => StatefulBuilder(
           builder: (context, update) => AlertDialog(
-                title: const Text('Choose exercise GIFs'),
+                title: const Text('Choose exercise images & GIFs'),
                 content: SizedBox(
                     width: 520,
                     height: 380,
                     child: Column(children: [
                       const Text(
-                          'Select matching variants. Playback randomly chooses one available GIF for each exercise visit.'),
+                          'Select matching variants. Playback randomly chooses one available image or GIF for each exercise visit.'),
                       const SizedBox(height: 8),
                       Expanded(
                           child: ListView(children: [
@@ -113,7 +173,7 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
                             .where((id) => !entries.any((e) => e.id == id))
                             .toList())
                           CheckboxListTile(
-                              title: Text('Unavailable GIF: $id'),
+                              title: Text('Unavailable media: $id'),
                               value: true,
                               onChanged: (_) =>
                                   update(() => selected.remove(id))),
@@ -209,6 +269,12 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (editable)
+              TextButton.icon(
+                  onPressed: _editLibraryInfo,
+                  icon: const Icon(Icons.category),
+                  label: Text(
+                      'Category & online image • ${exerciseCategory(widget.exercise)}')),
+            if (editable)
               FutureBuilder<List<ExerciseGifEntry>>(
                 future: ExerciseGifCatalog.load(),
                 builder: (context, snapshot) {
@@ -218,12 +284,14 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
                     key: ValueKey('choose-gifs-${widget.exercise.id}'),
                     icon: const Icon(Icons.collections),
                     label: Text(
-                        'Exercise GIFs (${widget.exercise.availableGifIds.length} selected)'),
+                        'Exercise images & GIFs (${widget.exercise.availableGifIds.length} selected)'),
                     onPressed: () => _chooseGifs(entries),
                   );
                 },
               ),
-            ExerciseGif(gifIds: widget.exercise.availableGifIds),
+            ExerciseGif(
+                gifIds: widget.exercise.availableGifIds,
+                imageUrl: widget.exercise.imageUrl),
             _readButton(),
             if (!editable && TTSHelper.available && TTSHelper.useTTS)
               const Text(
