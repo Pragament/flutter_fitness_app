@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,9 +27,20 @@ void main() {
     }
     final exported = jsonDecode(await ExerciseGifCatalog.exportJson());
     expect((exported['gifs'] as List).length, entries.length);
+    expect(
+        jsonDecode(
+            await File('docs/assets/exercise-gif-catalog.json').readAsString()),
+        exported,
+        reason: 'The website download must match the bundled import catalog');
+    expect(
+        jsonDecode(
+            await File('docs/assets/workout-template.json').readAsString()),
+        jsonDecode(workoutTemplate));
     final exercise =
         parseWorkoutImport(workoutTemplate).single.sets.single.exercises[1];
-    expect(await ExerciseGifCatalog.find(exercise.gifId!), isNotNull);
+    for (final id in exercise.availableGifIds) {
+      expect(await ExerciseGifCatalog.find(id), isNotNull);
+    }
     expect(await ExerciseGifCatalog.find('unknown-exercise'), isNull);
   });
 }

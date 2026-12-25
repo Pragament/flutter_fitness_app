@@ -14,6 +14,9 @@ Workout _$WorkoutFromJson(Map<String, dynamic> json) {
   return Workout(
     title: json['title'] as String? ?? 'Workout',
     notes: json['notes'] as String? ?? '',
+    routineGuidance: json['routineGuidance'] as String?,
+    defaultWorkoutId: json['defaultWorkoutId'] as String?,
+    defaultEnabled: json['defaultEnabled'] as bool? ?? true,
     sets: (json['sets'] as List<dynamic>?)
         ?.map((e) => Set.fromJson(e as Map<String, dynamic>))
         .toList(),
@@ -22,13 +25,26 @@ Workout _$WorkoutFromJson(Map<String, dynamic> json) {
   );
 }
 
-Map<String, dynamic> _$WorkoutToJson(Workout instance) => <String, dynamic>{
-      'title': instance.title,
-      'notes': instance.notes,
-      'sets': instance.sets.map((e) => e.toJson()).toList(),
-      'version': instance.version,
-      'position': instance.position,
-    };
+Map<String, dynamic> _$WorkoutToJson(Workout instance) {
+  final val = <String, dynamic>{
+    'title': instance.title,
+    'notes': instance.notes,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('routineGuidance', instance.routineGuidance);
+  writeNotNull('defaultWorkoutId', instance.defaultWorkoutId);
+  val['defaultEnabled'] = instance.defaultEnabled;
+  val['sets'] = instance.sets.map((e) => e.toJson()).toList();
+  val['version'] = instance.version;
+  val['position'] = instance.position;
+  return val;
+}
 
 Set _$SetFromJson(Map<String, dynamic> json) {
   $checkKeys(
@@ -60,6 +76,8 @@ Exercise _$ExerciseFromJson(Map<String, dynamic> json) {
     name: json['name'] as String? ?? 'Exercise',
     duration: (json['duration'] as num?)?.toInt() ?? 30,
     gifId: json['gifId'] as String?,
+    gifIds:
+        (json['gifIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     setup: json['setup'] as String?,
     steps: json['steps'] as String?,
     formCues: json['formCues'] as String?,
@@ -83,6 +101,7 @@ Map<String, dynamic> _$ExerciseToJson(Exercise instance) {
   }
 
   writeNotNull('gifId', instance.gifId);
+  writeNotNull('gifIds', instance.gifIds);
   writeNotNull('setup', instance.setup);
   writeNotNull('steps', instance.steps);
   writeNotNull('formCues', instance.formCues);

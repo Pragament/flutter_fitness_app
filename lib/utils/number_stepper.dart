@@ -32,12 +32,25 @@ class NumberStepper extends StatefulWidget {
 
 class CustomStepperState extends State<NumberStepper> {
   bool _isEditingText = false;
+  int _pickerEpoch = 0;
   late TextEditingController _editingController;
 
   @override
   void initState() {
     super.initState();
     _editingController = TextEditingController(text: widget.value.toString());
+  }
+
+  @override
+  void didUpdateWidget(covariant NumberStepper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Internal wheel changes already update oldWidget.value before notifying
+    // the parent. Reposition only for external changes such as a bulk edit.
+    if (oldWidget.value != widget.value) {
+      _pickerEpoch++;
+      _isEditingText = false;
+      _editingController.text = widget.value.toString();
+    }
   }
 
   @override
@@ -89,10 +102,11 @@ class CustomStepperState extends State<NumberStepper> {
         });
       },
       child: NumberPicker(
+        key: ValueKey(_pickerEpoch),
         itemHeight: 32,
         value: widget.value,
         minValue: widget.lowerLimit,
-        step: 10,
+        step: 1,
         itemCount: 3,
         haptics: true,
         zeroPad: false,

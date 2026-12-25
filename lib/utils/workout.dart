@@ -10,6 +10,9 @@ class Workout {
   Workout({
     this.title = 'Workout',
     this.notes = '',
+    this.routineGuidance,
+    this.defaultWorkoutId,
+    this.defaultEnabled = true,
     List<Set>? sets,
     this.version = fileVersion,
     this.position = -1,
@@ -21,6 +24,13 @@ class Workout {
   String title;
   @JsonKey(defaultValue: '')
   String notes;
+  @JsonKey(includeIfNull: false)
+  String? routineGuidance;
+  @JsonKey(includeIfNull: false)
+  String? defaultWorkoutId;
+  @JsonKey(defaultValue: true)
+  bool defaultEnabled;
+
   @JsonKey(required: true)
   late List<Set> sets;
 
@@ -87,6 +97,7 @@ class Exercise {
       this.name = 'Exercise',
       this.duration = 30,
       this.gifId,
+      this.gifIds,
       this.setup,
       this.steps,
       this.formCues,
@@ -107,6 +118,17 @@ class Exercise {
 
   @JsonKey(includeIfNull: false)
   String? gifId;
+
+  @JsonKey(includeIfNull: false)
+  List<String>? gifIds;
+
+  /// Merge legacy and multiple references without weighting duplicate IDs.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<String> get availableGifIds => <String>{
+        if (gifId?.trim().isNotEmpty ?? false) gifId!.trim(),
+        for (final id in gifIds ?? const <String>[])
+          if (id.trim().isNotEmpty) id.trim(),
+      }.toList();
 
   @JsonKey(includeIfNull: false)
   String? setup;
@@ -140,7 +162,7 @@ class Exercise {
       };
 
   bool get hasDetails =>
-      (gifId?.isNotEmpty ?? false) ||
+      availableGifIds.isNotEmpty ||
       details.values.any((value) => value?.trim().isNotEmpty ?? false);
 
   void setDetail(String field, String value) {

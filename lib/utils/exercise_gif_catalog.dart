@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/services.dart';
 
 class ExerciseGifEntry {
@@ -8,6 +9,7 @@ class ExerciseGifEntry {
   String get name => json['name'] as String;
   String get fileName => json['fileName'] as String;
   String get description => json['description'] as String;
+  String get exerciseKey => json['exerciseKey'] as String? ?? id;
   String get assetPath => 'assets/exercise_gifs/$fileName';
 }
 
@@ -31,6 +33,35 @@ class ExerciseGifCatalog {
         }
         return null;
       });
+  static final _assetAvailable = <String, Future<bool>>{};
+  static Future<List<ExerciseGifEntry>> availableEntries(
+      Iterable<String> ids) async {
+    final result = <ExerciseGifEntry>[];
+    for (final id in ids.toSet()) {
+      final entry = await find(id);
+      if (entry == null) continue;
+      final available = await _assetAvailable.putIfAbsent(id, () async {
+        try {
+          final data = await rootBundle.load(entry.assetPath);
+          return data.lengthInBytes >= 6 &&
+              ascii.decode(data.buffer.asUint8List(data.offsetInBytes, 3)) ==
+                  'GIF';
+        } catch (_) {
+          return false;
+        }
+      });
+      if (available) result.add(entry);
+    }
+    return result;
+  }
+
+  static Future<ExerciseGifEntry?> pickRandom(Iterable<String> ids,
+      {Random? random}) async {
+    final available = await availableEntries(ids);
+    if (available.isEmpty) return null;
+    return available[(random ?? Random()).nextInt(available.length)];
+  }
+
   static Future<String> exportJson() =>
       rootBundle.loadString('assets/exercise_gifs/catalog.json');
 }

@@ -11,7 +11,7 @@
             {"name": "Warm up", "duration": 60},
             {
               "name": "Glute bridge",
-              "gifId": "glute-bridge",
+              "gifIds": ["glute-bridge", "glute-bridge-cdc"],
               "duration": 30,
               "setup": "Describe the starting position and equipment.",
               "steps": "Describe the movement in order.",

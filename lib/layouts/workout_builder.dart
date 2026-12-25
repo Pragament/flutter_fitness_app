@@ -9,6 +9,8 @@ import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
 import '../widgets/exercise_details.dart';
+import '../widgets/workout_guidance.dart';
+import '../widgets/workout_bulk_edit_dialog.dart';
 
 class BuilderPage extends StatefulWidget {
   final Workout workout;
@@ -46,6 +48,21 @@ class BuilderPageState extends State<BuilderPage> {
     _newWorkout = newWorkout;
   }
 
+  Future<void> _bulkEdit() async {
+    final request = await showWorkoutBulkEdit(context, _workout);
+    if (request == null || !mounted) return;
+    final changes = request.apply(_workout);
+    if (!changes.changed) return;
+    setState(() {
+      _dirty = true;
+      if (request.durationSeconds != null)
+        _lastDuration = request.durationSeconds!;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+            'Updated ${changes.exercises} exercise durations and ${changes.sets} set repetition counts. Save the workout to keep changes.')));
+  }
+
   void _addSet() {
     setState(() {
       _workout.sets.add(Set(exercises: []));
@@ -79,63 +96,51 @@ class BuilderPageState extends State<BuilderPage> {
     });
   }
 
-  void saveWorkout() async {
-    if (_workout.title == '') {
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          content: Text(S.of(context).enterWorkoutName),
-        ),
-      );
+  Future<void> saveWorkout() async {
+    if (_workout.title.trim().isEmpty) {
+      await showDialog<void>(
+          context: context,
+          builder: (context) =>
+              AlertDialog(content: Text(S.of(context).enterWorkoutName)));
       return;
     }
-
-    setState(() {
-      _workout.cleanUp();
-    });
-
-    if ((_newWorkout && await workoutExists(_workout.title)) ||
-        (!_newWorkout &&
-            _oldTitle != _workout.title &&
-            await workoutExists(_workout.title))) {
-      if (!context.mounted) return;
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          content: Text(S.of(context).overwriteExistingWorkout),
-          actions: <Widget>[
-            TextButton(
-              child: Text(S.of(context).no),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: Text(S.of(context).yes),
-              onPressed: () async {
-                await deleteWorkout(_oldTitle);
-                writeWorkout(_workout);
-                _oldTitle = _workout.title;
-                _newWorkout = false;
-                if (!context.mounted) return;
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        ),
-      );
-    } else {
-      writeWorkout(_workout);
+    setState(_workout.cleanUp);
+    try {
+      final collision = (_newWorkout || _oldTitle != _workout.title) &&
+          await workoutExists(_workout.title);
+      if (!mounted) return;
+      if (collision) {
+        final overwrite = await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+                    content: Text(S.of(context).overwriteExistingWorkout),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(context, false),
+                          child: Text(S.of(context).no)),
+                      TextButton(
+                          onPressed: () => Navigator.pop(context, true),
+                          child: Text(S.of(context).yes)),
+                    ]));
+        if (overwrite != true) return;
+      }
+      await writeWorkout(_workout);
+      if (!_newWorkout && _oldTitle != _workout.title) {
+        await deleteWorkout(_oldTitle);
+      }
+      _oldTitle = _workout.title;
       _newWorkout = false;
-      if (!context.mounted) return;
+      if (!mounted) return;
       Fluttertoast.showToast(
-        msg: S.of(context).saved,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.CENTER,
-      );
+          msg: S.of(context).saved,
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.CENTER);
+      Navigator.of(context).pop(true);
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Could not save the workout. Please retry.')));
     }
-    if (!mounted) return;
-    Navigator.of(context).pop(true);
   }
 
   void _addExercise(int setIndex, bool isRest) {
@@ -158,27 +163,44 @@ class BuilderPageState extends State<BuilderPage> {
   }
 
   Widget _buildSetList() => ReorderableListView(
-        header: ExpansionTile(
-          title: const Text('Workout notes (optional)'),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: TextFormField(
-                key: const ValueKey('workout-notes-editor'),
-                initialValue: _workout.notes,
-                minLines: 2,
-                maxLines: 5,
-                decoration: const InputDecoration(
-                    labelText: 'Shared guidance for this workout',
-                    border: OutlineInputBorder()),
-                onChanged: (value) {
-                  _workout.notes = value;
-                  _dirty = true;
-                },
-              ),
-            )
-          ],
-        ),
+        header: Column(children: [
+          WorkoutGuidance(workout: _workout),
+          ExpansionTile(
+            title: const Text('Workout notes (optional)'),
+            children: [
+              Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: TextFormField(
+                      initialValue: _workout.routineGuidance ?? '',
+                      minLines: 1,
+                      maxLines: 3,
+                      decoration: const InputDecoration(
+                          labelText: 'Reps and holds summary (optional)',
+                          border: OutlineInputBorder()),
+                      onChanged: (value) {
+                        _workout.routineGuidance =
+                            value.trim().isEmpty ? null : value;
+                        _dirty = true;
+                      })),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: TextFormField(
+                  key: const ValueKey('workout-notes-editor'),
+                  initialValue: _workout.notes,
+                  minLines: 2,
+                  maxLines: 5,
+                  decoration: const InputDecoration(
+                      labelText: 'Shared guidance for this workout',
+                      border: OutlineInputBorder()),
+                  onChanged: (value) {
+                    _workout.notes = value;
+                    _dirty = true;
+                  },
+                ),
+              )
+            ],
+          ),
+        ]),
         onReorder: (oldIndex, newIndex) {
           if (oldIndex < newIndex) {
             newIndex -= 1;
@@ -442,6 +464,10 @@ class BuilderPageState extends State<BuilderPage> {
               ),
             ),
             actions: [
+              IconButton(
+                  icon: const Icon(Icons.tune),
+                  tooltip: 'Bulk edit exercises',
+                  onPressed: _bulkEdit),
               IconButton(
                 icon: const Icon(Icons.save),
                 tooltip: S.of(context).saveWorkout,

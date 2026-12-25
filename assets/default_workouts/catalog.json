@@ -1,0 +1,1113 @@
+{
+  "version": 2,
+  "defaults": [
+    {
+      "id": "l4-l5-physio-complete",
+      "description": "Complete supplied list: prone, both side-lying positions and supine. 28 exercise windows.",
+      "workout": {
+        "title": "L4–L5 physio – complete",
+        "notes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nThe document suggests starting once daily, on a firm bed or exercise mat, using slow, controlled movements. Repetition and muscle-contraction hold ranges appear in the workout guidance above. They are descriptive, separate from the editable timer windows and set-repeat controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.\n\nOptional movement progressions are technique options for individual review with your physiotherapist; they are not an automatic next stage. Added instructions explain the supplied movements and do not replace your surgical restrictions.",
+        "version": 2,
+        "sets": [
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Prone lying",
+                "duration": 30,
+                "setup": "Settle face down on the firm surface, with your head supported in a comfortable position.",
+                "steps": "Let your arms and legs rest. Allow the buttocks and lower-back muscles to soften while breathing normally.",
+                "formCues": "Let the surface carry your weight; keep the pelvis resting rather than lifting the chest.",
+                "commonMistakes": "Propping the chest up, gripping the buttocks, or holding the head turned in an uncomfortable position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone abdominal bracing",
+                "duration": 30,
+                "setup": "Rest face down with your ribs and pelvis supported.",
+                "steps": "Gently firm the lower abdominal wall without lifting the trunk. Keep breathing, then release the contraction fully.",
+                "formCues": "Look for a small abdominal contraction while the pelvis stays quiet against the surface.",
+                "commonMistakes": "Bracing by lifting the chest, tipping the pelvis or squeezing as hard as possible.",
+                "setsAndReps": "One gentle contraction followed by a full release counts as one repetition."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone gluteal squeeze",
+                "duration": 30,
+                "setup": "Lie on your front with both legs resting and the front of your pelvis supported.",
+                "steps": "Tighten both buttocks together. Keep the legs resting, then let the buttocks relax completely.",
+                "formCues": "Feel the contraction in the buttocks while keeping the pelvis level.",
+                "commonMistakes": "Lifting a leg, bending the knees or arching the waist to create the squeeze.",
+                "setsAndReps": "Count a squeeze-and-release cycle, rather than counting each buttock separately."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone knee bending",
+                "duration": 30,
+                "setup": "Start face down with both legs resting straight behind you.",
+                "steps": "Bend one knee so the heel travels toward the buttock. Lower the foot back to its starting place before the next bend.",
+                "formCues": "Keep the thigh resting and the front of the pelvis in contact with the surface.",
+                "commonMistakes": "Lifting the thigh, rolling the hip or pulling the heel farther by arching the back.",
+                "setsAndReps": "A knee bend and return is one repetition for that leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone ankle pumps",
+                "duration": 30,
+                "setup": "Lie on your front with your legs supported and enough space for the feet to move.",
+                "steps": "Move the feet at the ankles, pointing the toes away and then drawing them back. Return through the same small controlled path.",
+                "formCues": "Keep the knees and hips quiet while the movement comes from the ankles.",
+                "commonMistakes": "Bending the knees instead of moving the ankles, or curling only the toes.",
+                "setsAndReps": "Count one point-and-return cycle for each ankle."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone hip extension",
+                "duration": 30,
+                "setup": "Rest face down with the legs straight and both sides of the pelvis supported.",
+                "steps": "Lift one leg a small distance from the surface. Lower it gently while keeping the pelvis facing down.",
+                "formCues": "Use a small hip movement; the lower back should not create the lift.",
+                "commonMistakes": "Lifting so high that the back arches, bending the knee to gain height or rolling the pelvis.",
+                "setsAndReps": "One small leg lift and return is one repetition on that side."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone on elbows",
+                "duration": 30,
+                "gifIds": [
+                  "prone-on-elbows"
+                ],
+                "setup": "Lie face down with the forearms resting under the upper body.",
+                "steps": "Settle onto the forearms so they support the upper chest. Leave the pelvis and legs resting on the surface.",
+                "formCues": "Share the support between both forearms and keep the shoulders away from the ears.",
+                "commonMistakes": "Pushing onto straight arms, lifting the pelvis or forcing the chest higher.",
+                "setsAndReps": "Treat this as a supported position, rather than counting arm push-ups."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Clamshell L side",
+                "duration": 30,
+                "gifIds": [
+                  "clamshell"
+                ],
+                "setup": "Lie on your left side with the head supported, hips stacked and both knees bent. Keep the feet together.",
+                "steps": "Keep the ankles touching as the upper knee opens. Close the knee slowly without letting the top hip roll backward.",
+                "formCues": "Let the knee open from the hip; keep the belt-line facing forward.",
+                "commonMistakes": "Rolling the whole body backward, separating the feet or lifting the knee by twisting the waist.",
+                "setsAndReps": "One opening-and-closing cycle counts as one repetition for the upper hip.",
+                "makingItHarder": "Add a brief pause at the top of the opening while keeping the feet together and hips stacked."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip abduction L side",
+                "duration": 30,
+                "gifIds": [
+                  "side-lying-hip-abduction"
+                ],
+                "setup": "Lie on your left side with the head supported. Rest the lower leg and straighten the upper knee.",
+                "steps": "Raise the upper leg a short distance toward the ceiling. Bring it back down with control.",
+                "formCues": "Keep the upper foot facing forward and the pelvis stacked.",
+                "commonMistakes": "Turning the toes toward the ceiling, hiking the upper hip or rolling backward.",
+                "setsAndReps": "Count one lift and controlled lower for the upper leg.",
+                "makingItHarder": "Slow the lowering phase while keeping the same leg position and a still pelvis."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal brace L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the head supported and shoulders and hips stacked.",
+                "steps": "Gently firm the lower abdomen while keeping the side-lying position unchanged. Continue breathing, then release.",
+                "formCues": "Keep the rib cage and pelvis lined up rather than curling the trunk.",
+                "commonMistakes": "Rolling onto the back, drawing the knees toward the chest or gripping the shoulders.",
+                "setsAndReps": "Count each gentle brace followed by a complete release in this side-lying position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip extension L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the pelvis stacked and the upper leg resting in line with your body.",
+                "steps": "Move the upper leg slightly backward from the hip. Return it to the start without rolling the trunk.",
+                "formCues": "Keep the front of the pelvis facing forward as the thigh moves back.",
+                "commonMistakes": "Arching the lower back, rolling the top hip backward or swinging the leg.",
+                "setsAndReps": "One small backward movement and return counts as one repetition of the upper leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle movements L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the legs supported and the ankle being moved free of pressure.",
+                "steps": "Point and draw back the foot at the ankle. Make gentle ankle circles in each direction without moving the rest of the leg.",
+                "formCues": "Keep the knee and hip quiet; draw the circle with the foot, not the whole leg.",
+                "commonMistakes": "Circling from the hip, twisting the knee or moving only the toes.",
+                "setsAndReps": "Count ankle pumps as point-and-return cycles and circles as complete loops; work each direction."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Clamshell R side",
+                "duration": 30,
+                "gifIds": [
+                  "clamshell"
+                ],
+                "setup": "Lie on your right side with the head supported, hips stacked and both knees bent. Keep the feet together.",
+                "steps": "Keep the ankles touching as the upper knee opens. Close the knee slowly without letting the top hip roll backward.",
+                "formCues": "Let the knee open from the hip; keep the belt-line facing forward.",
+                "commonMistakes": "Rolling the whole body backward, separating the feet or lifting the knee by twisting the waist.",
+                "setsAndReps": "One opening-and-closing cycle counts as one repetition for the upper hip.",
+                "makingItHarder": "Add a brief pause at the top of the opening while keeping the feet together and hips stacked."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip abduction R side",
+                "duration": 30,
+                "gifIds": [
+                  "side-lying-hip-abduction"
+                ],
+                "setup": "Lie on your right side with the head supported. Rest the lower leg and straighten the upper knee.",
+                "steps": "Raise the upper leg a short distance toward the ceiling. Bring it back down with control.",
+                "formCues": "Keep the upper foot facing forward and the pelvis stacked.",
+                "commonMistakes": "Turning the toes toward the ceiling, hiking the upper hip or rolling backward.",
+                "setsAndReps": "Count one lift and controlled lower for the upper leg.",
+                "makingItHarder": "Slow the lowering phase while keeping the same leg position and a still pelvis."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal brace R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the head supported and shoulders and hips stacked.",
+                "steps": "Gently firm the lower abdomen while keeping the side-lying position unchanged. Continue breathing, then release.",
+                "formCues": "Keep the rib cage and pelvis lined up rather than curling the trunk.",
+                "commonMistakes": "Rolling onto the back, drawing the knees toward the chest or gripping the shoulders.",
+                "setsAndReps": "Count each gentle brace followed by a complete release in this side-lying position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip extension R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the pelvis stacked and the upper leg resting in line with your body.",
+                "steps": "Move the upper leg slightly backward from the hip. Return it to the start without rolling the trunk.",
+                "formCues": "Keep the front of the pelvis facing forward as the thigh moves back.",
+                "commonMistakes": "Arching the lower back, rolling the top hip backward or swinging the leg.",
+                "setsAndReps": "One small backward movement and return counts as one repetition of the upper leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle movements R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the legs supported and the ankle being moved free of pressure.",
+                "steps": "Point and draw back the foot at the ankle. Make gentle ankle circles in each direction without moving the rest of the leg.",
+                "formCues": "Keep the knee and hip quiet; draw the circle with the foot, not the whole leg.",
+                "commonMistakes": "Circling from the hip, twisting the knee or moving only the toes.",
+                "setsAndReps": "Count ankle pumps as point-and-return cycles and circles as complete loops; work each direction."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Diaphragmatic breathing",
+                "duration": 30,
+                "gifIds": [
+                  "diaphragmatic-breathing"
+                ],
+                "setup": "Rest on your back with the head supported. Place one hand over the abdomen and the other over the upper chest.",
+                "steps": "Take a comfortable breath in and notice the abdomen rise beneath your hand. Breathe out gently and allow it to settle.",
+                "formCues": "Let the shoulders stay soft and the breath remain comfortable rather than taking a maximal gasp.",
+                "commonMistakes": "Lifting the shoulders with each breath, forcing the abdomen outward or turning the muscle-hold guidance into a breath hold.",
+                "setsAndReps": "Count comfortable breathing cycles. The muscle-contraction hold range is not a breathing cadence."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal bracing",
+                "duration": 30,
+                "setup": "Lie on your back with knees bent and feet supported. Let the lower back rest in its comfortable starting position.",
+                "steps": "Gently firm the lower abdomen without tilting the pelvis. Maintain normal breathing, then soften the abdominal wall.",
+                "formCues": "Keep the ribs quiet and use a light contraction rather than a maximal stomach squeeze.",
+                "commonMistakes": "Flattening the back forcefully, lifting the pelvis or holding the breath to create tension.",
+                "setsAndReps": "One brace and complete release is one repetition; this differs from a pelvic-tilt movement."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Gentle pelvic tilts",
+                "duration": 30,
+                "gifIds": [
+                  "supine-pelvic-tilt"
+                ],
+                "setup": "Rest on your back with knees bent and feet flat.",
+                "steps": "Make a small pelvic roll that lets the lower back settle closer to the surface. Release back to the comfortable starting position.",
+                "formCues": "Keep the movement small and leave the buttocks on the surface.",
+                "commonMistakes": "Turning the tilt into a bridge, pushing hard through the feet or forcing a large back arch.",
+                "setsAndReps": "Count one small tilt followed by a return to the starting position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Heel slides",
+                "duration": 30,
+                "gifIds": [
+                  "heel-slide"
+                ],
+                "setup": "Lie on your back with the working leg supported and the heel able to slide along the surface.",
+                "steps": "Slide one heel toward the buttock as the knee bends. Slide the heel away again until the leg returns to its starting length.",
+                "formCues": "Keep the heel in contact and the knee moving in line with that hip.",
+                "commonMistakes": "Lifting the foot instead of sliding it, letting the knee fall sideways or moving the pelvis with the leg.",
+                "setsAndReps": "One slide in and out counts as one repetition of that leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Gluteal squeeze",
+                "duration": 30,
+                "setup": "Lie on your back with the pelvis and legs resting on the surface.",
+                "steps": "Tighten the buttock muscles together while leaving the pelvis down. Release the squeeze completely.",
+                "formCues": "Let the buttocks do the work without pushing through the heels.",
+                "commonMistakes": "Lifting into a bridge, pressing the knees together or tensing the whole leg.",
+                "setsAndReps": "One buttock squeeze and full relaxation counts as one repetition."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Glute bridge",
+                "duration": 30,
+                "gifIds": [
+                  "glute-bridge",
+                  "glute-bridge-cdc"
+                ],
+                "setup": "Lie on your back with knees bent, feet flat and arms resting beside you.",
+                "steps": "Lift the pelvis using the buttock muscles. Lower it smoothly to the surface.",
+                "formCues": "Keep the two hips level and avoid using a back arch to gain height.",
+                "commonMistakes": "Pushing the ribs upward, shifting onto one foot or dropping the pelvis at the end.",
+                "setsAndReps": "Count one lift and controlled return as one repetition.",
+                "makingItHarder": "Add a brief level pause at the top before a slower lowering phase, keeping both feet planted."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Supine marching",
+                "duration": 30,
+                "setup": "Rest on your back with knees bent, feet supported and the pelvis still.",
+                "steps": "Lift one foot a small distance, return it to its starting place, then repeat with the other foot.",
+                "formCues": "Keep the pelvis level as the weight transfers between feet.",
+                "commonMistakes": "Pulling the knee far toward the chest, arching the waist or lifting the pelvis into a bridge.",
+                "setsAndReps": "A foot lift and return is one repetition for that leg; keep track of both sides."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Bent-knee fallout",
+                "duration": 30,
+                "setup": "Lie on your back with knees bent, feet flat and both knees pointing upward.",
+                "steps": "Let one knee open a small distance outward. Bring it back to the middle while the other knee stays still.",
+                "formCues": "The thigh moves at the hip; keep both sides of the pelvis resting.",
+                "commonMistakes": "Rolling both knees together, turning the pelvis or allowing the moving knee to fall without control.",
+                "setsAndReps": "Count an opening and return as one repetition for the moving leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle pumps",
+                "duration": 30,
+                "setup": "Lie on your back with the lower legs supported and the feet free to move.",
+                "steps": "Draw the feet toward the shins, then point them away. Repeat the ankle movement without lifting the legs.",
+                "formCues": "Move at the ankle joint while keeping the knees quiet.",
+                "commonMistakes": "Only curling the toes, rotating the whole leg or bouncing quickly between positions.",
+                "setsAndReps": "A movement toward the shin and back away is one pump cycle."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle dorsiflexion",
+                "duration": 30,
+                "setup": "Lie on your back with the heel and lower leg supported.",
+                "steps": "Bring the front of the foot and toes toward the shin. Return the foot gently to its starting position.",
+                "formCues": "Let the ankle bend while the heel stays supported and the foot faces upward.",
+                "commonMistakes": "Lifting the whole leg, turning the sole inward or merely extending the toes without bending the ankle.",
+                "setsAndReps": "Count one ankle lift toward the shin and controlled return."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Great toe extension",
+                "duration": 30,
+                "setup": "Rest on your back with the heel supported and the foot relaxed.",
+                "steps": "Lift the big toe upward at its base, then lower it gently. Keep the ankle as still as possible.",
+                "formCues": "Focus on movement at the big toe rather than pulling the whole foot toward the shin.",
+                "commonMistakes": "Moving every toe together, curling the smaller toes tightly or substituting ankle movement.",
+                "setsAndReps": "One lift and lower of the big toe counts as one repetition.",
+                "makingItHarder": "Keep the smaller toes quiet while lowering the big toe more slowly."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          }
+        ],
+        "routineGuidance": "5–10 reps per exercise • 1–2 sets\nMuscle-contraction holds: 3–5 seconds"
+      },
+      "previousNotes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nSuggested starting routine in the document: 5–10 repetitions per exercise, 1–2 sets, 3–5 seconds for muscle-contraction holds, once daily initially, on a firm bed or exercise mat. Move slowly and with control. These repetition/hold suggestions are descriptive; the app uses the editable timers and set repetition controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.",
+      "previousDetails": {
+        "Prone lying": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Lie flat on your stomach and relax your lower back."
+        },
+        "Prone abdominal bracing": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Gently tighten your abdominal muscles while breathing normally."
+        },
+        "Prone gluteal squeeze": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Squeeze both buttock muscles without moving your pelvis."
+        },
+        "Prone knee bending": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Slowly bend one knee and return to the starting position."
+        },
+        "Prone ankle pumps": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Move your ankles upward and downward."
+        },
+        "Prone hip extension": {
+          "setup": "Lie on your front (prone).",
+          "steps": "With physiotherapist approval, slightly lift one leg without arching your lower back."
+        },
+        "Prone on elbows": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Rest on your forearms, gently extending your lower back, only if comfortable and approved."
+        },
+        "Clamshell L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Bend both knees, keep your feet together and gently lift the upper knee without rotating your pelvis."
+        },
+        "Hip abduction L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Slowly lift the upper leg while keeping your pelvis stable."
+        },
+        "Abdominal brace L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Gently tighten your abdominal muscles while maintaining a neutral spine."
+        },
+        "Hip extension L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Move the upper leg slightly backward without arching your lower back, if approved."
+        },
+        "Ankle movements L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Move your ankle upward and downward and perform gentle circles."
+        },
+        "Clamshell R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Bend both knees, keep your feet together and gently lift the upper knee without rotating your pelvis."
+        },
+        "Hip abduction R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Slowly lift the upper leg while keeping your pelvis stable."
+        },
+        "Abdominal brace R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Gently tighten your abdominal muscles while maintaining a neutral spine."
+        },
+        "Hip extension R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Move the upper leg slightly backward without arching your lower back, if approved."
+        },
+        "Ankle movements R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Move your ankle upward and downward and perform gentle circles."
+        },
+        "Diaphragmatic breathing": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Breathe deeply into your abdomen while relaxing your body."
+        },
+        "Abdominal bracing": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently tighten your core with your knees bent and feet resting on the bed."
+        },
+        "Gentle pelvic tilts": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently flatten and release your lower back within a comfortable range."
+        },
+        "Heel slides": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Slide one heel toward your buttocks and slowly straighten the leg."
+        },
+        "Gluteal squeeze": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Tighten both buttock muscles and release."
+        },
+        "Glute bridge": {
+          "setup": "Lie on your back (supine).",
+          "steps": "With knees bent, gently lift your pelvis without excessive back arching."
+        },
+        "Supine marching": {
+          "setup": "Lie on your back (supine).",
+          "steps": "With knees bent, slightly lift one foot at a time while keeping your pelvis stable."
+        },
+        "Bent-knee fallout": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Allow one bent knee to move gently outward without rotating your pelvis."
+        },
+        "Ankle pumps": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Move your feet upward and downward."
+        },
+        "Ankle dorsiflexion": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Pull your foot and toes toward your shin to activate muscles supplied partly by the L5 nerve."
+        },
+        "Great toe extension": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently lift your big toe upward to activate an important L5-controlled muscle."
+        }
+      }
+    },
+    {
+      "id": "l4-l5-physio-prone",
+      "description": "Front-lying selection from the supplied list. 7 exercise windows.",
+      "workout": {
+        "title": "L4–L5 physio – prone",
+        "notes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nThe document suggests starting once daily, on a firm bed or exercise mat, using slow, controlled movements. Repetition and muscle-contraction hold ranges appear in the workout guidance above. They are descriptive, separate from the editable timer windows and set-repeat controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.\n\nOptional movement progressions are technique options for individual review with your physiotherapist; they are not an automatic next stage. Added instructions explain the supplied movements and do not replace your surgical restrictions.",
+        "version": 2,
+        "sets": [
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Prone lying",
+                "duration": 30,
+                "setup": "Settle face down on the firm surface, with your head supported in a comfortable position.",
+                "steps": "Let your arms and legs rest. Allow the buttocks and lower-back muscles to soften while breathing normally.",
+                "formCues": "Let the surface carry your weight; keep the pelvis resting rather than lifting the chest.",
+                "commonMistakes": "Propping the chest up, gripping the buttocks, or holding the head turned in an uncomfortable position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone abdominal bracing",
+                "duration": 30,
+                "setup": "Rest face down with your ribs and pelvis supported.",
+                "steps": "Gently firm the lower abdominal wall without lifting the trunk. Keep breathing, then release the contraction fully.",
+                "formCues": "Look for a small abdominal contraction while the pelvis stays quiet against the surface.",
+                "commonMistakes": "Bracing by lifting the chest, tipping the pelvis or squeezing as hard as possible.",
+                "setsAndReps": "One gentle contraction followed by a full release counts as one repetition."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone gluteal squeeze",
+                "duration": 30,
+                "setup": "Lie on your front with both legs resting and the front of your pelvis supported.",
+                "steps": "Tighten both buttocks together. Keep the legs resting, then let the buttocks relax completely.",
+                "formCues": "Feel the contraction in the buttocks while keeping the pelvis level.",
+                "commonMistakes": "Lifting a leg, bending the knees or arching the waist to create the squeeze.",
+                "setsAndReps": "Count a squeeze-and-release cycle, rather than counting each buttock separately."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone knee bending",
+                "duration": 30,
+                "setup": "Start face down with both legs resting straight behind you.",
+                "steps": "Bend one knee so the heel travels toward the buttock. Lower the foot back to its starting place before the next bend.",
+                "formCues": "Keep the thigh resting and the front of the pelvis in contact with the surface.",
+                "commonMistakes": "Lifting the thigh, rolling the hip or pulling the heel farther by arching the back.",
+                "setsAndReps": "A knee bend and return is one repetition for that leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone ankle pumps",
+                "duration": 30,
+                "setup": "Lie on your front with your legs supported and enough space for the feet to move.",
+                "steps": "Move the feet at the ankles, pointing the toes away and then drawing them back. Return through the same small controlled path.",
+                "formCues": "Keep the knees and hips quiet while the movement comes from the ankles.",
+                "commonMistakes": "Bending the knees instead of moving the ankles, or curling only the toes.",
+                "setsAndReps": "Count one point-and-return cycle for each ankle."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone hip extension",
+                "duration": 30,
+                "setup": "Rest face down with the legs straight and both sides of the pelvis supported.",
+                "steps": "Lift one leg a small distance from the surface. Lower it gently while keeping the pelvis facing down.",
+                "formCues": "Use a small hip movement; the lower back should not create the lift.",
+                "commonMistakes": "Lifting so high that the back arches, bending the knee to gain height or rolling the pelvis.",
+                "setsAndReps": "One small leg lift and return is one repetition on that side."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Prone on elbows",
+                "duration": 30,
+                "gifIds": [
+                  "prone-on-elbows"
+                ],
+                "setup": "Lie face down with the forearms resting under the upper body.",
+                "steps": "Settle onto the forearms so they support the upper chest. Leave the pelvis and legs resting on the surface.",
+                "formCues": "Share the support between both forearms and keep the shoulders away from the ears.",
+                "commonMistakes": "Pushing onto straight arms, lifting the pelvis or forcing the chest higher.",
+                "setsAndReps": "Treat this as a supported position, rather than counting arm push-ups."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          }
+        ],
+        "routineGuidance": "5–10 reps per exercise • 1–2 sets\nMuscle-contraction holds: 3–5 seconds"
+      },
+      "previousNotes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nSuggested starting routine in the document: 5–10 repetitions per exercise, 1–2 sets, 3–5 seconds for muscle-contraction holds, once daily initially, on a firm bed or exercise mat. Move slowly and with control. These repetition/hold suggestions are descriptive; the app uses the editable timers and set repetition controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.",
+      "previousDetails": {
+        "Prone lying": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Lie flat on your stomach and relax your lower back."
+        },
+        "Prone abdominal bracing": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Gently tighten your abdominal muscles while breathing normally."
+        },
+        "Prone gluteal squeeze": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Squeeze both buttock muscles without moving your pelvis."
+        },
+        "Prone knee bending": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Slowly bend one knee and return to the starting position."
+        },
+        "Prone ankle pumps": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Move your ankles upward and downward."
+        },
+        "Prone hip extension": {
+          "setup": "Lie on your front (prone).",
+          "steps": "With physiotherapist approval, slightly lift one leg without arching your lower back."
+        },
+        "Prone on elbows": {
+          "setup": "Lie on your front (prone).",
+          "steps": "Rest on your forearms, gently extending your lower back, only if comfortable and approved."
+        }
+      }
+    },
+    {
+      "id": "l4-l5-physio-side-lying",
+      "description": "Five movements on each side. 10 exercise windows.",
+      "workout": {
+        "title": "L4–L5 physio – side-lying",
+        "notes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nThe document suggests starting once daily, on a firm bed or exercise mat, using slow, controlled movements. Repetition and muscle-contraction hold ranges appear in the workout guidance above. They are descriptive, separate from the editable timer windows and set-repeat controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.\n\nOptional movement progressions are technique options for individual review with your physiotherapist; they are not an automatic next stage. Added instructions explain the supplied movements and do not replace your surgical restrictions.",
+        "version": 2,
+        "sets": [
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Clamshell L side",
+                "duration": 30,
+                "gifIds": [
+                  "clamshell"
+                ],
+                "setup": "Lie on your left side with the head supported, hips stacked and both knees bent. Keep the feet together.",
+                "steps": "Keep the ankles touching as the upper knee opens. Close the knee slowly without letting the top hip roll backward.",
+                "formCues": "Let the knee open from the hip; keep the belt-line facing forward.",
+                "commonMistakes": "Rolling the whole body backward, separating the feet or lifting the knee by twisting the waist.",
+                "setsAndReps": "One opening-and-closing cycle counts as one repetition for the upper hip.",
+                "makingItHarder": "Add a brief pause at the top of the opening while keeping the feet together and hips stacked."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip abduction L side",
+                "duration": 30,
+                "gifIds": [
+                  "side-lying-hip-abduction"
+                ],
+                "setup": "Lie on your left side with the head supported. Rest the lower leg and straighten the upper knee.",
+                "steps": "Raise the upper leg a short distance toward the ceiling. Bring it back down with control.",
+                "formCues": "Keep the upper foot facing forward and the pelvis stacked.",
+                "commonMistakes": "Turning the toes toward the ceiling, hiking the upper hip or rolling backward.",
+                "setsAndReps": "Count one lift and controlled lower for the upper leg.",
+                "makingItHarder": "Slow the lowering phase while keeping the same leg position and a still pelvis."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal brace L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the head supported and shoulders and hips stacked.",
+                "steps": "Gently firm the lower abdomen while keeping the side-lying position unchanged. Continue breathing, then release.",
+                "formCues": "Keep the rib cage and pelvis lined up rather than curling the trunk.",
+                "commonMistakes": "Rolling onto the back, drawing the knees toward the chest or gripping the shoulders.",
+                "setsAndReps": "Count each gentle brace followed by a complete release in this side-lying position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip extension L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the pelvis stacked and the upper leg resting in line with your body.",
+                "steps": "Move the upper leg slightly backward from the hip. Return it to the start without rolling the trunk.",
+                "formCues": "Keep the front of the pelvis facing forward as the thigh moves back.",
+                "commonMistakes": "Arching the lower back, rolling the top hip backward or swinging the leg.",
+                "setsAndReps": "One small backward movement and return counts as one repetition of the upper leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle movements L side",
+                "duration": 30,
+                "setup": "Lie on your left side with the legs supported and the ankle being moved free of pressure.",
+                "steps": "Point and draw back the foot at the ankle. Make gentle ankle circles in each direction without moving the rest of the leg.",
+                "formCues": "Keep the knee and hip quiet; draw the circle with the foot, not the whole leg.",
+                "commonMistakes": "Circling from the hip, twisting the knee or moving only the toes.",
+                "setsAndReps": "Count ankle pumps as point-and-return cycles and circles as complete loops; work each direction."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Clamshell R side",
+                "duration": 30,
+                "gifIds": [
+                  "clamshell"
+                ],
+                "setup": "Lie on your right side with the head supported, hips stacked and both knees bent. Keep the feet together.",
+                "steps": "Keep the ankles touching as the upper knee opens. Close the knee slowly without letting the top hip roll backward.",
+                "formCues": "Let the knee open from the hip; keep the belt-line facing forward.",
+                "commonMistakes": "Rolling the whole body backward, separating the feet or lifting the knee by twisting the waist.",
+                "setsAndReps": "One opening-and-closing cycle counts as one repetition for the upper hip.",
+                "makingItHarder": "Add a brief pause at the top of the opening while keeping the feet together and hips stacked."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip abduction R side",
+                "duration": 30,
+                "gifIds": [
+                  "side-lying-hip-abduction"
+                ],
+                "setup": "Lie on your right side with the head supported. Rest the lower leg and straighten the upper knee.",
+                "steps": "Raise the upper leg a short distance toward the ceiling. Bring it back down with control.",
+                "formCues": "Keep the upper foot facing forward and the pelvis stacked.",
+                "commonMistakes": "Turning the toes toward the ceiling, hiking the upper hip or rolling backward.",
+                "setsAndReps": "Count one lift and controlled lower for the upper leg.",
+                "makingItHarder": "Slow the lowering phase while keeping the same leg position and a still pelvis."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal brace R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the head supported and shoulders and hips stacked.",
+                "steps": "Gently firm the lower abdomen while keeping the side-lying position unchanged. Continue breathing, then release.",
+                "formCues": "Keep the rib cage and pelvis lined up rather than curling the trunk.",
+                "commonMistakes": "Rolling onto the back, drawing the knees toward the chest or gripping the shoulders.",
+                "setsAndReps": "Count each gentle brace followed by a complete release in this side-lying position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Hip extension R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the pelvis stacked and the upper leg resting in line with your body.",
+                "steps": "Move the upper leg slightly backward from the hip. Return it to the start without rolling the trunk.",
+                "formCues": "Keep the front of the pelvis facing forward as the thigh moves back.",
+                "commonMistakes": "Arching the lower back, rolling the top hip backward or swinging the leg.",
+                "setsAndReps": "One small backward movement and return counts as one repetition of the upper leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle movements R side",
+                "duration": 30,
+                "setup": "Lie on your right side with the legs supported and the ankle being moved free of pressure.",
+                "steps": "Point and draw back the foot at the ankle. Make gentle ankle circles in each direction without moving the rest of the leg.",
+                "formCues": "Keep the knee and hip quiet; draw the circle with the foot, not the whole leg.",
+                "commonMistakes": "Circling from the hip, twisting the knee or moving only the toes.",
+                "setsAndReps": "Count ankle pumps as point-and-return cycles and circles as complete loops; work each direction."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          }
+        ],
+        "routineGuidance": "5–10 reps per exercise • 1–2 sets\nMuscle-contraction holds: 3–5 seconds"
+      },
+      "previousNotes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nSuggested starting routine in the document: 5–10 repetitions per exercise, 1–2 sets, 3–5 seconds for muscle-contraction holds, once daily initially, on a firm bed or exercise mat. Move slowly and with control. These repetition/hold suggestions are descriptive; the app uses the editable timers and set repetition controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.",
+      "previousDetails": {
+        "Clamshell L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Bend both knees, keep your feet together and gently lift the upper knee without rotating your pelvis."
+        },
+        "Hip abduction L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Slowly lift the upper leg while keeping your pelvis stable."
+        },
+        "Abdominal brace L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Gently tighten your abdominal muscles while maintaining a neutral spine."
+        },
+        "Hip extension L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Move the upper leg slightly backward without arching your lower back, if approved."
+        },
+        "Ankle movements L side": {
+          "setup": "Lie on your left side.",
+          "steps": "Move your ankle upward and downward and perform gentle circles."
+        },
+        "Clamshell R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Bend both knees, keep your feet together and gently lift the upper knee without rotating your pelvis."
+        },
+        "Hip abduction R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Slowly lift the upper leg while keeping your pelvis stable."
+        },
+        "Abdominal brace R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Gently tighten your abdominal muscles while maintaining a neutral spine."
+        },
+        "Hip extension R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Move the upper leg slightly backward without arching your lower back, if approved."
+        },
+        "Ankle movements R side": {
+          "setup": "Lie on your right side.",
+          "steps": "Move your ankle upward and downward and perform gentle circles."
+        }
+      }
+    },
+    {
+      "id": "l4-l5-physio-supine",
+      "description": "Back-lying selection from the supplied list. 11 exercise windows.",
+      "workout": {
+        "title": "L4–L5 physio – supine",
+        "notes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nThe document suggests starting once daily, on a firm bed or exercise mat, using slow, controlled movements. Repetition and muscle-contraction hold ranges appear in the workout guidance above. They are descriptive, separate from the editable timer windows and set-repeat controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.\n\nOptional movement progressions are technique options for individual review with your physiotherapist; they are not an automatic next stage. Added instructions explain the supplied movements and do not replace your surgical restrictions.",
+        "version": 2,
+        "sets": [
+          {
+            "repetitions": 1,
+            "exercises": [
+              {
+                "name": "Diaphragmatic breathing",
+                "duration": 30,
+                "gifIds": [
+                  "diaphragmatic-breathing"
+                ],
+                "setup": "Rest on your back with the head supported. Place one hand over the abdomen and the other over the upper chest.",
+                "steps": "Take a comfortable breath in and notice the abdomen rise beneath your hand. Breathe out gently and allow it to settle.",
+                "formCues": "Let the shoulders stay soft and the breath remain comfortable rather than taking a maximal gasp.",
+                "commonMistakes": "Lifting the shoulders with each breath, forcing the abdomen outward or turning the muscle-hold guidance into a breath hold.",
+                "setsAndReps": "Count comfortable breathing cycles. The muscle-contraction hold range is not a breathing cadence."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Abdominal bracing",
+                "duration": 30,
+                "setup": "Lie on your back with knees bent and feet supported. Let the lower back rest in its comfortable starting position.",
+                "steps": "Gently firm the lower abdomen without tilting the pelvis. Maintain normal breathing, then soften the abdominal wall.",
+                "formCues": "Keep the ribs quiet and use a light contraction rather than a maximal stomach squeeze.",
+                "commonMistakes": "Flattening the back forcefully, lifting the pelvis or holding the breath to create tension.",
+                "setsAndReps": "One brace and complete release is one repetition; this differs from a pelvic-tilt movement."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Gentle pelvic tilts",
+                "duration": 30,
+                "gifIds": [
+                  "supine-pelvic-tilt"
+                ],
+                "setup": "Rest on your back with knees bent and feet flat.",
+                "steps": "Make a small pelvic roll that lets the lower back settle closer to the surface. Release back to the comfortable starting position.",
+                "formCues": "Keep the movement small and leave the buttocks on the surface.",
+                "commonMistakes": "Turning the tilt into a bridge, pushing hard through the feet or forcing a large back arch.",
+                "setsAndReps": "Count one small tilt followed by a return to the starting position."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Heel slides",
+                "duration": 30,
+                "gifIds": [
+                  "heel-slide"
+                ],
+                "setup": "Lie on your back with the working leg supported and the heel able to slide along the surface.",
+                "steps": "Slide one heel toward the buttock as the knee bends. Slide the heel away again until the leg returns to its starting length.",
+                "formCues": "Keep the heel in contact and the knee moving in line with that hip.",
+                "commonMistakes": "Lifting the foot instead of sliding it, letting the knee fall sideways or moving the pelvis with the leg.",
+                "setsAndReps": "One slide in and out counts as one repetition of that leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Gluteal squeeze",
+                "duration": 30,
+                "setup": "Lie on your back with the pelvis and legs resting on the surface.",
+                "steps": "Tighten the buttock muscles together while leaving the pelvis down. Release the squeeze completely.",
+                "formCues": "Let the buttocks do the work without pushing through the heels.",
+                "commonMistakes": "Lifting into a bridge, pressing the knees together or tensing the whole leg.",
+                "setsAndReps": "One buttock squeeze and full relaxation counts as one repetition."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Glute bridge",
+                "duration": 30,
+                "gifIds": [
+                  "glute-bridge",
+                  "glute-bridge-cdc"
+                ],
+                "setup": "Lie on your back with knees bent, feet flat and arms resting beside you.",
+                "steps": "Lift the pelvis using the buttock muscles. Lower it smoothly to the surface.",
+                "formCues": "Keep the two hips level and avoid using a back arch to gain height.",
+                "commonMistakes": "Pushing the ribs upward, shifting onto one foot or dropping the pelvis at the end.",
+                "setsAndReps": "Count one lift and controlled return as one repetition.",
+                "makingItHarder": "Add a brief level pause at the top before a slower lowering phase, keeping both feet planted."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Supine marching",
+                "duration": 30,
+                "setup": "Rest on your back with knees bent, feet supported and the pelvis still.",
+                "steps": "Lift one foot a small distance, return it to its starting place, then repeat with the other foot.",
+                "formCues": "Keep the pelvis level as the weight transfers between feet.",
+                "commonMistakes": "Pulling the knee far toward the chest, arching the waist or lifting the pelvis into a bridge.",
+                "setsAndReps": "A foot lift and return is one repetition for that leg; keep track of both sides."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Bent-knee fallout",
+                "duration": 30,
+                "setup": "Lie on your back with knees bent, feet flat and both knees pointing upward.",
+                "steps": "Let one knee open a small distance outward. Bring it back to the middle while the other knee stays still.",
+                "formCues": "The thigh moves at the hip; keep both sides of the pelvis resting.",
+                "commonMistakes": "Rolling both knees together, turning the pelvis or allowing the moving knee to fall without control.",
+                "setsAndReps": "Count an opening and return as one repetition for the moving leg."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle pumps",
+                "duration": 30,
+                "setup": "Lie on your back with the lower legs supported and the feet free to move.",
+                "steps": "Draw the feet toward the shins, then point them away. Repeat the ankle movement without lifting the legs.",
+                "formCues": "Move at the ankle joint while keeping the knees quiet.",
+                "commonMistakes": "Only curling the toes, rotating the whole leg or bouncing quickly between positions.",
+                "setsAndReps": "A movement toward the shin and back away is one pump cycle."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Ankle dorsiflexion",
+                "duration": 30,
+                "setup": "Lie on your back with the heel and lower leg supported.",
+                "steps": "Bring the front of the foot and toes toward the shin. Return the foot gently to its starting position.",
+                "formCues": "Let the ankle bend while the heel stays supported and the foot faces upward.",
+                "commonMistakes": "Lifting the whole leg, turning the sole inward or merely extending the toes without bending the ankle.",
+                "setsAndReps": "Count one ankle lift toward the shin and controlled return."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              },
+              {
+                "name": "Great toe extension",
+                "duration": 30,
+                "setup": "Rest on your back with the heel supported and the foot relaxed.",
+                "steps": "Lift the big toe upward at its base, then lower it gently. Keep the ankle as still as possible.",
+                "formCues": "Focus on movement at the big toe rather than pulling the whole foot toward the shin.",
+                "commonMistakes": "Moving every toe together, curling the smaller toes tightly or substituting ankle movement.",
+                "setsAndReps": "One lift and lower of the big toe counts as one repetition.",
+                "makingItHarder": "Keep the smaller toes quiet while lowering the big toe more slowly."
+              },
+              {
+                "name": "Rest",
+                "duration": 5
+              }
+            ]
+          }
+        ],
+        "routineGuidance": "5–10 reps per exercise • 1–2 sets\nMuscle-contraction holds: 3–5 seconds"
+      },
+      "previousNotes": "General exercise list for about three months after L4–L5 MIS discectomy, not an individually prescribed rehabilitation program. Use only if your surgeon or physiotherapist has cleared you. Your nerve recovery, strength, symptoms and surgical restrictions determine which exercises are appropriate. You do not need to perform every exercise listed.\n\nGoals from the supplied document: lumbar stability, core and hip strength, mobility and functional recovery.\n\nApp starting timers: 30 seconds for each exercise, then 5 seconds of rest. These are editable timer windows chosen for this template, not durations prescribed by the document. Each position group runs once initially; adjust the workout with your physiotherapist.\n\nSuggested starting routine in the document: 5–10 repetitions per exercise, 1–2 sets, 3–5 seconds for muscle-contraction holds, once daily initially, on a firm bed or exercise mat. Move slowly and with control. These repetition/hold suggestions are descriptive; the app uses the editable timers and set repetition controls.\n\nSide-lying entries labelled “L side” or “R side” mean lying on the left or right side, respectively. Perform both sides as tolerated.\n\nPrecautions from the supplied document:\n• Avoid aggressive spinal bending, twisting and excessive back extension.\n• Avoid forceful hamstring or sciatic nerve stretching.\n• Stop exercises that increase radiating leg pain, tingling, numbness or weakness.\n• Use the log-roll technique when getting in and out of bed.\n• Seek urgent medical attention for new or worsening leg weakness, foot drop, saddle numbness or loss of bladder or bowel control.\n\nExercise illustrations show general movements; they do not establish suitability after surgery.",
+      "previousDetails": {
+        "Diaphragmatic breathing": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Breathe deeply into your abdomen while relaxing your body."
+        },
+        "Abdominal bracing": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently tighten your core with your knees bent and feet resting on the bed."
+        },
+        "Gentle pelvic tilts": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently flatten and release your lower back within a comfortable range."
+        },
+        "Heel slides": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Slide one heel toward your buttocks and slowly straighten the leg."
+        },
+        "Gluteal squeeze": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Tighten both buttock muscles and release."
+        },
+        "Glute bridge": {
+          "setup": "Lie on your back (supine).",
+          "steps": "With knees bent, gently lift your pelvis without excessive back arching."
+        },
+        "Supine marching": {
+          "setup": "Lie on your back (supine).",
+          "steps": "With knees bent, slightly lift one foot at a time while keeping your pelvis stable."
+        },
+        "Bent-knee fallout": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Allow one bent knee to move gently outward without rotating your pelvis."
+        },
+        "Ankle pumps": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Move your feet upward and downward."
+        },
+        "Ankle dorsiflexion": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Pull your foot and toes toward your shin to activate muscles supplied partly by the L5 nerve."
+        },
+        "Great toe extension": {
+          "setup": "Lie on your back (supine).",
+          "steps": "Gently lift your big toe upward to activate an important L5-controlled muscle."
+        }
+      }
+    }
+  ]
+}

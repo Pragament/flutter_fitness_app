@@ -6,8 +6,12 @@ A configurable Flutter workout timer by Pragament. Create timed workouts with re
 
 ## Features
 
+- Fresh-install default-workout checklist, with all templates enabled initially and persistent enable/disable controls. Includes the supplied L4–L5 exercise list as complete, prone, side-lying and supine templates; see [template details](assets/default_workouts/README.md). Suggested reps/holds remain visible separately from editable timers.
+
+- Bulk duration and timer set-repeat editing with a preview and optional rest-period inclusion.
 - Workout editor, local storage, backups and JSON import with a preview before saving.
 - Downloadable JSON template, GIF catalog and copyable AI prompt; exercise names limited to 30 characters.
+- Multiple selectable GIF variants per exercise (`gifIds`), with a random available demo per visit and legacy `gifId` support.
 - Optional Setup, Steps, Form cues, Common mistakes, Sets and reps, and Making it harder sections. Expand or collapse all; collapsed by default.
 - Automatic instruction playback with multiple selections. TTS availability depends on installed engines and voices.
 - Subtitle position, foreground/background colors, size, font and bold settings.
@@ -49,6 +53,6 @@ Debug builds use the `.debug` package suffix. Release builds fail if upload sign
 
 App source is licensed under **GNU AGPL-3.0**, as provided in [LICENSE](LICENSE). This project builds on [Just Another Workout Timer](https://github.com/blockbasti/just_another_workout_timer) by blockbasti and its contributors. The Dart package name and existing attribution are retained.
 
-Exercise GIFs: Laurent Wu’s [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset), **CC BY 4.0**. Per-file attribution is in [the catalog](assets/exercise_gifs/catalog.json). Noto Sans fonts use **SIL OFL 1.1**. Third-party dependency notices appear in app settings; the vendored Soundpool plugin retains its original license.
+Most exercise GIFs: Laurent Wu’s [Open Exercises Dataset](https://github.com/laurentwu/open-exercises-dataset), **CC BY 4.0**. The additional breathing illustration is John Pierce / CC0; the CDC bridge animation is public domain. [Additional source notices](assets/exercise_gifs/ADDITIONAL-SOURCES.md). Per-file attribution is in [the catalog](assets/exercise_gifs/catalog.json). Noto Sans fonts use **SIL OFL 1.1**. Third-party dependency notices appear in app settings; the vendored Soundpool plugin retains its original license.
 
 This is a general fitness timer, not a medical device. It does not diagnose, treat, cure or prevent medical conditions. Seek qualified medical advice when appropriate.

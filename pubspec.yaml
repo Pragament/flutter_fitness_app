@@ -67,6 +67,7 @@ flutter:
     - 'assets/beep_low.wav'
     - 'assets/beep_high.wav'
     - 'assets/tick.wav'
+    - assets/default_workouts/
     - assets/exercise_gifs/
     - assets/fonts/
 

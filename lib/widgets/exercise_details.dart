@@ -77,6 +77,70 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
     super.dispose();
   }
 
+  Future<void> _chooseGifs(List<ExerciseGifEntry> entries) async {
+    final selected = widget.exercise.availableGifIds.toSet();
+    final ordered = [...entries]..sort((a, b) => a.exerciseKey == b.exerciseKey
+        ? a.name.compareTo(b.name)
+        : a.exerciseKey.compareTo(b.exerciseKey));
+    final result = await showDialog<List<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+          builder: (context, update) => AlertDialog(
+                title: const Text('Choose exercise GIFs'),
+                content: SizedBox(
+                    width: 520,
+                    height: 380,
+                    child: Column(children: [
+                      const Text(
+                          'Select matching variants. Playback randomly chooses one available GIF for each exercise visit.'),
+                      const SizedBox(height: 8),
+                      Expanded(
+                          child: ListView(children: [
+                        for (final entry in ordered)
+                          CheckboxListTile(
+                              key: ValueKey('gif-choice-${entry.id}'),
+                              title: Text(entry.name),
+                              subtitle: Text(entry.description),
+                              value: selected.contains(entry.id),
+                              onChanged: (checked) => update(() {
+                                    if (checked == true) {
+                                      selected.add(entry.id);
+                                    } else {
+                                      selected.remove(entry.id);
+                                    }
+                                  })),
+                        for (final id in selected
+                            .where((id) => !entries.any((e) => e.id == id))
+                            .toList())
+                          CheckboxListTile(
+                              title: Text('Unavailable GIF: $id'),
+                              value: true,
+                              onChanged: (_) =>
+                                  update(() => selected.remove(id))),
+                      ])),
+                    ])),
+                actions: [
+                  TextButton(
+                      onPressed: () => update(selected.clear),
+                      child: const Text('Clear all')),
+                  TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel')),
+                  FilledButton(
+                      onPressed: () =>
+                          Navigator.pop(context, selected.toList()),
+                      child: const Text('Use selection')),
+                ],
+              )),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      widget.exercise.gifId = null;
+      widget.exercise.gifIds = result;
+    });
+    widget.onChanged?.call();
+  }
+
   Widget _readButton({String? field}) => ValueListenableBuilder<String?>(
         valueListenable: TTSHelper.instructionOwner,
         builder: (context, owner, _) {
@@ -150,32 +214,16 @@ class _ExerciseDetailsState extends State<ExerciseDetails> {
                 builder: (context, snapshot) {
                   final entries = snapshot.data;
                   if (entries == null) return const SizedBox.shrink();
-                  final selected =
-                      entries.any((e) => e.id == widget.exercise.gifId)
-                          ? widget.exercise.gifId
-                          : '';
-                  return DropdownButtonFormField<String>(
-                    key: ValueKey(
-                        '${widget.exercise.id}-${widget.exercise.gifId}'),
-                    initialValue: selected,
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                        labelText: 'Exercise GIF (optional)'),
-                    items: [
-                      const DropdownMenuItem(value: '', child: Text('No GIF')),
-                      for (final entry in entries)
-                        DropdownMenuItem(
-                            value: entry.id, child: Text(entry.name)),
-                    ],
-                    onChanged: (value) {
-                      setState(() =>
-                          widget.exercise.gifId = value == '' ? null : value);
-                      widget.onChanged!();
-                    },
+                  return OutlinedButton.icon(
+                    key: ValueKey('choose-gifs-${widget.exercise.id}'),
+                    icon: const Icon(Icons.collections),
+                    label: Text(
+                        'Exercise GIFs (${widget.exercise.availableGifIds.length} selected)'),
+                    onPressed: () => _chooseGifs(entries),
                   );
                 },
               ),
-            ExerciseGif(gifId: widget.exercise.gifId),
+            ExerciseGif(gifIds: widget.exercise.availableGifIds),
             _readButton(),
             if (!editable && TTSHelper.available && TTSHelper.useTTS)
               const Text(

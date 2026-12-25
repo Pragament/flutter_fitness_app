@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'sound_helper.dart';
 import 'package:just_another_workout_timer/utils/tts_helper.dart';
 import 'workout.dart';
+import 'exercise_gif_catalog.dart';
 import 'package:prefs/prefs.dart';
 
 import '../generated/l10n.dart';
@@ -13,13 +14,28 @@ class Timetable with ChangeNotifier {
   final BuildContext _context;
   final Workout _workout;
 
-  Timetable(this._context, this._workout);
+  final Future<ExerciseGifEntry?> Function(Iterable<String>) _pickGif;
+  Timetable(this._context, this._workout,
+      {Future<ExerciseGifEntry?> Function(Iterable<String>)? gifPicker})
+      : _pickGif = gifPicker ?? ((ids) => ExerciseGifCatalog.pickRandom(ids));
 
   Timer? _timer;
 
   late Set currentSet;
   late Exercise currentExercise;
   int currentReps = 0;
+  String? currentGifId;
+  int _gifVisit = 0;
+  bool _disposed = false;
+
+  Future<void> _selectGif() async {
+    final visit = ++_gifVisit;
+    currentGifId = null;
+    final choice = await _pickGif(currentExercise.availableGifIds);
+    if (_disposed || visit != _gifVisit) return;
+    currentGifId = choice?.id;
+    notifyListeners();
+  }
 
   Set? nextSet;
 
@@ -82,6 +98,7 @@ class Timetable with ChangeNotifier {
     // init values
     currentSet = _workout.sets[0];
     currentExercise = _workout.sets[0].exercises[0];
+    _selectGif();
     prevExercise = null;
     nextExercise = null;
     nextSet = _workout.sets.length > 1 ? _workout.sets[1] : null;
@@ -214,6 +231,7 @@ class Timetable with ChangeNotifier {
             prevExercise = locPrevExercise;
             nextExercise = locNextExercise;
             currentExercise = exercise;
+            _selectGif();
             nextSet = locNextSet;
             currentReps = rep;
             TTSHelper.announceExercise(exercise);
@@ -230,6 +248,7 @@ class Timetable with ChangeNotifier {
         workoutDone = true;
         currentExercise =
             Exercise(name: S.of(_context).workoutComplete, duration: 1);
+        _selectGif();
         notifyListeners();
       };
 
@@ -267,6 +286,8 @@ class Timetable with ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
+    _gifVisit++;
     _timer?.cancel();
     super.dispose();
   }

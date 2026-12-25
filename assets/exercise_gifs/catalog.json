@@ -11,7 +11,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/walking.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "walking"
     },
     {
       "id": "glute-bridge",
@@ -23,7 +24,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/glute-bridge.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "glute-bridge"
     },
     {
       "id": "clamshell",
@@ -35,7 +37,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/clamshell.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "clamshell"
     },
     {
       "id": "side-lying-hip-abduction",
@@ -47,7 +50,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/side-lying-hip-abduction.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "side-lying-hip-abduction"
     },
     {
       "id": "sit-to-stand",
@@ -59,7 +63,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/sit-to-stand.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "sit-to-stand"
     },
     {
       "id": "bodyweight-standing-leg-curl",
@@ -71,7 +76,8 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/bodyweight-standing-leg-curl.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modified": false
+      "modified": false,
+      "exerciseKey": "bodyweight-standing-leg-curl"
     },
     {
       "id": "bodyweight-standing-calf-raise",
@@ -83,6 +89,99 @@
       "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/bodyweight-standing-calf-raise.gif",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "bodyweight-standing-calf-raise"
+    },
+    {
+      "id": "heel-slide",
+      "name": "Heel Slide",
+      "fileName": "heel-slide.gif",
+      "description": "Supine heel slide: one heel slides toward the buttocks and back along the floor.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/heel-slide.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "heel-slide"
+    },
+    {
+      "id": "supine-pelvic-tilt",
+      "name": "Supine Pelvic Tilt",
+      "fileName": "supine-pelvic-tilt.gif",
+      "description": "Pelvic tilting while lying on the back with knees bent and feet flat; the pelvis stays on the floor.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/supine-pelvic-tilt.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "supine-pelvic-tilt"
+    },
+    {
+      "id": "prone-on-elbows",
+      "name": "Prone on Elbows",
+      "fileName": "prone-on-elbows.gif",
+      "description": "Prone positioning supported on the forearms, with the pelvis and legs resting on the floor. Source animation: sphinx stretch.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/sphinx-stretch.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "prone-on-elbows"
+    },
+    {
+      "id": "ankle-pump",
+      "name": "Seated Ankle Pumps",
+      "fileName": "ankle-pump.gif",
+      "description": "Ankle plantarflexion and dorsiflexion while sitting on the floor with legs extended. This GIF does not demonstrate prone, side-lying or supine positioning.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/ankle-pump.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "ankle-pump"
+    },
+    {
+      "id": "ankle-circle",
+      "name": "Seated Ankle Circles",
+      "fileName": "ankle-circle.gif",
+      "description": "Ankle circles while seated in a chair with one foot raised. This GIF does not demonstrate side-lying positioning.",
+      "author": "Laurent Wu",
+      "source": "https://github.com/laurentwu/open-exercises-dataset",
+      "sourceUrl": "https://laurentwu.github.io/open-exercises-dataset/media/ankle-circle.gif",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "exerciseKey": "ankle-circle"
+    },
+    {
+      "id": "diaphragmatic-breathing",
+      "name": "Diaphragmatic Breathing Anatomy",
+      "fileName": "diaphragmatic-breathing.gif",
+      "exerciseKey": "diaphragmatic-breathing",
+      "kind": "anatomy",
+      "description": "Anatomical illustration of the diaphragm moving during inhalation and exhalation. Shows breathing mechanics, not a supine posture demonstration; animation speed is not a prescribed breathing pace.",
+      "author": "John Pierce",
+      "source": "https://commons.wikimedia.org/wiki/File:Diaphragmatic_breathing.gif",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Diaphragmatic_breathing.gif",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false
+    },
+    {
+      "id": "glute-bridge-cdc",
+      "name": "Glute Bridge (CDC)",
+      "fileName": "glute-bridge-cdc.gif",
+      "exerciseKey": "glute-bridge",
+      "description": "Supine bridge with knees bent: the pelvis lifts off the mat and lowers. The source file is labelled pelvic tilt, but the pictured movement is a bridge, not a pelvis-on-floor tilt.",
+      "author": "Centers for Disease Control and Prevention",
+      "source": "https://commons.wikimedia.org/wiki/File:Pelvic_tilt-CDC_strength_training_for_older_adults.gif",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Pelvic_tilt-CDC_strength_training_for_older_adults.gif",
+      "license": "Public domain (US federal government)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC",
       "modified": false
     }
   ]

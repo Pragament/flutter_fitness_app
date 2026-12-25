@@ -46,9 +46,10 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
           (await ExerciseGifCatalog.load()).map((entry) => entry.id).toSet();
       for (final exercise
           in workouts.expand((w) => w.sets).expand((s) => s.exercises)) {
-        if (exercise.gifId != null && !catalogIds.contains(exercise.gifId)) {
-          throw FormatException(
-              'Unknown GIF ID: ${exercise.gifId}. Download the GIF catalog for supported IDs.');
+        for (final id in exercise.availableGifIds) {
+          if (!catalogIds.contains(id))
+            throw FormatException(
+                'Unknown GIF ID: $id. Download the GIF catalog for supported IDs.');
         }
       }
       final keys = (await getAllWorkouts())
@@ -210,7 +211,7 @@ class _WorkoutImportDialogState extends State<WorkoutImportDialog> {
                     Text('Exercise GIF catalog',
                         style: Theme.of(context).textTheme.titleMedium),
                     const Text(
-                        'Download the list of bundled GIF IDs, filenames, descriptions, and credits. Set gifId on an exercise to reference one. Only use matching movements.'),
+                        'Download the list of bundled GIF IDs, filenames, descriptions, and credits. Set gifIds on an exercise to reference one or more matching demos. Playback randomly chooses an available variant. Anatomical illustrations are labelled separately.'),
                     TextButton.icon(
                       onPressed: _busy
                           ? null

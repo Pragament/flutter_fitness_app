@@ -15,6 +15,7 @@ import '../utils/tts_helper.dart';
 import '../widgets/automatic_instruction_settings.dart';
 import '../widgets/subtitle_appearance_settings.dart';
 import 'oss_license_page.dart';
+import 'default_workouts_page.dart';
 import 'workout_import_dialog.dart';
 
 /// change some settings of the app and display licenses
@@ -61,6 +62,13 @@ class SettingsPageState extends State<SettingsPage> {
             title: Text(
               S.of(context).general,
             ),
+          ),
+          PrefLabel(
+            title: const Text('Default workouts'),
+            subtitle: const Text(
+                'Enable or disable built-in workouts; edits are kept'),
+            onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const DefaultWorkoutsPage())),
           ),
           PrefDropdown(
             title: Text(S.of(context).language),

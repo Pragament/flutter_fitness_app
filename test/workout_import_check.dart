@@ -12,13 +12,14 @@ void main() {
   if (withNotes.notes != workouts.single.notes)
     throw StateError('Workout notes did not round-trip');
   final exercise = workouts.single.sets.single.exercises[1];
-  if (exercise.gifId != 'glute-bridge')
+  if (exercise.availableGifIds.join(',') != 'glute-bridge,glute-bridge-cdc')
     throw StateError('Template GIF reference missing');
   if (exercise.details.values.any((value) => value == null)) {
     throw StateError('Template details were lost');
   }
   final roundTrip = parseWorkoutImport(jsonEncode(workouts.single.toJson()));
-  if (roundTrip.single.sets.single.exercises[1].gifId != exercise.gifId)
+  if (roundTrip.single.sets.single.exercises[1].availableGifIds.join(',') !=
+      exercise.availableGifIds.join(','))
     throw StateError('GIF reference did not round-trip');
   if (roundTrip.single.sets.single.exercises[1].steps != exercise.steps) {
     throw StateError('Exercise details did not round-trip');
@@ -38,8 +39,10 @@ void main() {
     workoutTemplate.replaceFirst('"notes": ""', '"notes": []'),
     workoutTemplate.replaceFirst('"notes": ""', '"notes": null'),
     workoutTemplate.replaceFirst(
-        '"gifId": "glute-bridge"', '"gifId": "../file.gif"'),
-    workoutTemplate.replaceFirst('"gifId": "glute-bridge"', '"gifId": 42'),
+        '"gifIds": ["glute-bridge", "glute-bridge-cdc"]',
+        '"gifIds": ["../file.gif"]'),
+    workoutTemplate.replaceFirst(
+        '"gifIds": ["glute-bridge", "glute-bridge-cdc"]', '"gifIds": 42'),
     workoutTemplate.replaceFirst(
         '"steps": "Describe the movement in order."', '"steps": []'),
     workoutTemplate.replaceFirst('Warm up', 'a' * 31),

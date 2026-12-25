@@ -17,12 +17,14 @@ void main() {
     final workout = Workout(
         title: 'Full workout - Français Русский',
         notes: 'Shared workout guidance belongs here once.',
+        routineGuidance:
+            '5–10 reps • 1–2 sets • 3–5-second muscle-contraction holds',
         sets: [
           Set(repetitions: 2, exercises: [
             Exercise(
                 name: 'Glute bridge',
                 duration: 30,
-                gifId: 'glute-bridge',
+                gifIds: ['glute-bridge', 'glute-bridge-cdc'],
                 setup: 'Setup text',
                 steps: 'Step text. ' * 600,
                 formCues: 'Form cues text',

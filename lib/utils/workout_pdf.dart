@@ -56,11 +56,15 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
   final accent = PdfColor.fromHex('#205C66');
   final previews = <String, List<pw.MemoryImage>>{};
   final credits = <String, ExerciseGifEntry>{};
+  final previewIds = <Exercise, String>{};
   for (final exercise in workout.sets.expand((set) => set.exercises)) {
-    final id = exercise.gifId;
-    if (id == null || previews.containsKey(id)) continue;
-    final entry = await ExerciseGifCatalog.find(id);
-    if (entry == null) continue;
+    final choices =
+        await ExerciseGifCatalog.availableEntries(exercise.availableGifIds);
+    if (choices.isEmpty) continue;
+    final entry = choices.first;
+    final id = entry.id;
+    previewIds[exercise] = id;
+    if (previews.containsKey(id)) continue;
     final data = await rootBundle.load(entry.assetPath);
     previews[id] = workoutGifFrames(
             data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))
@@ -93,6 +97,12 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
         keepNext: keepNext));
   }
 
+  if (workout.routineGuidance?.trim().isNotEmpty ?? false) {
+    text('Reps and holds guidance', heading: true, keepNext: true);
+    for (final paragraph in _paragraphs(workout.routineGuidance!))
+      text(paragraph);
+    blocks.add(_Block(pw.SizedBox(height: 5)));
+  }
   if (workout.notes.trim().isNotEmpty) {
     text('Workout notes', heading: true, keepNext: true);
     for (final paragraph in _paragraphs(workout.notes)) text(paragraph);
@@ -117,7 +127,7 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
           '${setIndex + 1}.${exerciseIndex + 1} ${exercise.name} - ${Utils.formatSeconds(exercise.duration)}',
           heading: true,
           keepNext: exercise.hasDetails);
-      final frames = previews[exercise.gifId];
+      final frames = previews[previewIds[exercise]];
       if (frames != null && frames.length == 2) {
         blocks.add(_Block(pw.Padding(
             padding: const pw.EdgeInsets.only(bottom: 4),
@@ -134,8 +144,11 @@ Future<Uint8List> buildWorkoutPdf(Workout workout, {int columns = 2}) async {
                           fontSize: 6, color: PdfColors.grey600)),
                 ])),
             ]))));
-      } else if (exercise.gifId != null) {
-        text('GIF: ${exercise.gifId}');
+      } else if (exercise.availableGifIds.isNotEmpty) {
+        text('GIFs: ${exercise.availableGifIds.join(', ')}');
+      }
+      if (exercise.availableGifIds.length > 1) {
+        text('GIF alternatives: ${exercise.availableGifIds.join(', ')}');
       }
       for (final field in Exercise.detailLabels.entries) {
         final value = exercise.details[field.key];

@@ -5,6 +5,8 @@ import 'package:just_another_workout_timer/layouts/product_item_screen.dart';
 import 'package:just_another_workout_timer/layouts/workout_runner.dart';
 
 import '../generated/l10n.dart';
+import '../utils/default_workouts.dart';
+import 'default_workouts_page.dart';
 import '../utils/storage_helper.dart';
 import '../utils/utils.dart';
 import '../utils/workout.dart';
@@ -16,7 +18,8 @@ import 'workout_builder.dart';
 
 /// Main screen
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final DefaultWorkoutLibrary? library;
+  const HomePage({super.key, this.library});
 
   @override
   HomePageState createState() => HomePageState();
@@ -24,6 +27,9 @@ class HomePage extends StatefulWidget {
 
 class HomePageState extends State<HomePage> {
   List<Workout> workouts = [];
+  DefaultWorkoutLibrary? _library;
+  bool _loading = true;
+  String? _loadError;
 
   @override
   void initState() {
@@ -33,25 +39,58 @@ class HomePageState extends State<HomePage> {
     });
   }
 
-  /// load all workouts from disk and populate list
-  _loadWorkouts() async {
-    getAllWorkouts().then(
-      (value) => setState(() {
-        workouts = value;
-        _saveSorting();
-      }),
-    );
+  /// Offer the default library once on a fresh installation, then load only
+  /// enabled defaults alongside personal/imported workouts.
+  Future<void> _loadWorkouts() async {
+    try {
+      final library = widget.library ?? await DefaultWorkoutLibrary.open();
+      _library = library;
+      var saved = await library.read();
+      if (await library.upgradeStoredInstructions(saved))
+        saved = await library.read();
+      if (!mounted) return;
+      if (library.shouldOfferSetup(saved)) {
+        await Navigator.of(context).push<bool>(MaterialPageRoute(
+            builder: (_) =>
+                DefaultWorkoutsPage(firstRun: true, library: library)));
+        saved = await library.read();
+      } else if (!library.setupComplete) {
+        // Upgrades retain the existing library without injecting templates.
+        await library.finishSetup();
+      }
+      if (!mounted) return;
+      workouts = saved.where(DefaultWorkoutLibrary.isVisible).toList();
+      await _saveSorting();
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _loadError = null;
+      });
+    } catch (_) {
+      if (mounted)
+        setState(() {
+          _loading = false;
+          _loadError = 'Could not load workouts. Please try again.';
+        });
+    }
   }
 
-  _saveSorting() {
-    for (var workout in workouts.asMap().entries) {
+  Future<void> _saveSorting() async {
+    for (final workout in workouts.asMap().entries) {
       workout.value.position = workout.key;
-      writeWorkout(workout.value);
+      await _library!.save(workout.value);
     }
+  }
+
+  Future<void> _manageDefaults() async {
+    await Navigator.of(context).push<bool>(MaterialPageRoute(
+        builder: (_) => DefaultWorkoutsPage(library: _library)));
+    if (mounted) await _loadWorkouts();
   }
 
   /// aks user if they want to delete a workout
   _showDeleteDialog(BuildContext context, Workout workout) {
+    final isDefault = workout.defaultWorkoutId != null;
     // set up the buttons
     Widget cancelButton = TextButton(
       child: Text(S.of(context).cancel),
@@ -60,17 +99,26 @@ class HomePageState extends State<HomePage> {
       },
     );
     Widget continueButton = TextButton(
-      child: Text(S.of(context).delete),
-      onPressed: () {
-        deleteWorkout(workout.title);
-        _loadWorkouts();
+      child: Text(isDefault ? 'Disable' : S.of(context).delete),
+      onPressed: () async {
+        if (isDefault) {
+          workout.defaultEnabled = false;
+          await _library!.save(workout);
+        } else {
+          await deleteWorkout(workout.title);
+        }
+        if (!context.mounted) return;
         Navigator.of(context).pop();
+        await _loadWorkouts();
       },
     );
     // set up the AlertDialog
     var alert = AlertDialog(
-      title: Text(S.of(context).delete),
-      content: Text(S.of(context).deleteConfirmation(workout.title)),
+      title:
+          Text(isDefault ? 'Disable default workout?' : S.of(context).delete),
+      content: Text(isDefault
+          ? 'Hide “${workout.title}” from your list? Your edits are kept. Enable it again in Default workouts.'
+          : S.of(context).deleteConfirmation(workout.title)),
       actions: [
         cancelButton,
         continueButton,
@@ -146,8 +194,12 @@ class HomePageState extends State<HomePage> {
               },
             ),
             IconButton(
-              icon: const Icon(Icons.delete),
-              tooltip: S.of(context).deleteWorkout,
+              icon: Icon(workout.defaultWorkoutId != null
+                  ? Icons.visibility_off
+                  : Icons.delete),
+              tooltip: workout.defaultWorkoutId != null
+                  ? 'Disable default workout'
+                  : S.of(context).deleteWorkout,
               onPressed: () {
                 _showDeleteDialog(context, workout);
               },
@@ -193,6 +245,10 @@ class HomePageState extends State<HomePage> {
         appBar: AppBar(
           title: Text(S.of(context).workouts),
           actions: [
+            IconButton(
+                icon: const Icon(Icons.checklist),
+                tooltip: 'Default workouts',
+                onPressed: _manageDefaults),
             IconButton(
               onPressed: () async {
                 final count = await showWorkoutImport(context);
@@ -264,7 +320,26 @@ class HomePageState extends State<HomePage> {
             ],
           ),
         ),
-        body: _buildWorkoutList(),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _loadError != null
+                ? Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(_loadError!),
+                    TextButton(
+                        onPressed: _loadWorkouts, child: const Text('Retry')),
+                  ]))
+                : workouts.isEmpty
+                    ? Center(
+                        child:
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                        const Text('No workouts enabled yet.'),
+                        TextButton(
+                            onPressed: _manageDefaults,
+                            child: const Text('Choose default workouts')),
+                        const Text('Or add or import your own workout.'),
+                      ]))
+                    : _buildWorkoutList(),
         floatingActionButton: FloatingActionButton(
           heroTag: 'mainFAB',
           onPressed: () {

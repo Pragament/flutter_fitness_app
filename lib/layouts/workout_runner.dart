@@ -18,6 +18,7 @@ import '../widgets/workout_exercise_list.dart';
 import '../widgets/instruction_subtitles.dart';
 import '../widgets/subtitle_appearance_settings.dart';
 import '../widgets/workout_notes.dart';
+import '../widgets/workout_guidance.dart';
 
 class WorkoutPage extends StatelessWidget {
   final Workout workout;
@@ -128,6 +129,7 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                           onPressed: () => Navigator.of(sheetContext).pop(),
                           icon: const Icon(Icons.close)),
                     ]),
+                    WorkoutGuidance(workout: _workout),
                     WorkoutNotes(notes: _workout.notes),
                     const SubtitleAppearanceSettings(),
                     DetailsExpansionButtons(controller: _detailsController),
@@ -200,6 +202,7 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                                     .clamp(0.0, 1.0),
                             minHeight: 4),
                         const SizedBox(height: 6),
+                        WorkoutGuidance(workout: _workout, compact: true),
                         if (timetable.nextExercise != null)
                           Text(
                               S
@@ -215,9 +218,8 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                 child: SizedBox.expand(
               key: const ValueKey('landscape-gif-stage'),
               child: Stack(fit: StackFit.expand, children: [
-                if (timetable.currentExercise.gifId != null)
-                  ExerciseGif(
-                      gifId: timetable.currentExercise.gifId, fill: true)
+                if (timetable.currentGifId != null)
+                  ExerciseGif(gifId: timetable.currentGifId, fill: true)
                 else
                   Center(
                       child: FittedBox(
@@ -391,6 +393,7 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                 key: const PageStorageKey('workout-body'),
                 padding: const EdgeInsets.only(bottom: 24),
                 children: [
+                  WorkoutGuidance(workout: _workout),
                   WorkoutNotes(notes: _workout.notes),
                   DetailsExpansionButtons(controller: _detailsController),
                   // top card with current exercise
@@ -445,13 +448,12 @@ class WorkoutPageState extends State<WorkoutPageContent> {
                     ),
                   ),
 
-                  if (timetable.currentExercise.gifId != null)
+                  if (timetable.currentGifId != null)
                     Card(
                         key: const ValueKey('current-exercise-gif'),
                         child: Padding(
                             padding: const EdgeInsets.all(12),
-                            child: ExerciseGif(
-                                gifId: timetable.currentExercise.gifId))),
+                            child: ExerciseGif(gifId: timetable.currentGifId))),
                   // card with current set
                   Card(
                     key: const ValueKey('current-set-card'),
